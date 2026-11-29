@@ -213,6 +213,43 @@
           "metric": "follows"
         }
       ]
+    },
+    {
+      "slug": "dsa101-03-min-stack",
+      "readAt": "2026-11-29T03:11:16.805Z",
+      "numbers": "514 views, 429 reach, 8 likes, 0 comments, 3 saves, 1 share (0.78% of views), skip rate 51.9%, avg watch 18.7 s of 153 s (12%), 13 h old (early, under 24 h). Viewers, follows and non-follower % not available from the API read. For comparison: dsa101-01 at 10 h: 313 views, skip 62%; dsa101-02 at 12 h: 181 views, skip 65.6%, avg watch 12.1 s",
+      "worked": [
+        "Skip rate 51.9% is the lowest of the three DSA-101 reels (62% and 65.6% at similar age); the first frame now shows the stack and the question smallest = ? (puzzle-on-first-frame) - one reel, hypothesis only",
+        "Avg watch 18.7 s is the highest of the three DSA-101 reels at similar age (20 s at 10 h for 01, 12.1 s for 02)",
+        "514 views at 13 h is ahead of dsa101-02 (181 at 12 h) and of dsa101-01 at 10 h (313)"
+      ],
+      "failed": [
+        "Avg watch is 12% of a 153 s reel: the full-lesson, 29-scene format is long and most people leave long before the end",
+        "0 comments again; saves+shares 0.78% of views, below dsa101-01 at 23 h (2.0%) and dsa101-02 (1.75% at 26 h), though this reel is younger",
+        "Experiment changed several things at once (full game with levels, long length), so the skip-rate gain cannot be credited to puzzle-on-first-frame alone"
+      ],
+      "fixes": [
+        {
+          "id": "early-comment-ask",
+          "change": "Put the comment question on screen before the middle of the reel",
+          "metric": "comments"
+        },
+        {
+          "id": "one-end-ask",
+          "change": "End on one ask only, not save + send + like + comment",
+          "metric": "comments"
+        },
+        {
+          "id": "puzzle-on-first-frame",
+          "change": "Keep the concrete puzzle on frame 0 with a short spoken question",
+          "metric": "skipRate"
+        },
+        {
+          "id": "follow-reason",
+          "change": "Keep naming the next question",
+          "metric": "follows"
+        }
+      ]
     }
   ]
 }
