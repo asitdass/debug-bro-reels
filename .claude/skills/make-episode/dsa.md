@@ -1,10 +1,10 @@
 # DSA-101 episodes (simple format, "style": "dsa2")
 
 One question per reel, taught completely, like a game with levels: after watching, a student needs no other video.
-Hook, series line, what the data structure is, what the question asks (every operation, with an example), the catch, a
-guess, the brute force (code and why it is slow), the tempting shortcut that breaks, the key idea and why it works, the
-code, a step-by-step dry run, the comparison, the sentence to say in the interview, and one closing ask. English voice,
-about 2 to 2.7 minutes. Teach like the best teacher: everyday words, an example before every rule, one idea per
+Hook, series badge, what the question asks (with an example), the catch, a guess, the brute force (code and why it is
+slow), the tempting shortcut that breaks, the data structure the idea needs, the key idea and why it works, the code, a
+step-by-step dry run, the comparison, the sentence to say in the interview, and one closing ask. English voice,
+about 1.5 to 2.5 minutes. Teach like the best teacher: everyday words, an example before every rule, one idea per
 screen, one short joke per level that is about the thing being taught. These rules replace the system-design steps in
 SKILL.md. Episodes 1 and 2 (`"style": "dsa"`) are the retired format.
 
@@ -31,14 +31,25 @@ You write two files; the code in `src/dsa2.tsx` draws only what they say:
 Write the solution and its tests in `notes.json` before the script. Trace every example by hand: every number on screen
 (values, helper values, verdicts) must follow from the code.
 
-## 3. The hook (most important)
+## 3. The opening (most important, the first 15 seconds)
+Asit, 29 Nov, after comparing the biggest DSA creators: one picture that moves from the first moment, a dare about
+interviews or jobs, and the question stated at once.
+
+1. **Hook**: the voice dares the viewer ("If you can't prove these match, you're not interview ready.") while the puzzle
+   is already moving. Give the hook `board` as the puzzle: two words or lists to compare = {layout: "row", values,
+   side} (equal values are joined one pair after another); anything else is one row or stack (a marker walks over it).
+2. **Series**: a badge drops onto the same puzzle. Keep the voice line to the one sentence.
+3. **First `ops` scene**: the question in plain words about the same values. No definitions first. It starts within about
+   8 seconds, so the two voice lines before it stay short. A share nudge (`pop`) goes on one of the `ops` scenes.
+4. The data structure (`concept`) comes later, just before the idea that needs it.
+
 `dsa.hook` rotates; never the same as the last episode:
-- `company`: a company name plus a job-seeker's worry. "Amazon interview. Mind blank?"
-- `job-life`: a real moment of job hunting, no company. "Placements next month. Still stuck?" "No calls yet?"
+- `company`: a company name in a practice scenario. "Amazon interview. Mind blank?"
+- `job-life`: a dare or a moment of job hunting, no company. "Can't solve this? Not ready."
 - `wrong-answer`: a confident answer that is wrong. "Smallest is 3. Remove 3. Still 3?"
 
-Rules: headline at most 7 easy words; voice line at most 12 words; the puzzle is on screen beside it; write a new one
-each time. Company names are for preparation only: never say a company asks this question, and never say anyone got
+Rules: headline at most 7 easy words; voice line at most 12 words; write a new one each time. The voice is also shown as
+running captions along the bottom, so write it as people say it. Company names are for preparation only: never say a company asks this question, and never say anyone got
 selected, without a source. No made-up statistics, messages or offers.
 
 ## 4. episode.json
@@ -49,7 +60,7 @@ showing the puzzle, note (at most 12 characters, like "min = ?"), pose}, `experi
 `coverText`, `sources`, `scenes`.
 
 Every scene: `{"type": "dsa2", "kind", "vo", "data", "level", "meter", "pop"?, "fx"?}`. At most 40 words per `vo`, 480 in
-total. `level` is the chip at the top ("3/7 Brute force"), on every scene after the series line. `meter` is the
+total (aim for 250-330). `level` is the chip at the top ("3/7 Brute force"), on every scene after the series line. `meter` is the
 interviewer's mood 0-100: neutral 50, low when something fails, 100 at the end. `pop` {icon: like/comment/share/follow/
 save, text} is a nudge, at most 3 in the reel besides the closing screen. `fx` overrides the transition.
 `lines` are headlines: 1-3 very short lines (at most 18 characters), at most one `*highlighted*` word. `title` at most 16
@@ -58,14 +69,14 @@ characters, `note` at most 34. `board` = {layout: "stack" (up to 4, newest last)
 
 | kind, in this order (* repeats) | teaches | `data` |
 | --- | --- | --- |
-| hook | the worry | lines (up to 4), board, ask (at most 16) |
+| hook | the dare, over the moving puzzle | lines (up to 3), board, ask (at most 16) |
 | series | "Welcome to question N of 150 popular LeetCode questions." | total: 150 |
-| concept* | the data structure, from zero | title, note, board, drop?, crash?, result? |
-| ops* | what the question asks: one scene per operation or input rule, with the example | same as concept |
+| ops* | what the question asks: one scene per operation or input rule, with the example | title, note, board, drop?, crash?, result? |
 | catch | the constraint that makes it hard; promise something at the end | lines, tag (at most 20) |
 | guess | let them think | lines, sticker (at most 30) |
 | brute* (2+) | the obvious solution: its code, its run, why it is too slow | title, note, code (2-5 lines from notes.brute.code), line, board, scan?, bad? |
 | trap* (optional) | a clever-looking shortcut and the exact input that breaks it | title, note, board, box {label, value}, bad? |
+| concept* | the data structure, only what the idea needs | same as ops |
 | insight* | the key idea and WHY it works | title, note, board, grow? |
 | code | the optimal code, line by line | lines, code (3-9 lines), focus |
 | dryrun* (3-8) | the real code on the example, one step per scene | title, note, board after the step, show [first, last] code-scene lines (at most 5), line |

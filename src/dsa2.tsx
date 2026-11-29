@@ -1,8 +1,9 @@
-// DSA-101, simple format (style "dsa2"): hook, series line, one question, a promise, the slow way, a guess, the payoff,
-// the key code, one ask. One text area on top, one animation area in the middle, nothing else competing.
-//   text area       y 200-720   very large words, 3-5 at a time, white with the key word in yellow
-//   animation area  y 760-1440  one picture that moves
-//   Debug Bro       bottom (Instagram covers that strip with its caption, so nothing there has to be read)
+// DSA-101, simple format (style "dsa2"): a dare over a moving puzzle, the series badge on that same puzzle, the
+// question, a promise, the slow way, the idea, the code, a dry run, one ask. Spoken words run along the bottom.
+//   text area       y 200-720    very large words, 3-5 at a time, white with the key word in yellow
+//   animation area  y 480-1370   one picture that moves
+//   captions        y 1390-1500  the voice, a few words at a time (Instagram covers everything below y 1500)
+//   Debug Bro       bottom, behind the captions
 import React from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {useAudioData, visualizeAudio} from '@remotion/media-utils';
@@ -134,38 +135,95 @@ const Pill: React.FC<{text: string; color?: string; top: number; size?: number; 
 /* ---------------------------------------------------------------- scenes */
 type P = {d: any; dur: number; ep: any};
 
-const Hook: React.FC<P> = ({d}) => (
-  <>
-    <Words lines={d.lines} size={190} at={-30} top={200} />
-    {/* the puzzle on the left (or across, for arrays), Debug Bro on the right: neither touches the headline */}
-    {d.board.layout === 'stack' ? (
-      <div style={{position: 'absolute', top: 0, left: 40, width: 480, height: H}}>
-        <Board {...d.board} side={undefined} y={900} w={270} h={d.board.values.length > 3 ? 110 : 138} />
-        <div style={{position: 'absolute', top: 1420, left: 0, right: 0, textAlign: 'center', fontFamily: ANTON, fontSize: 80, color: YELLOW, textTransform: 'uppercase'}}>{d.ask}</div>
-      </div>
-    ) : (
+/**
+ * The puzzle of the opening, already on screen at frame 0 and moving from then on.
+ * Two rows (board.side given): equal values are joined one pair after another.
+ * One row or a stack: a marker walks over the values.
+ * `done` shows the finished picture, so the series badge continues it without a jump.
+ */
+const Puzzle: React.FC<{board: BoardSpec; dur: number; done?: boolean}> = ({board, dur, done}) => {
+  const frame = useCurrentFrame();
+  const {layout, values, side} = board;
+  if (layout === 'row' && side) {
+    const rows = [values, side.values];
+    const longest = Math.max(values.length, side.values.length);
+    const cw = Math.min(150, Math.floor(940 / longest) - 16);
+    const left = (n: number, i: number) => (1080 - (n * cw + (n - 1) * 16)) / 2 + i * (cw + 16);
+    const ys = [775, 1000];
+    const used = new Set<number>();
+    const pairs: [number, number][] = [];
+    values.forEach((v, i) => {
+      const j = side.values.findIndex((w, k) => !used.has(k) && String(w) === String(v));
+      if (j >= 0) {
+        used.add(j);
+        pairs.push([i, j]);
+      }
+    });
+    const step = Math.max(5, Math.floor((dur * 0.8) / Math.max(1, pairs.length)));
+    const drawn = (k: number) => (done ? 1 : interpolate(frame, [2 + k * step, 2 + k * step + step * 0.8], [0, 1], clamp));
+    return (
       <>
-        <Board {...d.board} side={undefined} y={800} w={Math.min(150, Math.floor(920 / d.board.values.length) - 16)} />
-        <div style={{position: 'absolute', top: 1180, left: 40, width: 500, textAlign: 'center', fontFamily: ANTON, fontSize: 80, color: YELLOW, textTransform: 'uppercase'}}>{d.ask}</div>
+        <svg width={1080} height={H} style={{position: 'absolute', inset: 0}}>
+          {pairs.map(([i, j], k) => {
+            const x1 = left(values.length, i) + cw / 2;
+            const x2 = left(side.values.length, j) + cw / 2;
+            const t = drawn(k);
+            return t > 0 ? <line key={k} x1={x1} y1={ys[0] + cw} x2={x1 + (x2 - x1) * t} y2={ys[0] + cw + (ys[1] - ys[0] - cw) * t} stroke={GREEN} strokeWidth={9} strokeLinecap="round" /> : null;
+          })}
+        </svg>
+        {rows.map((list, r) =>
+          list.map((v, i) => {
+            const k = pairs.findIndex((p) => p[r] === i);
+            const on = k >= 0 && drawn(k) > (r ? 0.95 : 0.05);
+            return (
+              <div key={`${r}-${i}`} style={{position: 'absolute', left: left(list.length, i), top: ys[r], width: cw, height: cw, borderRadius: 22, background: on ? GREEN : CARD, border: `6px solid ${on ? GREEN : LINE}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: ANTON, fontSize: cw * 0.62, color: on ? '#08110c' : WHITE, textTransform: 'uppercase', transform: `scale(${on && !done ? 1.05 : 1})`}}>
+                {v}
+              </div>
+            );
+          }),
+        )}
       </>
-    )}
-    <Bro pose="shock" width={d.board.layout === 'stack' ? 540 : 470} x={d.board.layout === 'stack' ? 525 : 575} y={d.board.layout === 'stack' ? 880 : 1090} />
+    );
+  }
+  const at = Math.floor(frame / 8) % values.length;
+  const lit = [layout === 'stack' ? values.length - 1 - at : at];
+  return layout === 'stack' ? (
+    <div style={{position: 'absolute', top: 0, left: 40, width: 480, height: H}}>
+      <Board {...board} side={undefined} lit={lit} y={820} w={270} h={values.length > 3 ? 100 : 128} />
+    </div>
+  ) : (
+    <Board {...board} side={undefined} lit={lit} y={800} w={Math.min(150, Math.floor(920 / values.length) - 16)} />
+  );
+};
+
+const OpeningBro: React.FC<{board: BoardSpec; pose: PoseName}> = ({board, pose}) => <Bro pose={pose} width={board.layout === 'stack' ? 450 : 270} x={board.layout === 'stack' ? 575 : 765} y={board.layout === 'stack' ? 880 : 1160} />;
+
+const Hook: React.FC<P> = ({d, dur}) => (
+  <>
+    <Words lines={d.lines} size={145} at={-30} top={205} />
+    <Puzzle board={d.board} dur={dur} />
+    <div style={{position: 'absolute', top: d.board.layout === 'stack' ? 1285 : 1210, left: 40, width: d.board.layout === 'stack' ? 480 : 660, textAlign: 'center', fontFamily: ANTON, fontSize: 72, color: YELLOW, textTransform: 'uppercase'}}>{d.ask}</div>
+    <OpeningBro board={d.board} pose="shock" />
   </>
 );
 
+/** the series line: a badge drops onto the same puzzle, so the viewer never loses it */
 const Series: React.FC<P> = ({d, ep}) => {
-  const p = useSpring(4, 9);
+  const p = useSpring(0, 11);
+  const opening = ep.scenes[0].data;
+  const name = String(ep.dsa.name);
   return (
     <>
-      <Words lines={['Welcome to', 'question']} size={125} top={220} />
-      <div style={{position: 'absolute', top: 500, left: 0, right: 0, textAlign: 'center', transform: `scale(${2.4 - Math.min(1, p) * 1.4})`, opacity: Math.min(1, p * 2)}}>
-        <div style={{fontFamily: ANTON, fontSize: 340, lineHeight: 1.1, color: YELLOW}}>
+      <div style={{position: 'absolute', top: 225, left: 40, right: 40, textAlign: 'center', transform: `translateY(${(1 - p) * -90}px)`}}>
+        <div style={{display: 'inline-block', fontFamily: ANTON, fontSize: 170, lineHeight: 1.18, color: '#101010', background: YELLOW, borderRadius: 30, padding: '0 46px'}}>
           {ep.dsa.n}
-          <span style={{color: WHITE, fontSize: 170}}> / {d.total}</span>
+          <span style={{fontSize: 100}}> / {d.total}</span>
         </div>
-        <div style={{fontFamily: ANTON, fontSize: 92, color: WHITE, textTransform: 'uppercase'}}>popular LeetCode questions</div>
+        <div style={{fontFamily: ANTON, fontSize: Math.min(110, Math.floor(980 / (name.length * 0.5))), lineHeight: 1.25, color: WHITE, textTransform: 'uppercase', marginTop: 12, whiteSpace: 'nowrap'}}>{name}</div>
+        <div style={{fontFamily: ANTON, fontSize: 52, color: MUTED, textTransform: 'uppercase'}}>popular LeetCode questions</div>
       </div>
-      <Bro pose="thumbsup" width={440} x={320} y={1230} />
+      <Puzzle board={opening.board} dur={1} done />
+      <OpeningBro board={opening.board} pose="thumbsup" />
     </>
   );
 };
@@ -205,19 +263,19 @@ const Teach: React.FC<P> = ({d, dur}) => {
     <>
       <Head title={d.title} note={d.note} color={d.crash && fall > 0 ? RED : YELLOW} />
       <div style={{position: 'absolute', inset: 0, transformOrigin: '50% 1300px', transform: `rotate(${fall * 38}deg) translate(${fall * 120}px, ${fall * 160}px)`}}>
-        <Board {...d.board} y={700} drop={d.drop} tone={GREEN} />
+        <Board {...d.board} y={d.board.side ? 610 : 700} drop={d.drop} tone={GREEN} />
       </div>
-      {d.result ? <Pill text={d.result} color={GREEN} top={1360} at={Math.round(dur * 0.45)} /> : null}
-      {d.crash && fall > 0.5 ? <Pill text="CRASH!" color={RED} top={1360} size={110} at={Math.round(dur * 0.7)} /> : null}
+      {d.result ? <Pill text={d.result} color={GREEN} top={1260} at={Math.round(dur * 0.45)} /> : null}
+      {d.crash && fall > 0.5 ? <Pill text="CRASH!" color={RED} top={1220} size={100} at={Math.round(dur * 0.7)} /> : null}
     </>
   );
 };
 
 const Catch: React.FC<P> = ({d, dur}) => (
   <>
-    <Words lines={d.lines} size={190} top={380} over={dur * 0.4} />
-    <Pill text={d.tag} color={RED} top={1100} size={72} at={Math.round(dur * 0.4)} />
-    <Bro pose="point" width={440} x={320} y={1260} />
+    <Words lines={d.lines} size={180} top={270} over={dur * 0.4} />
+    <Pill text={d.tag} color={RED} top={900} size={72} at={Math.round(dur * 0.4)} />
+    <Bro pose="point" width={360} x={360} y={1040} />
   </>
 );
 
@@ -231,7 +289,7 @@ const Guess: React.FC<P> = ({d, dur}) => {
       <div style={{position: 'absolute', top: 720, left: 130, right: 130, background: YELLOW, borderRadius: 40, padding: '40px 30px', textAlign: 'center', transform: `rotate(-3deg) scale(${0.8 + p * 0.2})`, boxShadow: `18px 18px 0 ${WHITE}`}}>
         <div style={{fontFamily: ANTON, fontSize: 110, color: '#101010', textTransform: 'uppercase', lineHeight: 1.15}}>{d.sticker}</div>
       </div>
-      <div style={{position: 'absolute', top: 1090, left: 0, right: 0, textAlign: 'center', fontFamily: ANTON, fontSize: 210, color: YELLOW}}>{n}</div>
+      <div style={{position: 'absolute', top: 1030, left: 0, right: 0, textAlign: 'center', fontFamily: ANTON, fontSize: 200, color: YELLOW}}>{n}</div>
     </>
   );
 };
@@ -244,7 +302,7 @@ const Brute: React.FC<P> = ({d, dur}) => {
   return (
     <>
       <Head title={d.title} note={d.note} color={d.bad ? RED : YELLOW} />
-      <CodeBox lines={d.code} line={d.line} top={480} height={400} />
+      <CodeBox lines={d.code} line={d.line} top={500} height={385} />
       <Board {...d.board} y={920} h={d.board.layout === 'stack' ? 112 : undefined} w={d.board.layout === 'stack' ? 290 : undefined} lit={d.scan ? [order[k]] : d.board.lit} tone={RED} />
     </>
   );
@@ -255,18 +313,23 @@ const Trap: React.FC<P> = ({d, dur}) => {
   const frame = useCurrentFrame();
   const p = useSpring(Math.round(dur * 0.35), 9);
   const shake = d.bad && frame > dur * 0.4 && frame < dur * 0.7 ? (frame % 2 ? 14 : -14) : 0;
+  const row = d.board.layout === 'row';
   return (
     <>
       <Head title={d.title} note={d.note} color={d.bad ? RED : YELLOW} />
-      <div style={{position: 'absolute', top: 0, left: 20, width: 520, height: H}}>
-        <Board {...d.board} side={undefined} y={700} w={290} h={138} />
-      </div>
-      <div style={{position: 'absolute', top: 760, left: 580, width: 430, textAlign: 'center', transform: `translateX(${shake}px) scale(${0.85 + p * 0.15})`}}>
+      {row ? (
+        <Board {...d.board} side={undefined} y={470} />
+      ) : (
+        <div style={{position: 'absolute', top: 0, left: 20, width: 520, height: H}}>
+          <Board {...d.board} side={undefined} y={700} w={290} h={138} />
+        </div>
+      )}
+      <div style={{position: 'absolute', top: row ? 800 : 760, left: row ? 325 : 580, width: 430, textAlign: 'center', transform: `translateX(${shake}px) scale(${0.85 + p * 0.15})`}}>
         <div style={{fontFamily: FONT.mono, fontWeight: 800, fontSize: 50, color: MUTED}}>{d.box.label}</div>
         <div style={{marginTop: 16, height: 280, borderRadius: 40, border: `10px solid ${d.bad ? RED : YELLOW}`, background: d.bad ? '#3a1018' : CARD, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: ANTON, fontSize: 220, color: WHITE}}>{d.box.value}</div>
         {d.bad ? <div style={{fontFamily: ANTON, fontSize: 100, color: RED, marginTop: 18, opacity: Math.min(1, p)}}>WRONG!</div> : null}
       </div>
-      <Bro pose={d.bad ? 'facepalm' : 'explain'} width={360} x={360} y={1320} />
+      <Bro pose={d.bad ? 'facepalm' : 'explain'} width={row ? 270 : 280} x={row ? 765 : 190} y={row ? 1150 : 1045} />
     </>
   );
 };
@@ -278,7 +341,7 @@ const Insight: React.FC<P> = ({d, dur}) => {
   return (
     <>
       <Head title={d.title} note={d.note} color={GREEN} />
-      <Board {...d.board} shown={d.grow ? grown : undefined} y={760} />
+      <Board {...d.board} shown={d.grow ? grown : undefined} y={d.board.side ? 640 : 760} />
     </>
   );
 };
@@ -289,7 +352,7 @@ const Code: React.FC<P> = ({d, dur}) => {
   return (
     <>
       <Words lines={d.lines} over={dur * 0.2} />
-      <CodeBox lines={d.code} line={[d.focus[idx]]} top={560} height={850} max={54} />
+      <CodeBox lines={d.code} line={[d.focus[idx]]} top={520} height={830} max={54} />
     </>
   );
 };
@@ -305,8 +368,8 @@ const DryRun: React.FC<P> = ({d, ep}) => {
   return (
     <>
       <Head title={d.title} note={d.note} />
-      <CodeBox lines={code.slice(from, to + 1)} line={d.line.map((i: number) => i - from)} top={480} height={400} />
-      <Board {...d.board} y={stack ? 920 : 900} h={stack ? 112 : undefined} w={stack ? 290 : undefined} tone={GREEN} />
+      <CodeBox lines={code.slice(from, to + 1)} line={d.line.map((i: number) => i - from)} top={500} height={345} />
+      <Board {...d.board} y={stack ? 870 : 820} h={stack ? (d.board.values.length > 3 || d.board.slots === 4 ? 92 : 104) : undefined} w={stack ? 290 : undefined} tone={GREEN} />
     </>
   );
 };
@@ -330,7 +393,7 @@ const Compare: React.FC<P> = ({d, dur}) => {
       <Words lines={d.lines} top={220} />
       {card(d.slow, RED, slow, 520)}
       {card(d.fast, GREEN, fast, 920)}
-      <Pill text={d.note} top={1290} size={56} at={Math.round(dur * 0.5)} />
+      <Pill text={d.note} top={1292} size={50} at={Math.round(dur * 0.5)} />
     </>
   );
 };
@@ -343,11 +406,11 @@ const Say: React.FC<P> = ({d, dur}) => {
   return (
     <>
       <Words lines={d.lines} top={240} />
-      <div style={{position: 'absolute', top: 640, left: 70, right: 70, background: WHITE, borderRadius: 44, padding: '56px 56px', fontFamily: FONT.sans, fontWeight: 900, fontSize: 72, lineHeight: 1.28, color: '#101010', boxShadow: `18px 18px 0 ${YELLOW}`}}>
+      <div style={{position: 'absolute', top: 540, left: 70, right: 70, background: WHITE, borderRadius: 44, padding: '50px 56px', fontFamily: FONT.sans, fontWeight: 900, fontSize: 66, lineHeight: 1.28, color: '#101010', boxShadow: `18px 18px 0 ${YELLOW}`}}>
         “{text.slice(0, shown)}
         <span style={{opacity: 0}}>{text.slice(shown)}</span>”
       </div>
-      <Bro pose="explain" width={420} x={330} y={1290} />
+      <Bro pose="explain" width={260} x={760} y={1190} />
     </>
   );
 };
@@ -389,7 +452,7 @@ const KINDS: Record<string, React.FC<P>> = {hook: Hook, series: Series, concept:
 
 /* ---------------------------------------------------------------- show: cuts, meter, pop-ups, sound */
 /** how each part arrives; `fx` on a scene overrides it */
-const FX: Record<string, string> = {hook: 'none', series: 'zoom', concept: 'whip', ops: 'punch', catch: 'glitch', guess: 'zoom', brute: 'whip', trap: 'punch', insight: 'flash', code: 'whip', dryrun: 'punch', compare: 'zoom', say: 'whip', ask: 'flash'};
+const FX: Record<string, string> = {hook: 'none', series: 'none', concept: 'whip', ops: 'punch', catch: 'glitch', guess: 'zoom', brute: 'whip', trap: 'punch', insight: 'flash', code: 'whip', dryrun: 'punch', compare: 'zoom', say: 'whip', ask: 'flash'};
 
 const Cut: React.FC<{fx: string; children: React.ReactNode}> = ({fx, children}) => {
   const frame = useCurrentFrame();
@@ -432,18 +495,66 @@ const Header: React.FC<{level?: string; mood: number; from: number; since: numbe
   );
 };
 
+/** how far into its scene a nudge appears */
+const NUDGE_AT = 0.35;
+
 /** a bouncing nudge in the middle of the reel: {icon: like|comment|share|follow|save, text} */
 const Nudge: React.FC<{pop: {icon: string; text: string}; dur: number}> = ({pop, dur}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const at = Math.round(dur * 0.35);
+  const at = Math.round(dur * NUDGE_AT);
   const p = spring({frame: frame - at, fps, config: {damping: 8, stiffness: 220}});
   if (frame < at) return null;
   return (
-    <div style={{position: 'absolute', top: 1440, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${Math.max(0, p)}) rotate(${Math.sin(frame / 4) * 2.5}deg)`}}>
+    <div style={{position: 'absolute', top: 126, left: 0, right: 0, display: 'flex', justifyContent: 'center', transform: `scale(${Math.max(0, p)}) rotate(${Math.sin(frame / 4) * 2.5}deg)`}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 20, background: TINT[pop.icon] ?? YELLOW, borderRadius: 60, padding: '12px 44px', boxShadow: '0 12px 30px #000a'}}>
         <svg width={64} height={64} viewBox="0 0 24 24" fill="#101010">{ICONS[pop.icon]}</svg>
         <span style={{fontFamily: ANTON, fontSize: 58, color: '#101010', textTransform: 'uppercase'}}>{pop.text}</span>
+      </div>
+    </div>
+  );
+};
+
+/** the voice as running captions: a short group of words at a time, the spoken one in yellow */
+export const captionGroups = (words: {text: string; startMs: number; endMs: number; scene: number}[], max = 24) => {
+  const groups: (typeof words)[] = [];
+  let cur: typeof words = [];
+  const close = () => {
+    if (cur.length) groups.push(cur);
+    cur = [];
+  };
+  for (const w of words) {
+    const length = [...cur, w].map((x) => x.text).join(' ').length;
+    if (cur.length && (cur[0].scene !== w.scene || length > max)) close();
+    cur.push(w);
+    if (/[.?!:]$/.test(w.text)) close();
+  }
+  close();
+  return groups;
+};
+
+const Subtitles: React.FC<{words: any[]}> = ({words}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const groups = React.useMemo(() => captionGroups(words), [words]);
+  const ms = (frame / fps) * 1000;
+  let at = -1;
+  groups.forEach((g, i) => {
+    if (ms >= g[0].startMs - 80) at = i;
+  });
+  // the first words are on screen from frame 0; a group leaves shortly after it was said
+  const group = groups[Math.max(0, at)];
+  if (!group || (at >= 0 && ms > group[group.length - 1].endMs + 600)) return null;
+  const length = group.map((w) => w.text).join(' ').length;
+  return (
+    <div style={{position: 'absolute', top: 1395, left: 30, right: 30, display: 'flex', justifyContent: 'center'}}>
+      <div style={{fontFamily: FONT.sans, fontWeight: 900, fontSize: Math.min(60, Math.floor(1550 / Math.max(1, length))), lineHeight: 1.35, whiteSpace: 'nowrap', color: WHITE, background: '#000000d9', borderRadius: 22, padding: '8px 30px'}}>
+        {group.map((w, i) => (
+          <span key={i} style={{color: ms >= w.startMs - 40 && ms < (group[i + 1]?.startMs ?? Infinity) - 40 ? YELLOW : WHITE}}>
+            {i ? ' ' : ''}
+            {w.text}
+          </span>
+        ))}
       </div>
     </div>
   );
@@ -519,7 +630,8 @@ export const Dsa2Reel: React.FC<{episode: any; timings: any}> = ({episode, timin
             </Sequence>
           );
         })}
-        {episode.scenes[cur].kind === 'hook' ? null : (
+        {episode.scenes[cur].kind === 'ask' ? null : <Subtitles words={timings.words ?? []} />}
+        {episode.scenes[cur].kind === 'hook' || (episode.scenes[cur].pop && frame >= starts[cur] + Math.round(durs[cur] * NUDGE_AT)) ? null : (
           <Header level={episode.scenes[cur].level} mood={episode.scenes[cur].meter ?? 50} from={episode.scenes[Math.max(0, cur - 1)].meter ?? 50} since={starts[cur]} />
         )}
       </AbsoluteFill>

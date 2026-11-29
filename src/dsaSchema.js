@@ -100,7 +100,10 @@ const board = z
 const lines = (max) => z.array(z.string().min(1).max(18)).min(1).max(max);
 const d2 = (shape) => z.object(shape).strict();
 
-export const DSA2_ORDER = ['hook', 'series', 'concept', 'ops', 'catch', 'guess', 'brute', 'trap', 'insight', 'code', 'dryrun', 'compare', 'say', 'ask'];
+// the question comes straight after the series badge; the data structure is taught just before the idea that needs it
+export const DSA2_ORDER = ['hook', 'series', 'ops', 'catch', 'guess', 'brute', 'trap', 'concept', 'insight', 'code', 'dryrun', 'compare', 'say', 'ask'];
+/** the order of the reels already posted (questions 3 and 4) */
+export const DSA2_ORDER_V1 = ['hook', 'series', 'concept', 'ops', 'catch', 'guess', 'brute', 'trap', 'insight', 'code', 'dryrun', 'compare', 'say', 'ask'];
 /** parts that may take several scenes (one per step, so voice and picture move together); "trap" may be left out */
 export const DSA2_REPEAT = ['concept', 'ops', 'brute', 'trap', 'insight', 'dryrun'];
 // teaching pictures may start empty and fill up step by step

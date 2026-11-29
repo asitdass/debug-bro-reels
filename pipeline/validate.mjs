@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {episodeSchema} from '../src/schema.js';
-import {DSA2_ORDER, DSA2_REPEAT, checkDsa2Scene, checkDsaScene, notesSchema} from '../src/dsaSchema.js';
+import {DSA2_ORDER, DSA2_ORDER_V1, DSA2_REPEAT, checkDsa2Scene, checkDsaScene, notesSchema} from '../src/dsaSchema.js';
 import {dsaEpisodes, nextQuestion} from './dsa-order.mjs';
 import {checkLearning} from './review-gate.mjs';
 import {ROOT, epDir, latestSlug, readJSON} from './util.mjs';
@@ -169,8 +169,10 @@ function validateDsa2(ep, errors, warnings) {
   const sc = ep.scenes;
   // some parts take one scene per step; "trap" may be left out when a problem has no tempting shortcut
   const seen = sc.map((s) => s.kind).filter((k, i, all) => !(DSA2_REPEAT.includes(k) && all[i - 1] === k));
-  const wanted = DSA2_ORDER.filter((k) => k !== 'trap' || seen.includes('trap'));
-  if (sc.some((s) => s.type !== 'dsa2') || seen.join(' ') !== wanted.join(' ')) errors.push(`scenes must be, in order: ${DSA2_ORDER.join(', ')} (all type "dsa2"; ${DSA2_REPEAT.join(', ')} repeat; trap is optional)`);
+  const posted = readJSON(path.join(ROOT, 'data/published.json'), []).some((p) => p.slug === ep.slug);
+  const order = posted && seen[2] === 'concept' ? DSA2_ORDER_V1 : DSA2_ORDER;
+  const wanted = order.filter((k) => k !== 'trap' || seen.includes('trap'));
+  if (sc.some((s) => s.type !== 'dsa2') || seen.join(' ') !== wanted.join(' ')) errors.push(`scenes must be, in order: ${order.join(', ')} (all type "dsa2"; ${DSA2_REPEAT.join(', ')} repeat; trap is optional)`);
   const count = (kind) => sc.filter((s) => s.kind === kind).length;
   const steps = sc.filter((s) => s.kind === 'dryrun');
   if (steps.length < 3 || steps.length > 8) errors.push(`${steps.length} dry-run steps; show 3 to 8`);
