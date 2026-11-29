@@ -250,6 +250,42 @@
           "metric": "follows"
         }
       ]
+    },
+    {
+      "slug": "dsa101-04-contains-duplicate",
+      "readAt": "2026-11-29T05:54:00.579Z",
+      "numbers": "132 views, reach 112, 1 like, 1 comment, 0 saves, 1 share (0.76% of views), skip rate 65%, avg watch 12.2 s of 130.5 s (9%), 2 h old (very early, under 24 h). Viewers, follows and non-follower % not available from the API read. For comparison: dsa101-03 at 13 h: 514 views, skip 51.9%, avg watch 18.7 s; dsa101-02 at 12 h: 181 views, skip 65.6%, avg watch 12.1 s; dsa101-01 at 10 h: 313 views, skip 62%",
+      "worked": [
+        "First comment on any DSA-101 reel (1 comment at 2 h) after the guess screen asked viewers to comment before the solution (early-comment-ask); one comment, so a hypothesis only and it may not be from a viewer",
+        "132 views at 2 h is a normal first test batch, so the reel is not judged yet"
+      ],
+      "failed": [
+        "Skip rate 65% is back at the dsa101-01/02 level (62-65.6%) and above dsa101-03 (51.9%), although frame 0 shows the six numbers and a Google line (puzzle-on-first-frame still applied); at 2 h this is a small first batch, so only a hypothesis. The opening line is a spoken question with a trap (\"All numbers different? You said yes? Wrong.\") and the stated experiment was to lower skip rate with a company name plus a puzzle that looks all different - not shown to work yet",
+        "Avg watch 12.2 s of 130.5 s (9%) is the lowest share of the DSA-101 reels so far; the shorter-lesson goal (shorter than Question 3, 153 s) was met in length (130.5 s) but 23 scenes is still long",
+        "Ending still asks like + comment + share + follow in one line (one-end-ask not applied); saves 0"
+      ],
+      "fixes": [
+        {
+          "id": "one-end-ask",
+          "change": "End on one ask only, not like + comment + share + follow",
+          "metric": "comments"
+        },
+        {
+          "id": "recheck-after-24h",
+          "change": "Do not judge skip rate or views on this reel until it is 24 h old; compare against dsa101-03 at the same age before changing the opening again",
+          "metric": "skipRate"
+        },
+        {
+          "id": "shorter-lesson",
+          "change": "Keep the lesson under about 120 s: cut one concept or dry-run scene",
+          "metric": "avgWatchSec"
+        },
+        {
+          "id": "follow-reason",
+          "change": "Keep naming the next question",
+          "metric": "follows"
+        }
+      ]
     }
   ]
 }
