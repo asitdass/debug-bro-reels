@@ -109,5 +109,14 @@
     "postedAt": "2026-11-29T03:54:52.067Z",
     "kind": "reel",
     "delivered": "telegram"
+  },
+  {
+    "slug": "dsa101-05-valid-anagram",
+    "topic": "LeetCode 242 Valid Anagram: one tally of letters",
+    "pillar": "interview",
+    "title": "Valid Anagram: count, then take back",
+    "postedAt": "2026-11-29T06:45:39.101Z",
+    "kind": "reel",
+    "delivered": "telegram"
   }
 ]
