@@ -76,10 +76,10 @@
   {
    "type": "dsa2",
    "kind": "hook",
-   "vo": "Google interview. All numbers different? You said yes? Wrong.",
+   "vo": "Interview round. All numbers different? You said yes? Wrong.",
    "data": {
     "lines": [
-     "Google",
+     "Interview",
      "round.",
      "All *unique?*"
     ],
