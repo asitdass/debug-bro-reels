@@ -31,6 +31,10 @@ on:
         description: "No fresh Instagram review available: use the last saved one"
         type: boolean
         default: false
+      resend:
+        description: "Send again even if this episode was already delivered"
+        type: boolean
+        default: false
   # used by dsa-schedule.yml
   workflow_call:
     inputs:
@@ -47,6 +51,9 @@ on:
         type: boolean
         default: false
       unattended:
+        type: boolean
+        default: false
+      resend:
         type: boolean
         default: false
 
@@ -115,6 +122,14 @@ jobs:
             [ "$POSTED" = "yes" ] && SKIP=yes
             # GitHub can start scheduled runs hours late; never post outside the evening slot
             { [ "$NOW" -lt 1700 ] || [ "$NOW" -gt 2330 ]; } && SKIP=yes
+          fi
+          # two runs can pick the same pending episode; this job waited for the other one, so its log is checked out here
+          if [ -n "$SLUG" ] && [ "${{ inputs.publish }}" = "true" ] && [ "${{ inputs.resend }}" != "true" ]; then
+            SENT=$(node pipeline/delivered.mjs "$SLUG")
+            if [ "$SENT" = "yes" ]; then
+              SKIP=yes
+              echo "$SLUG was already delivered. To send it again, run this workflow with \"resend\" ticked."
+            fi
           fi
           echo "skip=$SKIP" >> $GITHUB_OUTPUT
           echo "slug=$SLUG" >> $GITHUB_OUTPUT
