@@ -71,6 +71,8 @@ line you'll remember. For developers and curious app users, 18–30, India.
 - The payoff's helper values are what the code would really hold. Code lines stay inside the panel.
 - Logos appear only on the cover, under "Prep for", with "Not affiliated with these companies". Never in the reel, and
   never beside a claim that a company asks the question.
+- The hook's words are Asit's choice. A company name in a practice-scenario hook ("Google round") is flagged in the
+  review notes if it worries you, never rewritten.
 
 ## Mascot
 Debug Bro is a flat vector puppet of Asit (src/components/Mascot.tsx): curly hair, full beard, open dotted charcoal

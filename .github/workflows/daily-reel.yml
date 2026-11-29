@@ -213,6 +213,9 @@ jobs:
             DSA-101 episodes (slug starts with "dsa"): the checklist's DSA section applies instead of the stage-style items.
             All on-screen text is in each scene's "data" (fields: .claude/skills/make-episode/dsa.md) and you may edit those
             text fields, but never change code lines, numbers, quiz answers or notes.json. Report a wrong one in review.md.
+            The hook is Asit's choice: never edit the first scene (its words or anything else in it), "caption" or "hooks";
+            those edits are undone. If the hook has a problem, such as a layout fault or a company name that could read as
+            a claim, write it in review.md as "NOTE: ..." and change nothing.
             Do not edit src/, pipeline/ or any other file. Do not commit.
           claude_args: >-
             --max-turns 40
@@ -224,6 +227,8 @@ jobs:
           git config user.name "debug-bro-bot"
           git config user.email "debug-bro-bot@users.noreply.github.com"
           [ -f "out/${{ steps.ep.outputs.slug }}/review.md" ] && cat "out/${{ steps.ep.outputs.slug }}/review.md"
+          # enforced here, not left to the prompt: the frame check cannot change the hook or the caption
+          node pipeline/keep-hook.mjs "${{ steps.ep.outputs.slug }}"
           git add episodes
           git diff --cached --quiet || (git commit -m "review: ${{ steps.ep.outputs.slug }}" && git pull --rebase -q && git push)
 
