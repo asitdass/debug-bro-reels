@@ -130,7 +130,8 @@ export const DSA2_DATA = {
   dryrun: d2({title, note, board: runBoard, show: z.tuple([lineNo, lineNo]), line: z.array(lineNo).min(1).max(3)}),
   compare: d2({lines: lines(1), slow: side, fast: side, note: s(26)}),
   say: d2({lines: lines(2), quote: s(110)}),
-  ask: d2({lines: lines(2)}),
+  // one line only: the like/comment/share/follow buttons start right under it
+  ask: d2({lines: lines(1)}),
 };
 
 export function checkDsa2Scene(scene) {

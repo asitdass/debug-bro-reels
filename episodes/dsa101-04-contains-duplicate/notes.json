@@ -1,0 +1,125 @@
+{
+ "title": "Contains Duplicate: let a set remember",
+ "problem": "You get a list of whole numbers. Answer true if any value appears at least twice. Answer false if every value is different.",
+ "examples": [
+  {
+   "input": "[18, 47, 81, 74, 39, 47]",
+   "output": "true",
+   "why": "47 appears at two places."
+  },
+  {
+   "input": "[1, 2, 3]",
+   "output": "false",
+   "why": "No value repeats."
+  },
+  {
+   "input": "[5]",
+   "output": "false",
+   "why": "One number cannot repeat."
+  }
+ ],
+ "analogy": "Think of a guard with a guest list. Each person who walks in gives a name. The guard checks the list first. If the name is already there, someone has come twice. If not, the guard writes it down and lets the next person in.",
+ "brute": {
+  "explain": "Compare every number with each number before it. It is simple and needs no extra memory, but the number of comparisons grows with the square of the list length: a million numbers can need about five hundred billion comparisons.",
+  "time": "O(n^2)",
+  "space": "O(1)",
+  "code": "class Solution:\n    def containsDuplicate(self, nums):\n        for i in range(len(nums)):\n            for j in range(i):       # every number before nums[i]\n                if nums[i] == nums[j]:\n                    return True\n        return False"
+ },
+ "insight": [
+  "The slow part is searching the earlier numbers again and again.",
+  "A hash set keeps those earlier numbers and answers \"is x inside?\" in constant time on average.",
+  "So one pass is enough: check the set, then add the number. The moment a check succeeds, there is a repeat."
+ ],
+ "steps": [
+  "Start with an empty set.",
+  "Read the numbers one at a time.",
+  "If the number is already in the set, return true.",
+  "Otherwise add it to the set.",
+  "If the list ends, return false."
+ ],
+ "dryRun": {
+  "input": "[3, 8, 5, 8]",
+  "headers": [
+   "number",
+   "in the set?",
+   "set after",
+   "returns"
+  ],
+  "rows": [
+   [
+    "3",
+    "no",
+    "{3}",
+    "-"
+   ],
+   [
+    "8",
+    "no",
+    "{3, 8}",
+    "-"
+   ],
+   [
+    "5",
+    "no",
+    "{3, 8, 5}",
+    "-"
+   ],
+   [
+    "8",
+    "yes",
+    "{3, 8, 5}",
+    "true"
+   ]
+  ]
+ },
+ "code": {
+  "python": {
+   "code": "class Solution:\n    def containsDuplicate(self, nums):\n        seen = set()                 # every number we have passed\n        for x in nums:\n            if x in seen:            # an earlier copy exists\n                return True\n            seen.add(x)\n        return False",
+   "note": "set() gives constant-time membership checks on average. A one-line version is len(set(nums)) < len(nums), which always reads the whole list.",
+   "test": "s = Solution()\nassert s.containsDuplicate([18, 47, 81, 74, 39, 47]) is True\nassert s.containsDuplicate([1, 2, 3]) is False\nassert s.containsDuplicate([5]) is False\nassert s.containsDuplicate([-1, 0, -1]) is True\nassert s.containsDuplicate([7, 7]) is True\nassert s.containsDuplicate([1000000000, -1000000000]) is False\nassert s.containsDuplicate(list(range(2000))) is False\n"
+  },
+  "java": {
+   "code": "import java.util.HashSet;\nimport java.util.Set;\n\nclass Solution {\n    public boolean containsDuplicate(int[] nums) {\n        Set<Integer> seen = new HashSet<>();\n        for (int x : nums) {\n            // add() returns false when x is already in the set\n            if (!seen.add(x)) {\n                return true;\n            }\n        }\n        return false;\n    }\n}",
+   "note": "HashSet.add returns false for a value that is already present, so one call both checks and adds.",
+   "test": "public class Main {\n    static void check(int[] nums, boolean want) {\n        if (new Solution().containsDuplicate(nums) != want) System.exit(1);\n    }\n    public static void main(String[] args) {\n        check(new int[]{18, 47, 81, 74, 39, 47}, true);\n        check(new int[]{1, 2, 3}, false);\n        check(new int[]{5}, false);\n        check(new int[]{-1, 0, -1}, true);\n        check(new int[]{1000, 2000, 1000}, true);\n        check(new int[]{1000000000, -1000000000}, false);\n    }\n}"
+  },
+  "cpp": {
+   "code": "#include <unordered_set>\n#include <vector>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool containsDuplicate(vector<int>& nums) {\n        unordered_set<int> seen;\n        for (int x : nums) {\n            // insert().second is false when x is already in the set\n            if (!seen.insert(x).second) {\n                return true;\n            }\n        }\n        return false;\n    }\n};",
+   "note": "unordered_set.insert returns a pair; its second part is false when the value was already there.",
+   "test": "#include <cstdlib>\nstatic void check(vector<int> nums, bool want) {\n    Solution s;\n    if (s.containsDuplicate(nums) != want) exit(1);\n}\nint main() {\n    check({18, 47, 81, 74, 39, 47}, true);\n    check({1, 2, 3}, false);\n    check({5}, false);\n    check({-1, 0, -1}, true);\n    check({7, 7}, true);\n    check({1000000000, -1000000000}, false);\n    return 0;\n}"
+  },
+  "javascript": {
+   "code": "function containsDuplicate(nums) {\n  const seen = new Set(); // every number we have passed\n  for (const x of nums) {\n    if (seen.has(x)) return true;\n    seen.add(x);\n  }\n  return false;\n}",
+   "note": "Set has constant-time has and add on average.",
+   "test": "const check = (nums, want) => {\n  if (containsDuplicate(nums) !== want) throw new Error(`wrong for ${nums}`);\n};\ncheck([18, 47, 81, 74, 39, 47], true);\ncheck([1, 2, 3], false);\ncheck([5], false);\ncheck([-1, 0, -1], true);\ncheck([7, 7], true);\ncheck([1000000000, -1000000000], false);\n"
+  }
+ },
+ "complexity": {
+  "time": "O(n)",
+  "timeWhy": "One pass, with an average constant-time check and insert for each number.",
+  "space": "O(n)",
+  "spaceWhy": "In the worst case every number is different and all of them are stored."
+ },
+ "mistakes": [
+  "Using a list for the seen numbers: each search then scans the list, and you are back to O(n^2).",
+  "Returning false inside the loop, before every number has been read.",
+  "In the two-loop version, comparing a number with itself."
+ ],
+ "interview": [
+  "Say the two-loop idea first and give its cost.",
+  "Then say: I keep a set of seen numbers, so one pass is enough on average.",
+  "Mention the trade: sorting and comparing neighbours takes O(n log n) time but can avoid the extra set."
+ ],
+ "practice": [
+  {
+   "name": "Two Sum",
+   "leetcode": 1,
+   "why": "Revise \"have I seen this before?\" with a hash map."
+  },
+  {
+   "name": "Longest Consecutive Sequence",
+   "leetcode": 128,
+   "why": "A set lookup turns a sorting idea into one pass."
+  }
+ ]
+}

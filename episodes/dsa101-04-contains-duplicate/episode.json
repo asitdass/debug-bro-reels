@@ -1,0 +1,746 @@
+{
+ "slug": "dsa101-04-contains-duplicate",
+ "number": 10,
+ "series": "DSA-101",
+ "title": "Contains Duplicate: let a set remember",
+ "topic": "LeetCode 217 Contains Duplicate: one pass with a hash set",
+ "pillar": "interview",
+ "format": "whiteboard",
+ "style": "dsa2",
+ "dsa": {
+  "n": 4,
+  "leetcode": 217,
+  "name": "Contains Duplicate",
+  "difficulty": "Easy",
+  "category": "Arrays & Hashing",
+  "companies": [],
+  "hook": "wrong-answer"
+ },
+ "cover": {
+  "art": [
+   "47",
+   "18",
+   "47"
+  ],
+  "note": "twins?",
+  "pose": "shock"
+ },
+ "experiment": {
+  "change": "A company name plus a puzzle that looks all different on frame 0, in a shorter lesson than Question 3",
+  "why": "Test whether a quick wrong answer lowers skip rate, and whether a shorter reel is watched further",
+  "metric": "skip-rate"
+ },
+ "hooks": [
+  "Google round. All unique? You said yes? Wrong.",
+  "Placements next month. Can you spot the repeat?",
+  "Six numbers. All different? Look again."
+ ],
+ "learnedFrom": {
+  "slug": "dsa101-03-min-stack",
+  "fix": "early-comment-ask",
+  "how": "The guess screen, before any solution, asks viewers to comment their guess"
+ },
+ "leadMagnet": {
+  "keyword": "DUPLICATE",
+  "promise": "the Contains Duplicate notes PDF with code in 4 languages"
+ },
+ "voice": {
+  "engine": "sarvam",
+  "voiceId": "sunny_en_social",
+  "lang": "en-IN",
+  "fallbackVoiceId": "en-IN-PrabhatNeural",
+  "rate": "+5%"
+ },
+ "caption": "Google round: 18, 47, 81, 74, 39, 47. All different? 👀\n\nWelcome to DSA-101: two interview classics every day.\nQuestion 4: Contains Duplicate (LeetCode #217)\nFrom two loops to a set that remembers, with a full dry run.\n\n👇 Comment DUPLICATE for the full notes PDF in Python, Java, C++ and JavaScript.\n\nSave it, share it with your placement friend and follow for more questions.",
+ "hashtags": [
+  "#dsa",
+  "#leetcode",
+  "#codinginterview",
+  "#programming",
+  "#computerscience"
+ ],
+ "keywords": [
+  "contains duplicate",
+  "leetcode 217",
+  "hash set",
+  "dsa 101",
+  "coding interview",
+  "arrays",
+  "time complexity"
+ ],
+ "coverText": "CONTAINS DUPLICATE",
+ "sources": [
+  "https://leetcode.com/problems/contains-duplicate/"
+ ],
+ "scenes": [
+  {
+   "type": "dsa2",
+   "kind": "hook",
+   "vo": "Google interview. All numbers different? You said yes? Wrong.",
+   "data": {
+    "lines": [
+     "Google",
+     "round.",
+     "All *unique?*"
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      18,
+      47,
+      81,
+      74,
+      39,
+      47
+     ]
+    },
+    "ask": "yes or no?"
+   },
+   "meter": 50
+  },
+  {
+   "type": "dsa2",
+   "kind": "series",
+   "vo": "Welcome to question four of one hundred fifty popular LeetCode questions.",
+   "data": {
+    "total": 150
+   },
+   "meter": 50
+  },
+  {
+   "type": "dsa2",
+   "kind": "concept",
+   "vo": "First, meet the set. Think of a guest list: every name is written only once.",
+   "data": {
+    "title": "A set",
+    "note": "A list with no repeats",
+    "board": {
+     "layout": "row",
+     "values": [
+      18,
+      47,
+      81
+     ],
+     "side": {
+      "title": "set",
+      "values": [
+       18,
+       47,
+       81
+      ]
+     }
+    }
+   },
+   "meter": 55,
+   "level": "1/6 Set"
+  },
+  {
+   "type": "dsa2",
+   "kind": "concept",
+   "vo": "Its superpower: ask if a number is inside, and it answers almost instantly.",
+   "data": {
+    "title": "One look",
+    "note": "Is 47 inside? Yes",
+    "board": {
+     "layout": "row",
+     "values": [
+      18,
+      47,
+      81
+     ],
+     "side": {
+      "title": "set",
+      "values": [
+       18,
+       47,
+       81
+      ]
+     },
+     "lit": [
+      1
+     ]
+    },
+    "result": "47: found"
+   },
+   "meter": 60,
+   "level": "1/6 Set"
+  },
+  {
+   "type": "dsa2",
+   "kind": "ops",
+   "vo": "Now the question. You get a list of numbers. If any number appears twice, answer true. Here, forty seven does.",
+   "data": {
+    "title": "The question",
+    "note": "Does any number repeat?",
+    "board": {
+     "layout": "row",
+     "values": [
+      18,
+      47,
+      81,
+      74,
+      39,
+      47
+     ],
+     "lit": [
+      1,
+      5
+     ]
+    },
+    "result": "true"
+   },
+   "meter": 55,
+   "level": "2/6 Question"
+  },
+  {
+   "type": "dsa2",
+   "kind": "ops",
+   "vo": "If every number is different, answer false.",
+   "data": {
+    "title": "All different",
+    "note": "Nothing repeats",
+    "board": {
+     "layout": "row",
+     "values": [
+      18,
+      47,
+      81
+     ]
+    },
+    "result": "false"
+   },
+   "meter": 55,
+   "level": "2/6 Question"
+  },
+  {
+   "type": "dsa2",
+   "kind": "catch",
+   "vo": "The catch: imagine a million numbers. Your eyes gave up at six. Stay till the end for your interview line.",
+   "data": {
+    "lines": [
+     "Now try",
+     "*1 million*"
+    ],
+    "tag": "six was easy"
+   },
+   "meter": 40,
+   "level": "2/6 Question"
+  },
+  {
+   "type": "dsa2",
+   "kind": "guess",
+   "vo": "How would you find the repeat fast? Think. Three. Two. One.",
+   "data": {
+    "lines": [
+     "Your",
+     "*guess?*"
+    ],
+    "sticker": "Comment it before I show"
+   },
+   "meter": 40,
+   "level": "2/6 Question",
+   "pop": {
+    "icon": "comment",
+    "text": "Comment your guess"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "brute",
+   "vo": "Idea one, brute force. Take each number, and compare it with every number before it.",
+   "data": {
+    "title": "Brute force",
+    "note": "Compare with all before it",
+    "code": [
+     "for i in range(len(nums)):",
+     "  for j in range(i):",
+     "    if nums[i] == nums[j]:",
+     "      return True",
+     "return False"
+    ],
+    "line": [
+     0,
+     1
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      18,
+      47,
+      81,
+      74,
+      39,
+      47
+     ]
+    },
+    "scan": true
+   },
+   "meter": 50,
+   "level": "3/6 Brute force"
+  },
+  {
+   "type": "dsa2",
+   "kind": "brute",
+   "vo": "Same value? Return true. Checked everything and found nothing? Return false. It works.",
+   "data": {
+    "title": "Match?",
+    "note": "Same value means true",
+    "code": [
+     "for i in range(len(nums)):",
+     "  for j in range(i):",
+     "    if nums[i] == nums[j]:",
+     "      return True",
+     "return False"
+    ],
+    "line": [
+     2,
+     3
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      18,
+      47,
+      81,
+      74,
+      39,
+      47
+     ]
+    },
+    "scan": true
+   },
+   "meter": 55,
+   "level": "3/6 Brute force"
+  },
+  {
+   "type": "dsa2",
+   "kind": "brute",
+   "vo": "But a million numbers can need about five hundred billion comparisons. Your interviewer has left for lunch.",
+   "data": {
+    "title": "Too slow",
+    "note": "1M numbers: 500B checks",
+    "code": [
+     "for i in range(len(nums)):",
+     "  for j in range(i):",
+     "    if nums[i] == nums[j]:",
+     "      return True",
+     "return False"
+    ],
+    "line": [
+     1
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      18,
+      47,
+      81,
+      74,
+      39,
+      47
+     ]
+    },
+    "scan": true,
+    "bad": true
+   },
+   "meter": 12,
+   "level": "3/6 Brute force",
+   "fx": "glitch"
+  },
+  {
+   "type": "dsa2",
+   "kind": "insight",
+   "vo": "Here is the fix. Walk through the list once, and write every number you see into a set.",
+   "data": {
+    "title": "Key idea",
+    "note": "Remember what you saw",
+    "board": {
+     "layout": "row",
+     "values": [
+      18,
+      47,
+      81,
+      74
+     ],
+     "side": {
+      "title": "set",
+      "values": [
+       18,
+       47,
+       81,
+       74
+      ]
+     }
+    },
+    "grow": true
+   },
+   "meter": 75,
+   "level": "4/6 The idea"
+  },
+  {
+   "type": "dsa2",
+   "kind": "insight",
+   "vo": "Before writing, ask: have I seen this one? If yes, that is your repeat. Stop right there.",
+   "data": {
+    "title": "Why it works",
+    "note": "The first copy is in the set",
+    "board": {
+     "layout": "row",
+     "values": [
+      18,
+      47,
+      81,
+      74,
+      39,
+      47
+     ],
+     "side": {
+      "title": "set",
+      "values": [
+       18,
+       47,
+       81,
+       74,
+       39
+      ]
+     },
+     "lit": [
+      5
+     ]
+    }
+   },
+   "meter": 88,
+   "level": "4/6 The idea",
+   "pop": {
+    "icon": "save",
+    "text": "Save this idea"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "code",
+   "vo": "The code. Start with an empty set. For each number: already inside? Return true. If not, add it. Loop finished? Return false.",
+   "data": {
+    "lines": [
+     "The *code*"
+    ],
+    "code": [
+     "seen = set()",
+     "for x in nums:",
+     "  if x in seen:",
+     "    return True",
+     "  seen.add(x)",
+     "return False"
+    ],
+    "focus": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "meter": 85,
+   "level": "5/6 The code"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Dry run. Eighteen. Not in the set, so add it.",
+   "data": {
+    "title": "Read 18",
+    "note": "New: add it",
+    "board": {
+     "layout": "row",
+     "values": [
+      18,
+      47,
+      81,
+      74,
+      39,
+      47
+     ],
+     "side": {
+      "title": "set",
+      "values": [
+       18
+      ]
+     },
+     "lit": [
+      0
+     ]
+    },
+    "show": [
+     0,
+     4
+    ],
+    "line": [
+     2,
+     4
+    ]
+   },
+   "meter": 80,
+   "level": "6/6 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Forty seven. New. Add it.",
+   "data": {
+    "title": "Read 47",
+    "note": "New: add it",
+    "board": {
+     "layout": "row",
+     "values": [
+      18,
+      47,
+      81,
+      74,
+      39,
+      47
+     ],
+     "side": {
+      "title": "set",
+      "values": [
+       18,
+       47
+      ]
+     },
+     "lit": [
+      1
+     ]
+    },
+    "show": [
+     0,
+     4
+    ],
+    "line": [
+     2,
+     4
+    ]
+   },
+   "meter": 80,
+   "level": "6/6 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Eighty one. New again.",
+   "data": {
+    "title": "Read 81",
+    "note": "New: add it",
+    "board": {
+     "layout": "row",
+     "values": [
+      18,
+      47,
+      81,
+      74,
+      39,
+      47
+     ],
+     "side": {
+      "title": "set",
+      "values": [
+       18,
+       47,
+       81
+      ]
+     },
+     "lit": [
+      2
+     ]
+    },
+    "show": [
+     0,
+     4
+    ],
+    "line": [
+     2,
+     4
+    ]
+   },
+   "meter": 80,
+   "level": "6/6 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Seventy four. Forty seven wearing a disguise? No. It is new.",
+   "data": {
+    "title": "Read 74",
+    "note": "Not the same as 47",
+    "board": {
+     "layout": "row",
+     "values": [
+      18,
+      47,
+      81,
+      74,
+      39,
+      47
+     ],
+     "side": {
+      "title": "set",
+      "values": [
+       18,
+       47,
+       81,
+       74
+      ]
+     },
+     "lit": [
+      3
+     ]
+    },
+    "show": [
+     0,
+     4
+    ],
+    "line": [
+     2,
+     4
+    ]
+   },
+   "meter": 80,
+   "level": "6/6 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Thirty nine. New. Add it.",
+   "data": {
+    "title": "Read 39",
+    "note": "New: add it",
+    "board": {
+     "layout": "row",
+     "values": [
+      18,
+      47,
+      81,
+      74,
+      39,
+      47
+     ],
+     "side": {
+      "title": "set",
+      "values": [
+       18,
+       47,
+       81,
+       74,
+       39
+      ]
+     },
+     "lit": [
+      4
+     ]
+    },
+    "show": [
+     0,
+     4
+    ],
+    "line": [
+     2,
+     4
+    ]
+   },
+   "meter": 85,
+   "level": "6/6 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Forty seven. Wait. Already in the set! Return true, and we are done.",
+   "data": {
+    "title": "47 again!",
+    "note": "In the set: True",
+    "board": {
+     "layout": "row",
+     "values": [
+      18,
+      47,
+      81,
+      74,
+      39,
+      47
+     ],
+     "side": {
+      "title": "set",
+      "values": [
+       18,
+       47,
+       81,
+       74,
+       39
+      ]
+     },
+     "lit": [
+      5
+     ]
+    },
+    "show": [
+     0,
+     4
+    ],
+    "line": [
+     2,
+     3
+    ]
+   },
+   "meter": 95,
+   "level": "6/6 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "compare",
+   "vo": "The race, with a million numbers. Two loops: up to five hundred billion checks. The set: about a million lookups. The price is extra memory.",
+   "data": {
+    "lines": [
+     "The *race*"
+    ],
+    "slow": {
+     "title": "Two loops",
+     "value": "500B checks"
+    },
+    "fast": {
+     "title": "Set",
+     "value": "1M lookups"
+    },
+    "note": "Cost: memory for a set"
+   },
+   "meter": 98,
+   "level": "Result",
+   "pop": {
+    "icon": "share",
+    "text": "Share this"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "say",
+   "vo": "In the interview, say this: I keep a set of seen numbers, so one pass finds a repeat in linear time on average.",
+   "data": {
+    "lines": [
+     "Say *this*"
+    ],
+    "quote": "I keep a set of seen numbers, so one pass finds a repeat in O(n) time on average, using O(n) space."
+   },
+   "meter": 100,
+   "level": "Say this"
+  },
+  {
+   "type": "dsa2",
+   "kind": "ask",
+   "vo": "Question four done. Like if it clicked, comment DUPLICATE for the notes, share it with your placement friend, and follow for more questions.",
+   "data": {
+    "lines": [
+     "*146* to go"
+    ]
+   },
+   "meter": 100,
+   "level": "Done"
+  }
+ ]
+}

@@ -71,13 +71,13 @@ characters, `note` at most 34. `board` = {layout: "stack" (up to 4, newest last)
 | dryrun* (3-8) | the real code on the example, one step per scene | title, note, board after the step, show [first, last] code-scene lines (at most 5), line |
 | compare | brute force against optimal, and the price paid | lines (1), slow {title, value}, fast {title, value}, note (at most 26) |
 | say | the interview sentence | lines, quote (at most 110) |
-| ask | the progress and one closing ask (see "The closing screen") | lines |
+| ask | the progress and one closing ask (see "The closing screen") | lines (1) |
 
 NEVER name the next question: not in the voice, on screen or in the caption.
 
 ### The closing screen (every episode)
 N is `dsa.n`; "to go" is 150 minus N. Same shape every time:
-- `lines`: ["N done.", "*<150 - N>* to go"]
+- `lines`, one line only (the buttons sit right under it): ["*<150 - N>* to go"]
 - voice, like: "Question N done. Like if it clicked, comment KEYWORD for the notes, share it with your placement
   friend, and follow for more questions."
 - The words may vary a little. It always says like, comment KEYWORD, share and "follow ... questions", and never says
