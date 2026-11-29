@@ -1,0 +1,128 @@
+{
+ "title": "Group Anagrams: sort the letters, make a key",
+ "problem": "You get a list of words. Put words that use exactly the same letters, the same number of times, into one group. Return all the groups, in any order, with the words inside a group in any order.",
+ "examples": [
+  {
+   "input": "[\"eat\", \"tea\", \"tan\", \"ate\", \"nat\", \"bat\"]",
+   "output": "[[\"eat\", \"tea\", \"ate\"], [\"tan\", \"nat\"], [\"bat\"]]",
+   "why": "eat, tea and ate are all made of a, e, t; tan and nat of a, n, t; bat stands alone."
+  },
+  {
+   "input": "[\"\"]",
+   "output": "[[\"\"]]",
+   "why": "One empty word makes one group."
+  },
+  {
+   "input": "[\"ad\", \"bc\"]",
+   "output": "[[\"ad\"], [\"bc\"]]",
+   "why": "Their letter positions add to the same total, but the letters differ, so they are not a group."
+  }
+ ],
+ "analogy": "Think of a school cupboard where every drawer is labelled with letters in alphabetical order. A word goes into the drawer whose label is its own letters sorted. Eat, tea and ate all belong in the drawer labelled aet.",
+ "brute": {
+  "explain": "Keep a list of groups. For each word, walk through the groups and compare it with the first word of each group by sorting both. If the sorted letters match, join that group; if no group matches, start a new one. With many different words every word is checked against many groups, so the work grows with the square of the number of words.",
+  "time": "O(n^2 * k log k)",
+  "space": "O(n * k)",
+  "code": "class Solution:\n    def groupAnagrams(self, strs):\n        groups = []\n        for w in strs:\n            for g in groups:\n                if sorted(g[0]) == sorted(w):   # same letters as this group\n                    g.append(w); break\n            else: groups.append([w])            # no group matched\n        return groups"
+ },
+ "insight": [
+  "Two words are anagrams exactly when they have the same letters the same number of times. Sorting the letters of a word puts them in one fixed order, so every anagram of that word sorts to the very same string.",
+  "That sorted string can be a key. Words with the same key are one group, and words with different keys can never be in one group.",
+  "A hash map finds the group for a key in constant time on average, so each word is handled once instead of being compared with many groups.",
+  "The shortcut of adding up letter values fails: ad and bc both add to 5 when a is 1, but they share no letters. A sorted key keeps the exact letters."
+ ],
+ "steps": [
+  "Make an empty hash map from key to list of words.",
+  "Take the next word and sort its letters to make a key.",
+  "Add the word to the list stored under that key, creating the list if it is new.",
+  "Repeat for every word.",
+  "Return all the lists in the map."
+ ],
+ "dryRun": {
+  "input": "[\"act\", \"cat\", \"dog\", \"tac\"]",
+  "headers": [
+   "word",
+   "key",
+   "map after"
+  ],
+  "rows": [
+   [
+    "act",
+    "act",
+    "act: [act]"
+   ],
+   [
+    "cat",
+    "act",
+    "act: [act, cat]"
+   ],
+   [
+    "dog",
+    "dgo",
+    "act: [act, cat]; dgo: [dog]"
+   ],
+   [
+    "tac",
+    "act",
+    "act: [act, cat, tac]; dgo: [dog]"
+   ]
+  ]
+ },
+ "code": {
+  "python": {
+   "code": "class Solution:\n    def groupAnagrams(self, strs):\n        m = {}                            # notebook: sorted letters -> words\n        for w in strs:\n            key = \"\".join(sorted(w))\n            m.setdefault(key, []).append(w)\n        return list(m.values())",
+   "note": "setdefault creates the empty list the first time a key is seen.",
+   "test": "s = Solution()\ndef norm(r): return sorted(sorted(g) for g in r)\nassert norm(s.groupAnagrams([\"eat\", \"tea\", \"tan\", \"ate\", \"nat\", \"bat\"])) == [[\"ate\", \"eat\", \"tea\"], [\"bat\"], [\"nat\", \"tan\"]]\nassert norm(s.groupAnagrams([\"\"])) == [[\"\"]]\nassert norm(s.groupAnagrams([\"a\"])) == [[\"a\"]]\nassert norm(s.groupAnagrams([\"ab\", \"ba\", \"abc\"])) == [[\"ab\", \"ba\"], [\"abc\"]]\nassert norm(s.groupAnagrams([\"ad\", \"bc\"])) == [[\"ad\"], [\"bc\"]]\nassert norm(s.groupAnagrams([\"abc\", \"bca\", \"cab\", \"xyz\"])) == [[\"abc\", \"bca\", \"cab\"], [\"xyz\"]]\nassert norm(s.groupAnagrams([\"aab\", \"abb\"])) == [[\"aab\"], [\"abb\"]]\nassert norm(s.groupAnagrams([\"x\", \"x\", \"x\"])) == [[\"x\", \"x\", \"x\"]]"
+  },
+  "java": {
+   "code": "import java.util.*;\n\nclass Solution {\n    public List<List<String>> groupAnagrams(String[] strs) {\n        Map<String, List<String>> groups = new HashMap<>();\n        for (String w : strs) {\n            char[] a = w.toCharArray();\n            Arrays.sort(a);\n            String key = new String(a);  // sorted letters\n            groups.computeIfAbsent(key, k -> new ArrayList<>()).add(w);\n        }\n        return new ArrayList<>(groups.values());\n    }\n}",
+   "note": "computeIfAbsent creates the list the first time a key is seen.",
+   "test": "public class Main {\n    static void check(String[] in, String want) {\n        List<String> parts = new ArrayList<>();\n        for (List<String> g : new Solution().groupAnagrams(in)) {\n            List<String> c = new ArrayList<>(g);\n            Collections.sort(c);\n            parts.add(c.toString());\n        }\n        Collections.sort(parts);\n        if (!parts.toString().equals(want)) System.exit(1);\n    }\n    public static void main(String[] args) {\n        check(new String[]{\"eat\", \"tea\", \"tan\", \"ate\", \"nat\", \"bat\"}, \"[[ate, eat, tea], [bat], [nat, tan]]\");\n        check(new String[]{\"a\"}, \"[[a]]\");\n        check(new String[]{\"ab\", \"ba\", \"abc\"}, \"[[ab, ba], [abc]]\");\n        check(new String[]{\"ad\", \"bc\"}, \"[[ad], [bc]]\");\n        check(new String[]{\"abc\", \"bca\", \"cab\", \"xyz\"}, \"[[abc, bca, cab], [xyz]]\");\n        check(new String[]{\"x\", \"x\", \"x\"}, \"[[x, x, x]]\");\n    }\n}"
+  },
+  "cpp": {
+   "code": "#include <algorithm>\n#include <string>\n#include <unordered_map>\n#include <vector>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<vector<string>> groupAnagrams(vector<string>& strs) {\n        unordered_map<string, vector<string>> groups;\n        for (const string& w : strs) {\n            string key = w;\n            sort(key.begin(), key.end());  // sorted letters\n            groups[key].push_back(w);\n        }\n        vector<vector<string>> out;\n        for (auto& p : groups) out.push_back(p.second);\n        return out;\n    }\n};",
+   "note": "groups[key] creates an empty vector the first time a key is seen.",
+   "test": "#include <cstdlib>\nstatic void check(vector<string> in, vector<vector<string>> want) {\n    Solution sol;\n    vector<vector<string>> got = sol.groupAnagrams(in);\n    for (auto& g : got) sort(g.begin(), g.end());\n    sort(got.begin(), got.end());\n    for (auto& g : want) sort(g.begin(), g.end());\n    sort(want.begin(), want.end());\n    if (got != want) exit(1);\n}\nint main() {\n    check({\"eat\", \"tea\", \"tan\", \"ate\", \"nat\", \"bat\"}, {{\"ate\", \"eat\", \"tea\"}, {\"bat\"}, {\"nat\", \"tan\"}});\n    check({\"a\"}, {{\"a\"}});\n    check({\"ab\", \"ba\", \"abc\"}, {{\"ab\", \"ba\"}, {\"abc\"}});\n    check({\"ad\", \"bc\"}, {{\"ad\"}, {\"bc\"}});\n    check({\"abc\", \"bca\", \"cab\", \"xyz\"}, {{\"abc\", \"bca\", \"cab\"}, {\"xyz\"}});\n    check({\"x\", \"x\", \"x\"}, {{\"x\", \"x\", \"x\"}});\n    return 0;\n}"
+  },
+  "javascript": {
+   "code": "function groupAnagrams(strs) {\n  const groups = new Map(); // sorted letters -> words with them\n  for (const w of strs) {\n    const key = [...w].sort().join('');\n    if (!groups.has(key)) groups.set(key, []);\n    groups.get(key).push(w);\n  }\n  return [...groups.values()];\n}",
+   "note": "A Map keeps keys in insertion order, so the groups come out in the order first seen.",
+   "test": "const norm = (r) => JSON.stringify(r.map((g) => [...g].sort()).sort((a, b) => a.join().localeCompare(b.join())));\nconst check = (input, want) => {\n  if (norm(groupAnagrams(input)) !== norm(want)) throw new Error(`wrong for ${input}`);\n};\ncheck(['eat', 'tea', 'tan', 'ate', 'nat', 'bat'], [['ate', 'eat', 'tea'], ['bat'], ['nat', 'tan']]);\ncheck(['a'], [['a']]);\ncheck(['ab', 'ba', 'abc'], [['ab', 'ba'], ['abc']]);\ncheck(['ad', 'bc'], [['ad'], ['bc']]);\ncheck(['abc', 'bca', 'cab', 'xyz'], [['abc', 'bca', 'cab'], ['xyz']]);\ncheck(['x', 'x', 'x'], [['x', 'x', 'x']]);"
+  }
+ },
+ "complexity": {
+  "time": "O(n * k log k)",
+  "timeWhy": "Each of the n words is sorted once, which costs k log k for a word of length k; each map update is constant on average.",
+  "space": "O(n * k)",
+  "spaceWhy": "The map holds every word once, plus one sorted key per group."
+ },
+ "mistakes": [
+  "Using the word length as the key: eat and tan have the same length but are not anagrams.",
+  "Using the sum of letter values as the key: ad and bc both add to 5.",
+  "Using a list as a dictionary key in Python: a list cannot be a key, so join it into a string or use a tuple.",
+  "Sorting the whole input list instead of the letters of each word."
+ ],
+ "interview": [
+  "Start with the brute force: compare each word with each group by sorting. Say it is quadratic in the number of words.",
+  "Then give the key idea: sort each word's letters and group words in a hash map by that key.",
+  "State the time as O(n k log k), and mention that for lowercase letters a tuple of 26 counts as the key gives O(n k).",
+  "Ask whether the order of groups and words matters; here it does not."
+ ],
+ "practice": [
+  {
+   "name": "Valid Anagram",
+   "leetcode": 242,
+   "why": "The same sorted-letters or counting idea for just two words."
+  },
+  {
+   "name": "Contains Duplicate",
+   "leetcode": 217,
+   "why": "Revise using a hash structure to avoid comparing pairs."
+  },
+  {
+   "name": "Two Sum",
+   "leetcode": 1,
+   "why": "Another hash map that replaces a repeated search."
+  }
+ ]
+}

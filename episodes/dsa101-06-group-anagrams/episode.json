@@ -1,0 +1,555 @@
+{
+ "slug": "dsa101-06-group-anagrams",
+ "number": 12,
+ "series": "DSA-101",
+ "title": "Group Anagrams: sort the letters, make a key",
+ "topic": "LeetCode 49 Group Anagrams: a hash map keyed by sorted letters",
+ "pillar": "interview",
+ "format": "whiteboard",
+ "style": "dsa2",
+ "dsa": {
+  "n": 6,
+  "leetcode": 49,
+  "name": "Group Anagrams",
+  "difficulty": "Medium",
+  "category": "Arrays & Hashing",
+  "companies": [],
+  "hook": "company"
+ },
+ "cover": {
+  "art": [
+   "EAT",
+   "TEA",
+   "TAN"
+  ],
+  "note": "same key?",
+  "pose": "shock"
+ },
+ "experiment": {
+  "change": "Shorter lesson: 18 scenes and about 280 words, one trap scene, one insight scene",
+  "why": "Question 4 lost viewers in the middle of a long lesson; test whether a shorter one holds attention longer",
+  "metric": "watch-time"
+ },
+ "hooks": [
+  "Amazon interview. Mind blank?",
+  "Six words. Can you group them?",
+  "Same letters? Same group. Prove it."
+ ],
+ "learnedFrom": {
+  "slug": "dsa101-04-contains-duplicate",
+  "fix": "shorter-lesson",
+  "how": "Question 5 still had 21 scenes; this one has 18, with one shortcut scene and one idea scene, so it should run under about 120 s"
+ },
+ "leadMagnet": {
+  "keyword": "GROUPS",
+  "promise": "the Group Anagrams notes PDF with code in 4 languages"
+ },
+ "voice": {
+  "engine": "sarvam",
+  "voiceId": "sunny_en_social",
+  "lang": "en-IN",
+  "fallbackVoiceId": "en-IN-PrabhatNeural",
+  "rate": "+5%"
+ },
+ "caption": "Amazon interview. Six words to group. Mind blank? 👀\n\nWelcome to DSA-101: two interview classics every day.\nQuestion 6: Group Anagrams (LeetCode #49)\nSort each word's letters to make a key, and one hash map groups them all.\n\n👇 Comment GROUPS for the full notes PDF in Python, Java, C++ and JavaScript.\n\nSave it, share it with your placement friend and follow for more questions.",
+ "hashtags": [
+  "#dsa",
+  "#leetcode",
+  "#codinginterview",
+  "#programming",
+  "#computerscience"
+ ],
+ "keywords": [
+  "group anagrams",
+  "leetcode 49",
+  "hash map",
+  "dsa 101",
+  "coding interview",
+  "sorting",
+  "strings"
+ ],
+ "coverText": "GROUP ANAGRAMS",
+ "sources": [
+  "https://leetcode.com/problems/group-anagrams/"
+ ],
+ "scenes": [
+  {
+   "type": "dsa2",
+   "kind": "hook",
+   "vo": "Amazon interview. Group these six words. Mind blank?",
+   "data": {
+    "lines": [
+     "Group these",
+     "*six* words"
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      "EAT",
+      "TEA",
+      "TAN",
+      "ATE",
+      "NAT",
+      "BAT"
+     ]
+    },
+    "ask": "same letters?"
+   },
+   "meter": 50
+  },
+  {
+   "type": "dsa2",
+   "kind": "series",
+   "vo": "Welcome to question six of one hundred fifty popular LeetCode questions.",
+   "data": {
+    "total": 150
+   },
+   "meter": 50
+  },
+  {
+   "type": "dsa2",
+   "kind": "ops",
+   "vo": "Put words made of the same letters into one group. Eat, tea and ate go together. Tan and nat. Bat alone.",
+   "data": {
+    "title": "The question",
+    "note": "Same letters, one group",
+    "board": {
+     "layout": "row",
+     "values": [
+      "EAT",
+      "TEA",
+      "TAN",
+      "ATE",
+      "NAT",
+      "BAT"
+     ],
+     "lit": [
+      0,
+      1,
+      3
+     ]
+    },
+    "result": "3 groups"
+   },
+   "meter": 55,
+   "level": "1/6 Question",
+   "pop": {
+    "icon": "share",
+    "text": "Send to a friend"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "catch",
+   "vo": "The catch: you can't compare every pair of words. Stay till the end for your interview line.",
+   "data": {
+    "lines": [
+     "Not every",
+     "*pair*"
+    ],
+    "tag": "too many pairs"
+   },
+   "meter": 40,
+   "level": "1/6 Question"
+  },
+  {
+   "type": "dsa2",
+   "kind": "guess",
+   "vo": "How would you decide who goes in which group? Think. Three. Two. One.",
+   "data": {
+    "lines": [
+     "Your",
+     "*guess?*"
+    ],
+    "sticker": "Comment it before I show"
+   },
+   "meter": 40,
+   "level": "1/6 Question",
+   "pop": {
+    "icon": "comment",
+    "text": "Comment your guess"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "brute",
+   "vo": "Brute force: for each word, visit every group. Sort both words. Same letters? Join. None match? Start a new group.",
+   "data": {
+    "title": "Brute force",
+    "note": "Sort and compare with each group",
+    "code": [
+     "for w in strs:",
+     "  for g in groups:",
+     "    if sorted(g[0]) == sorted(w):",
+     "      g.append(w); break",
+     "  else: groups.append([w])"
+    ],
+    "line": [
+     0,
+     1,
+     2
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      "EAT",
+      "TEA",
+      "TAN",
+      "ATE",
+      "NAT",
+      "BAT"
+     ]
+    },
+    "scan": true
+   },
+   "meter": 50,
+   "level": "2/6 Brute force"
+  },
+  {
+   "type": "dsa2",
+   "kind": "brute",
+   "vo": "It works. But ten thousand different words need about fifty million checks, and each one sorts letters.",
+   "data": {
+    "title": "Too slow",
+    "note": "10K words: 50M checks",
+    "code": [
+     "for w in strs:",
+     "  for g in groups:",
+     "    if sorted(g[0]) == sorted(w):",
+     "      g.append(w); break",
+     "  else: groups.append([w])"
+    ],
+    "line": [
+     1,
+     2
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      "EAT",
+      "TEA",
+      "TAN",
+      "ATE",
+      "NAT",
+      "BAT"
+     ]
+    },
+    "scan": true,
+    "bad": true
+   },
+   "meter": 12,
+   "level": "2/6 Brute force",
+   "fx": "glitch"
+  },
+  {
+   "type": "dsa2",
+   "kind": "trap",
+   "vo": "Shortcut: add up letter numbers. A is one, B is two. AD makes five. BC makes five too. Same group? No! Different letters.",
+   "data": {
+    "title": "Add the letters",
+    "note": "AD and BC share no letters",
+    "board": {
+     "layout": "row",
+     "values": [
+      "AD",
+      "BC"
+     ]
+    },
+    "box": {
+     "label": "letter sums",
+     "value": "5=5"
+    },
+    "bad": true
+   },
+   "meter": 8,
+   "level": "3/6 Shortcut",
+   "fx": "glitch"
+  },
+  {
+   "type": "dsa2",
+   "kind": "concept",
+   "vo": "So we need a notebook. Each page has a key, and the list of words under it.",
+   "data": {
+    "title": "A notebook",
+    "note": "Key page, words under it",
+    "board": {
+     "layout": "row",
+     "values": [
+      "EAT",
+      "TEA"
+     ],
+     "side": {
+      "title": "notebook",
+      "values": [
+       "AET"
+      ]
+     }
+    }
+   },
+   "meter": 60,
+   "level": "4/6 The idea"
+  },
+  {
+   "type": "dsa2",
+   "kind": "insight",
+   "vo": "Sort the letters of a word. Same letters, any order, give one fixed order. Eat and tea both become A E T. That is the key.",
+   "data": {
+    "title": "Key idea",
+    "note": "Sorted letters are the key",
+    "board": {
+     "layout": "row",
+     "values": [
+      "EAT",
+      "TEA"
+     ],
+     "side": {
+      "title": "sorted key",
+      "values": [
+       "AET",
+       "AET"
+      ]
+     }
+    },
+    "grow": true
+   },
+   "meter": 85,
+   "level": "4/6 The idea",
+   "pop": {
+    "icon": "save",
+    "text": "Save this idea"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "code",
+   "vo": "The code. Start an empty notebook. For each word, sort its letters into a key. Add the word under that key. Return all the lists.",
+   "data": {
+    "lines": [
+     "The *code*"
+    ],
+    "code": [
+     "m = {}",
+     "for w in strs:",
+     "  key = \"\".join(sorted(w))",
+     "  m.setdefault(key, []).append(w)",
+     "return list(m.values())"
+    ],
+    "focus": [
+     0,
+     2,
+     3,
+     4
+    ]
+   },
+   "meter": 85,
+   "level": "5/6 The code"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Dry run. Eat sorts to A E T. No page yet, so start one.",
+   "data": {
+    "title": "Read EAT",
+    "note": "New page AET: EAT",
+    "board": {
+     "layout": "row",
+     "values": [
+      "EAT",
+      "TEA",
+      "TAN",
+      "ATE",
+      "NAT",
+      "BAT"
+     ],
+     "side": {
+      "title": "notebook",
+      "values": [
+       "AET"
+      ]
+     },
+     "lit": [
+      0
+     ]
+    },
+    "show": [
+     0,
+     3
+    ],
+    "line": [
+     2,
+     3
+    ]
+   },
+   "meter": 80,
+   "level": "6/6 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Tea sorts to the same key. It joins that page.",
+   "data": {
+    "title": "Read TEA",
+    "note": "AET page: EAT, TEA",
+    "board": {
+     "layout": "row",
+     "values": [
+      "EAT",
+      "TEA",
+      "TAN",
+      "ATE",
+      "NAT",
+      "BAT"
+     ],
+     "side": {
+      "title": "notebook",
+      "values": [
+       "AET"
+      ]
+     },
+     "lit": [
+      1
+     ]
+    },
+    "show": [
+     0,
+     3
+    ],
+    "line": [
+     2,
+     3
+    ]
+   },
+   "meter": 82,
+   "level": "6/6 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Tan sorts to A N T. A new key, so a new page.",
+   "data": {
+    "title": "Read TAN",
+    "note": "New page ANT: TAN",
+    "board": {
+     "layout": "row",
+     "values": [
+      "EAT",
+      "TEA",
+      "TAN",
+      "ATE",
+      "NAT",
+      "BAT"
+     ],
+     "side": {
+      "title": "notebook",
+      "values": [
+       "AET",
+       "ANT"
+      ]
+     },
+     "lit": [
+      2
+     ]
+    },
+    "show": [
+     0,
+     3
+    ],
+    "line": [
+     2,
+     3
+    ]
+   },
+   "meter": 82,
+   "level": "6/6 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Ate and nat join their pages. Bat sorts to A B T and starts a third. Three groups.",
+   "data": {
+    "title": "Read ATE NAT BAT",
+    "note": "AET 3, ANT 2, ABT 1",
+    "board": {
+     "layout": "row",
+     "values": [
+      "EAT",
+      "TEA",
+      "TAN",
+      "ATE",
+      "NAT",
+      "BAT"
+     ],
+     "side": {
+      "title": "notebook",
+      "values": [
+       "AET",
+       "ANT",
+       "ABT"
+      ]
+     },
+     "lit": [
+      3,
+      4,
+      5
+     ]
+    },
+    "show": [
+     1,
+     4
+    ],
+    "line": [
+     3,
+     4
+    ]
+   },
+   "meter": 95,
+   "level": "6/6 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "compare",
+   "vo": "Ten thousand words. Comparing pairs: fifty million checks. Sorted keys: ten thousand sorts. The price is one notebook.",
+   "data": {
+    "lines": [
+     "The *race*"
+    ],
+    "slow": {
+     "title": "Compare pairs",
+     "value": "50M checks"
+    },
+    "fast": {
+     "title": "Sorted keys",
+     "value": "10K sorts"
+    },
+    "note": "Cost: one notebook"
+   },
+   "meter": 98,
+   "level": "Result"
+  },
+  {
+   "type": "dsa2",
+   "kind": "say",
+   "vo": "In the interview, say this: sorted letters make a key, and a hash map groups the words under it.",
+   "data": {
+    "lines": [
+     "Say *this*"
+    ],
+    "quote": "Sorted letters make a key, and a hash map groups the words under it."
+   },
+   "meter": 100,
+   "level": "Say this"
+  },
+  {
+   "type": "dsa2",
+   "kind": "ask",
+   "vo": "Question six done. Like if it clicked, comment GROUPS for the notes, share it with your placement friend, and follow for more questions.",
+   "data": {
+    "lines": [
+     "*144* to go"
+    ]
+   },
+   "meter": 100,
+   "level": "Done"
+  }
+ ]
+}
