@@ -78,8 +78,8 @@ jobs:
           claude_code_oauth_token: ${{ steps.tok.outputs.token }}
           prompt: |
             Write the next DSA-101 episode for Debug Bro: exactly one question. Follow .claude/skills/make-episode/dsa.md.
-            It is the problem the highest-numbered DSA episode promised next. If its stack-or-row picture cannot show it
-            honestly (trees, graphs, linked lists), take the next problem in data/dsa150.json that it can, and say so.
+            The question is the one `node pipeline/dsa-order.mjs` prints: the order is fixed, never pick or skip one. If
+            its stack-or-row picture cannot show it honestly, write no files and say which visual is missing.
             First run `node pipeline/review-gate.mjs` and read data/reviews.json and data/insights.json: apply one fix from
             the latest review and set "learnedFrom". Never invent numbers about past reels.
             Write the script as a good teacher says it: a hook in the first line, short sentences, one idea per scene.
@@ -88,7 +88,7 @@ jobs:
             OK. Do not edit anything else. Do not commit; the workflow commits for you.
           claude_args: >-
             --max-turns 80
-            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(node pipeline/validate.mjs:*),Bash(node pipeline/review-gate.mjs:*),Bash(ls:*),Bash(cat:*)"
+            --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(node pipeline/validate.mjs:*),Bash(node pipeline/review-gate.mjs:*),Bash(node pipeline/dsa-order.mjs:*),Bash(ls:*),Bash(cat:*)"
       - name: Check and save the episode
         id: new
         run: |

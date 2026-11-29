@@ -13,13 +13,14 @@ You write two files; the code in `src/dsa2.tsx` draws only what they say:
 - `episodes/dsa101-NN-<problem-name>/episode.json`: the reel and its cover
 - `episodes/dsa101-NN-<problem-name>/notes.json`: the PDF people get for commenting the keyword
 
-## 1. Pick the problem and number it
-- The last DSA episode promised the next one (the first `practice` problem in its notes.json; for episode 2, its `close` scene `next`). Make that one. `dsa.n` = last `dsa.n` + 1, `number` = highest
-  `number` of ANY episode + 1, `NN` = `dsa.n`.
+## 1. Take the next problem and number it
+- The order is fixed: `data/dsa150.json` from `n` = 1 upward, leaving out questions that already have an episode. Run
+  `node pipeline/dsa-order.mjs` and make exactly the question it prints, with its `dsa.n` (the validator checks both).
+  Never pick or skip a question yourself. `number` = highest `number` of ANY episode + 1, `NN` = `dsa.n`.
 - `dsa.leetcode`, `name`, `difficulty`, `category` come exactly from `data/dsa150.json` (the validator checks them).
-  Its `n` field is not the episode number. Write "LeetCode #X" in the caption; never from memory.
-- The picture is a stack or a row of cells with one helper structure. If a problem cannot be shown honestly that way
-  (trees, graphs, linked lists), take the next one in `data/dsa150.json` that can, and say so.
+  Its `n` field is the list position, not the episode number. Write "LeetCode #X" in the caption; never from memory.
+- The picture is a stack or a row of cells with one helper structure. If this question cannot be shown honestly that
+  way (grids, trees, graphs, linked lists), write nothing and say which visual is missing. Do not take another question.
 - `dsa.companies`: `[]` unless you opened a page showing it (then `companySource`, also in `sources`).
 
 ## 1b. Learn from the last reel
@@ -70,9 +71,17 @@ characters, `note` at most 34. `board` = {layout: "stack" (up to 4, newest last)
 | dryrun* (3-8) | the real code on the example, one step per scene | title, note, board after the step, show [first, last] code-scene lines (at most 5), line |
 | compare | brute force against optimal, and the price paid | lines (1), slow {title, value}, fast {title, value}, note (at most 26) |
 | say | the interview sentence | lines, quote (at most 110) |
-| ask | "Like ... comment KEYWORD ... share ... follow for more questions." | lines |
+| ask | the progress and one closing ask (see "The closing screen") | lines |
 
 NEVER name the next question: not in the voice, on screen or in the caption.
+
+### The closing screen (every episode)
+N is `dsa.n`; "to go" is 150 minus N. Same shape every time:
+- `lines`: ["N done.", "*<150 - N>* to go"]
+- voice, like: "Question N done. Like if it clicked, comment KEYWORD for the notes, share it with your placement
+  friend, and follow for more questions."
+- The words may vary a little. It always says like, comment KEYWORD, share and "follow ... questions", and never says
+  "next", "tomorrow" or the name of another problem.
 
 `code` lines are copied from the Python in notes.json, in order, with the same nesting; leave lines out, never rewrite
 them. Use 2 spaces per level and short names so lines fit.
@@ -107,8 +116,8 @@ no arrows, emoji or Devanagari. Fields (schema: `notesSchema` in `src/dsaSchema.
 - `steps`[3-8], `dryRun` {input, headers, rows} on a DIFFERENT input from the reel's
 - `code`: `python`, `java`, `cpp`, `javascript`, each {code (80 characters a line at most, commented), note, test}
 - `complexity` {time, timeWhy, space, spaceWhy}, `mistakes`[2-6], `interview`[2-6]
-- `practice`[2-4: name, leetcode, why; only problems listed in data/dsa150.json]; the first is the next episode
-  (internally: never announce it)
+- `practice`[2-4: name, leetcode, why; only problems listed in data/dsa150.json]; related problems to practise, never
+  described as the next question or episode
 
 `test` is appended after the code and must exit non-zero on a wrong answer. Cover the examples and edge cases. Java:
 the solution is `class Solution` (imports first) and the test declares `public class Main` with `main`. Python: use
