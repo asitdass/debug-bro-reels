@@ -1,0 +1,130 @@
+{
+ "title": "Valid Anagram: count, then take back",
+ "problem": "You get two strings. Answer true if the second uses exactly the same letters as the first, each the same number of times, in any order. Otherwise answer false.",
+ "examples": [
+  {
+   "input": "\"dusty\", \"study\"",
+   "output": "true",
+   "why": "Both have one d, u, s, t and y."
+  },
+  {
+   "input": "\"dad\", \"ada\"",
+   "output": "false",
+   "why": "\"dad\" has two d; \"ada\" has only one."
+  },
+  {
+   "input": "\"ab\", \"a\"",
+   "output": "false",
+   "why": "The lengths differ."
+  }
+ ],
+ "analogy": "Think of a box of letter tiles. Use the first word to fill the box, noting how many of each tile you have. Then spell the second word by taking tiles out. If a tile you need is not there, the words do not match.",
+ "brute": {
+  "explain": "Copy the second word into a list. For each letter of the first word, search the list and remove one matching letter. It is simple, but every search walks along the list, so the work grows with the square of the length.",
+  "time": "O(n^2)",
+  "space": "O(n)",
+  "code": "class Solution:\n    def isAnagram(self, s, t):\n        if len(s) != len(t):\n            return False\n        left = list(t)\n        for c in s:\n            if c not in left:             # walks along the letters left\n                return False\n            left.remove(c)\n        return True"
+ },
+ "insight": [
+  "What matters is only how many times each letter appears. The order is irrelevant.",
+  "A hash map can hold those counts and find any letter in constant time on average.",
+  "Count the first string up, then count the second string down. With equal lengths, never running short means every count ends at zero."
+ ],
+ "steps": [
+  "If the lengths differ, return false.",
+  "Count each letter of the first string.",
+  "Read the second string one letter at a time.",
+  "If no copy of that letter is left, return false; otherwise take one away.",
+  "If you reach the end, return true."
+ ],
+ "dryRun": {
+  "input": "\"cat\", \"act\"",
+  "headers": [
+   "letter",
+   "counts after",
+   "returns"
+  ],
+  "rows": [
+   [
+    "c (first)",
+    "c1",
+    "-"
+   ],
+   [
+    "a (first)",
+    "c1 a1",
+    "-"
+   ],
+   [
+    "t (first)",
+    "c1 a1 t1",
+    "-"
+   ],
+   [
+    "a (second)",
+    "c1 a0 t1",
+    "-"
+   ],
+   [
+    "c (second)",
+    "c0 a0 t1",
+    "-"
+   ],
+   [
+    "t (second)",
+    "c0 a0 t0",
+    "true"
+   ]
+  ]
+ },
+ "code": {
+  "python": {
+   "code": "class Solution:\n    def isAnagram(self, s, t):\n        if len(s) != len(t): return False\n        count = {}                        # letter -> how many are left\n        for c in s:\n            count[c] = count.get(c, 0) + 1\n        for c in t:\n            if count.get(c, 0) == 0:      # t needs a letter s cannot give\n                return False\n            count[c] -= 1\n        return True",
+   "note": "A dictionary holds the counts. collections.Counter(s) == Counter(t) is the short version.",
+   "test": "s = Solution()\nassert s.isAnagram(\"dusty\", \"study\") is True\nassert s.isAnagram(\"dad\", \"ada\") is False\nassert s.isAnagram(\"cat\", \"act\") is True\nassert s.isAnagram(\"a\", \"a\") is True\nassert s.isAnagram(\"ab\", \"a\") is False\nassert s.isAnagram(\"aab\", \"abb\") is False\nassert s.isAnagram(\"dog\", \"god\") is True\nassert s.isAnagram(\"abc\", \"abd\") is False\nassert s.isAnagram(\"ab\" * 500, \"ba\" * 500) is True\n"
+  },
+  "java": {
+   "code": "import java.util.HashMap;\nimport java.util.Map;\n\nclass Solution {\n    public boolean isAnagram(String s, String t) {\n        if (s.length() != t.length()) return false;\n        Map<Character, Integer> count = new HashMap<>();\n        for (char c : s.toCharArray()) {\n            count.merge(c, 1, Integer::sum);\n        }\n        for (char c : t.toCharArray()) {\n            int left = count.getOrDefault(c, 0);\n            if (left == 0) return false;  // no letter left to take\n            count.put(c, left - 1);\n        }\n        return true;\n    }\n}",
+   "note": "merge adds one to a count, or starts it at one.",
+   "test": "public class Main {\n    static void check(String s, String t, boolean want) {\n        if (new Solution().isAnagram(s, t) != want) System.exit(1);\n    }\n    public static void main(String[] args) {\n        check(\"dusty\", \"study\", true);\n        check(\"dad\", \"ada\", false);\n        check(\"cat\", \"act\", true);\n        check(\"a\", \"a\", true);\n        check(\"ab\", \"a\", false);\n        check(\"aab\", \"abb\", false);\n        check(\"dog\", \"god\", true);\n        check(\"abc\", \"abd\", false);\n    }\n}"
+  },
+  "cpp": {
+   "code": "#include <string>\n#include <unordered_map>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isAnagram(const string& s, const string& t) {\n        if (s.size() != t.size()) return false;\n        unordered_map<char, int> count;\n        for (char c : s) {\n            count[c]++;\n        }\n        for (char c : t) {\n            if (count[c] == 0) return false;  // no letter left to take\n            count[c]--;\n        }\n        return true;\n    }\n};",
+   "note": "unordered_map starts a missing count at zero.",
+   "test": "#include <cstdlib>\nstatic void check(const string& s, const string& t, bool want) {\n    Solution sol;\n    if (sol.isAnagram(s, t) != want) exit(1);\n}\nint main() {\n    check(\"dusty\", \"study\", true);\n    check(\"dad\", \"ada\", false);\n    check(\"cat\", \"act\", true);\n    check(\"a\", \"a\", true);\n    check(\"ab\", \"a\", false);\n    check(\"aab\", \"abb\", false);\n    check(\"dog\", \"god\", true);\n    check(\"abc\", \"abd\", false);\n    return 0;\n}"
+  },
+  "javascript": {
+   "code": "function isAnagram(s, t) {\n  if (s.length !== t.length) return false;\n  const count = new Map(); // letter -> how many are left\n  for (const c of s) count.set(c, (count.get(c) || 0) + 1);\n  for (const c of t) {\n    if (!count.get(c)) return false; // no letter left to take\n    count.set(c, count.get(c) - 1);\n  }\n  return true;\n}",
+   "note": "Map.get returns undefined for a missing letter, which counts as none left.",
+   "test": "const check = (s, t, want) => {\n  if (isAnagram(s, t) !== want) throw new Error(`wrong for ${s} ${t}`);\n};\ncheck('dusty', 'study', true);\ncheck('dad', 'ada', false);\ncheck('cat', 'act', true);\ncheck('a', 'a', true);\ncheck('ab', 'a', false);\ncheck('aab', 'abb', false);\ncheck('dog', 'god', true);\ncheck('abc', 'abd', false);\n"
+  }
+ },
+ "complexity": {
+  "time": "O(n)",
+  "timeWhy": "Each string is read once, with an average constant-time update per letter.",
+  "space": "O(k)",
+  "spaceWhy": "One count per different letter; k is at most 26 for lowercase English letters."
+ },
+ "mistakes": [
+  "Comparing sets of letters: a set forgets how many times each appears.",
+  "Forgetting the length check: a shorter second string could be accepted.",
+  "Using remove on a list inside a loop, which makes the solution quadratic."
+ ],
+ "interview": [
+  "Mention sorting both strings first: it is short and takes O(n log n) time.",
+  "Then give the counting idea: one tally, added for the first string and taken back for the second.",
+  "Ask which characters are allowed; for lowercase letters an array of 26 counts is enough."
+ ],
+ "practice": [
+  {
+   "name": "Contains Duplicate",
+   "leetcode": 217,
+   "why": "Revise remembering what you have already seen."
+  },
+  {
+   "name": "Two Sum",
+   "leetcode": 1,
+   "why": "Another hash map that replaces a repeated search."
+  }
+ ]
+}

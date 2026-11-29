@@ -66,6 +66,7 @@ line you'll remember. For developers and curious app users, 18–30, India.
 
 ### DSA-101 frames (style `dsa2`; replaces items 5 and 6)
 - Hook (first frame): headline readable at once, easy words, the puzzle and Debug Bro visible, nothing overlapping.
+- The voice runs as captions near the bottom (y 1390-1500). They may cover Debug Bro, never a headline, code or cell.
 - One headline and one picture per frame. Every word, number and code line belongs to THIS problem and matches the voice
   and notes.json.
 - The payoff's helper values are what the code would really hold. Code lines stay inside the panel.

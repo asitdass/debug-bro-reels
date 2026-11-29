@@ -1,0 +1,745 @@
+{
+ "slug": "dsa101-05-valid-anagram",
+ "number": 11,
+ "series": "DSA-101",
+ "title": "Valid Anagram: count, then take back",
+ "topic": "LeetCode 242 Valid Anagram: one tally of letters",
+ "pillar": "interview",
+ "format": "whiteboard",
+ "style": "dsa2",
+ "dsa": {
+  "n": 5,
+  "leetcode": 242,
+  "name": "Valid Anagram",
+  "difficulty": "Easy",
+  "category": "Arrays & Hashing",
+  "companies": [],
+  "hook": "job-life"
+ },
+ "cover": {
+  "art": [
+   "DAD",
+   "ADA"
+  ],
+  "note": "match?",
+  "pose": "shock"
+ },
+ "experiment": {
+  "change": "Creator-style opening: a dare over a moving puzzle, badge on the same picture, question at once, captions",
+  "why": "The biggest DSA creators open this way; test whether fewer people leave in the first 3 seconds",
+  "metric": "skip-rate"
+ },
+ "hooks": [
+  "Can't solve this? Not ready.",
+  "Placements soon. Can you match these?",
+  "Same letters. Same word? Prove it."
+ ],
+ "learnedFrom": {
+  "slug": "dsa101-04-contains-duplicate",
+  "fix": "shorter-lesson",
+  "how": "The data structure is taught once, later in the reel, and the script is shorter than Question 4"
+ },
+ "leadMagnet": {
+  "keyword": "ANAGRAM",
+  "promise": "the Valid Anagram notes PDF with code in 4 languages"
+ },
+ "voice": {
+  "engine": "sarvam",
+  "voiceId": "sunny_en_social",
+  "lang": "en-IN",
+  "fallbackVoiceId": "en-IN-PrabhatNeural",
+  "rate": "+5%"
+ },
+ "caption": "Can't prove DUSTY and STUDY use the same letters? Not interview ready yet 👀\n\nWelcome to DSA-101: two interview classics every day.\nQuestion 5: Valid Anagram (LeetCode #242)\nFrom crossing letters out to a tally, with a full dry run.\n\n👇 Comment ANAGRAM for the full notes PDF in Python, Java, C++ and JavaScript.\n\nSave it, share it with your placement friend and follow for more questions.",
+ "hashtags": [
+  "#dsa",
+  "#leetcode",
+  "#codinginterview",
+  "#programming",
+  "#computerscience"
+ ],
+ "keywords": [
+  "valid anagram",
+  "leetcode 242",
+  "hash map",
+  "dsa 101",
+  "coding interview",
+  "strings",
+  "time complexity"
+ ],
+ "coverText": "VALID ANAGRAM",
+ "sources": [
+  "https://leetcode.com/problems/valid-anagram/"
+ ],
+ "scenes": [
+  {
+   "type": "dsa2",
+   "kind": "hook",
+   "vo": "Can't match these words? You're not interview ready.",
+   "data": {
+    "lines": [
+     "Can't solve",
+     "this?",
+     "Not *ready*"
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      "D",
+      "U",
+      "S",
+      "T",
+      "Y"
+     ],
+     "side": {
+      "title": "word two",
+      "values": [
+       "S",
+       "T",
+       "U",
+       "D",
+       "Y"
+      ]
+     }
+    },
+    "ask": "same letters?"
+   },
+   "meter": 50
+  },
+  {
+   "type": "dsa2",
+   "kind": "series",
+   "vo": "Welcome to question five of one hundred fifty popular LeetCode questions.",
+   "data": {
+    "total": 150
+   },
+   "meter": 50
+  },
+  {
+   "type": "dsa2",
+   "kind": "ops",
+   "vo": "Do two words use the same letters, the same number of times? Dusty and study do. True.",
+   "data": {
+    "title": "The question",
+    "note": "Same letters, same counts?",
+    "board": {
+     "layout": "row",
+     "values": [
+      "D",
+      "U",
+      "S",
+      "T",
+      "Y"
+     ],
+     "side": {
+      "title": "word two",
+      "values": [
+       "S",
+       "T",
+       "U",
+       "D",
+       "Y"
+      ]
+     }
+    },
+    "result": "true"
+   },
+   "meter": 55,
+   "level": "1/6 Question",
+   "pop": {
+    "icon": "share",
+    "text": "Send to a friend"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "ops",
+   "vo": "Dad and Ada use the same two letters, but a different number of times. So, false.",
+   "data": {
+    "title": "Counts matter",
+    "note": "DAD has two D. ADA has one",
+    "board": {
+     "layout": "row",
+     "values": [
+      "D",
+      "A",
+      "D"
+     ],
+     "side": {
+      "title": "word two",
+      "values": [
+       "A",
+       "D",
+       "A"
+      ]
+     }
+    },
+    "result": "false"
+   },
+   "meter": 55,
+   "level": "1/6 Question"
+  },
+  {
+   "type": "dsa2",
+   "kind": "catch",
+   "vo": "The catch: order does not matter, only counts do. Stay till the end for your interview line.",
+   "data": {
+    "lines": [
+     "Order",
+     "does *not*",
+     "matter"
+    ],
+    "tag": "only counts do"
+   },
+   "meter": 40,
+   "level": "1/6 Question"
+  },
+  {
+   "type": "dsa2",
+   "kind": "guess",
+   "vo": "How would you check this fast? Think. Three. Two. One.",
+   "data": {
+    "lines": [
+     "Your",
+     "*guess?*"
+    ],
+    "sticker": "Comment it before I show"
+   },
+   "meter": 40,
+   "level": "1/6 Question",
+   "pop": {
+    "icon": "comment",
+    "text": "Comment your guess"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "brute",
+   "vo": "Brute force: copy the second word. For each letter of the first, find it and cross it out.",
+   "data": {
+    "title": "Brute force",
+    "note": "Cross letters out of word two",
+    "code": [
+     "left = list(t)",
+     "for c in s:",
+     "  if c not in left:",
+     "    return False",
+     "  left.remove(c)"
+    ],
+    "line": [
+     0,
+     1
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      "S",
+      "T",
+      "U",
+      "D",
+      "Y"
+     ]
+    },
+    "scan": true
+   },
+   "meter": 50,
+   "level": "2/6 Brute force"
+  },
+  {
+   "type": "dsa2",
+   "kind": "brute",
+   "vo": "Letter missing? False. Same length and every letter found? Then they match. It works.",
+   "data": {
+    "title": "Missing?",
+    "note": "A missing letter means false",
+    "code": [
+     "left = list(t)",
+     "for c in s:",
+     "  if c not in left:",
+     "    return False",
+     "  left.remove(c)"
+    ],
+    "line": [
+     2,
+     3,
+     4
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      "S",
+      "T",
+      "U",
+      "D",
+      "Y"
+     ]
+    },
+    "scan": true
+   },
+   "meter": 55,
+   "level": "2/6 Brute force"
+  },
+  {
+   "type": "dsa2",
+   "kind": "brute",
+   "vo": "But every search walks along the word. With a million letters, that can be hundreds of billions of steps.",
+   "data": {
+    "title": "Too slow",
+    "note": "1M letters: 500B+ steps",
+    "code": [
+     "left = list(t)",
+     "for c in s:",
+     "  if c not in left:",
+     "    return False",
+     "  left.remove(c)"
+    ],
+    "line": [
+     2
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      "S",
+      "T",
+      "U",
+      "D",
+      "Y"
+     ]
+    },
+    "scan": true,
+    "bad": true
+   },
+   "meter": 12,
+   "level": "2/6 Brute force",
+   "fx": "glitch"
+  },
+  {
+   "type": "dsa2",
+   "kind": "trap",
+   "vo": "Smart shortcut: just compare the sets of letters. Dad gives D and A. Ada gives D and A.",
+   "data": {
+    "title": "Compare sets",
+    "note": "Both sets are D and A",
+    "board": {
+     "layout": "row",
+     "values": [
+      "D",
+      "A",
+      "D"
+     ]
+    },
+    "box": {
+     "label": "sets equal",
+     "value": "yes"
+    }
+   },
+   "meter": 60,
+   "level": "3/6 Shortcut"
+  },
+  {
+   "type": "dsa2",
+   "kind": "trap",
+   "vo": "Wrong! A set forgets how many times each letter appears.",
+   "data": {
+    "title": "Counts lost",
+    "note": "DAD and ADA do not match",
+    "board": {
+     "layout": "row",
+     "values": [
+      "D",
+      "A",
+      "D"
+     ]
+    },
+    "box": {
+     "label": "sets equal",
+     "value": "yes"
+    },
+    "bad": true
+   },
+   "meter": 8,
+   "level": "3/6 Shortcut",
+   "fx": "glitch"
+  },
+  {
+   "type": "dsa2",
+   "kind": "concept",
+   "vo": "So we need counts. Make a tally: each letter, and how many times it appears.",
+   "data": {
+    "title": "A tally",
+    "note": "Letter and how many",
+    "board": {
+     "layout": "row",
+     "values": [
+      "D",
+      "A",
+      "D"
+     ],
+     "side": {
+      "title": "tally",
+      "values": [
+       "D 2",
+       "A 1"
+      ]
+     }
+    }
+   },
+   "meter": 60,
+   "level": "4/6 The idea"
+  },
+  {
+   "type": "dsa2",
+   "kind": "insight",
+   "vo": "First, count every letter of the first word.",
+   "data": {
+    "title": "Key idea",
+    "note": "Count word one",
+    "board": {
+     "layout": "row",
+     "values": [
+      "D",
+      "U",
+      "S",
+      "T",
+      "Y"
+     ],
+     "side": {
+      "title": "tally",
+      "values": [
+       "D 1",
+       "U 1",
+       "S 1",
+       "T 1",
+       "Y 1"
+      ]
+     }
+    },
+    "grow": true
+   },
+   "meter": 75,
+   "level": "4/6 The idea"
+  },
+  {
+   "type": "dsa2",
+   "kind": "insight",
+   "vo": "Then the second word takes them back. If it never runs short, the words match.",
+   "data": {
+    "title": "Why it works",
+    "note": "Word two takes them back",
+    "board": {
+     "layout": "row",
+     "values": [
+      "S",
+      "T",
+      "U",
+      "D",
+      "Y"
+     ],
+     "side": {
+      "title": "tally",
+      "values": [
+       "D 0",
+       "U 0",
+       "S 0",
+       "T 0",
+       "Y 0"
+      ]
+     }
+    }
+   },
+   "meter": 88,
+   "level": "4/6 The idea",
+   "pop": {
+    "icon": "save",
+    "text": "Save this idea"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "code",
+   "vo": "The code. Different lengths? False. Count the first word. Take letters back with the second. None left to take? False. Otherwise, true.",
+   "data": {
+    "lines": [
+     "The *code*"
+    ],
+    "code": [
+     "if len(s) != len(t): return False",
+     "count = {}",
+     "for c in s:",
+     "  count[c] = count.get(c, 0) + 1",
+     "for c in t:",
+     "  if count.get(c, 0) == 0:",
+     "    return False",
+     "  count[c] -= 1",
+     "return True"
+    ],
+    "focus": [
+     0,
+     1,
+     3,
+     5,
+     7,
+     8
+    ]
+   },
+   "meter": 85,
+   "level": "5/6 The code"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Dry run. Read D. Its count becomes one.",
+   "data": {
+    "title": "Read D",
+    "note": "D goes from 0 to 1",
+    "board": {
+     "layout": "row",
+     "values": [
+      "D",
+      "U",
+      "S",
+      "T",
+      "Y"
+     ],
+     "side": {
+      "title": "tally",
+      "values": [
+       "D 1"
+      ]
+     },
+     "lit": [
+      0
+     ]
+    },
+    "show": [
+     0,
+     4
+    ],
+    "line": [
+     2,
+     3
+    ]
+   },
+   "meter": 80,
+   "level": "6/6 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "U, S, T and Y. Each becomes one.",
+   "data": {
+    "title": "Read U S T Y",
+    "note": "Every count is 1",
+    "board": {
+     "layout": "row",
+     "values": [
+      "D",
+      "U",
+      "S",
+      "T",
+      "Y"
+     ],
+     "side": {
+      "title": "tally",
+      "values": [
+       "D 1",
+       "U 1",
+       "S 1",
+       "T 1",
+       "Y 1"
+      ]
+     },
+     "lit": [
+      2,
+      3,
+      4
+     ]
+    },
+    "show": [
+     0,
+     4
+    ],
+    "line": [
+     2,
+     3
+    ]
+   },
+   "meter": 80,
+   "level": "6/6 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Now study. S is in the tally, so take one back.",
+   "data": {
+    "title": "Take S",
+    "note": "S goes from 1 to 0",
+    "board": {
+     "layout": "row",
+     "values": [
+      "S",
+      "T",
+      "U",
+      "D",
+      "Y"
+     ],
+     "side": {
+      "title": "tally",
+      "values": [
+       "D 1",
+       "U 1",
+       "S 0",
+       "T 1",
+       "Y 1"
+      ]
+     },
+     "lit": [
+      0
+     ]
+    },
+    "show": [
+     4,
+     8
+    ],
+    "line": [
+     5,
+     7
+    ]
+   },
+   "meter": 85,
+   "level": "6/6 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "T, U and D. Each drops to zero.",
+   "data": {
+    "title": "Take T U D",
+    "note": "Three more reach 0",
+    "board": {
+     "layout": "row",
+     "values": [
+      "S",
+      "T",
+      "U",
+      "D",
+      "Y"
+     ],
+     "side": {
+      "title": "tally",
+      "values": [
+       "D 0",
+       "U 0",
+       "S 0",
+       "T 0",
+       "Y 1"
+      ]
+     },
+     "lit": [
+      1,
+      2,
+      3
+     ]
+    },
+    "show": [
+     4,
+     8
+    ],
+    "line": [
+     5,
+     7
+    ]
+   },
+   "meter": 85,
+   "level": "6/6 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Y drops to zero. We never ran short, so the answer is true.",
+   "data": {
+    "title": "Take Y",
+    "note": "Never short: True",
+    "board": {
+     "layout": "row",
+     "values": [
+      "S",
+      "T",
+      "U",
+      "D",
+      "Y"
+     ],
+     "side": {
+      "title": "tally",
+      "values": [
+       "D 0",
+       "U 0",
+       "S 0",
+       "T 0",
+       "Y 0"
+      ]
+     },
+     "lit": [
+      4
+     ]
+    },
+    "show": [
+     4,
+     8
+    ],
+    "line": [
+     7,
+     8
+    ]
+   },
+   "meter": 95,
+   "level": "6/6 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "compare",
+   "vo": "The race, with a million letters. Crossing out: hundreds of billions of steps. The tally: about two million. The price is one small table.",
+   "data": {
+    "lines": [
+     "The *race*"
+    ],
+    "slow": {
+     "title": "Cross out",
+     "value": "500B+ steps"
+    },
+    "fast": {
+     "title": "Tally",
+     "value": "2M steps"
+    },
+    "note": "Cost: one small table"
+   },
+   "meter": 98,
+   "level": "Result"
+  },
+  {
+   "type": "dsa2",
+   "kind": "say",
+   "vo": "In the interview, say this: I count the letters of one string and subtract with the other, so it takes linear time.",
+   "data": {
+    "lines": [
+     "Say *this*"
+    ],
+    "quote": "I count the letters of one string and subtract with the other, so it takes linear time."
+   },
+   "meter": 100,
+   "level": "Say this"
+  },
+  {
+   "type": "dsa2",
+   "kind": "ask",
+   "vo": "Question five done. Like if it clicked, comment ANAGRAM for the notes, share it with your placement friend, and follow for more questions.",
+   "data": {
+    "lines": [
+     "*145* to go"
+    ]
+   },
+   "meter": 100,
+   "level": "Done"
+  }
+ ]
+}
