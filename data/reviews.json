@@ -286,6 +286,43 @@
           "metric": "follows"
         }
       ]
+    },
+    {
+      "slug": "dsa101-04-contains-duplicate",
+      "readAt": "2026-11-29T20:32:43.301Z",
+      "numbers": "186 views, reach 160, 1 like, 1 comment, 0 saves, 2 shares (saves+shares 1.08% of views), skip rate 65.3%, avg watch 14.3 s of 130.5 s (11%), 17 h old (still under 24 h, early). Viewers, follows and non-follower % not available from the API read. Same-age comparison: dsa101-03 at 15 h: 1167 views, 9 saves, 1 share, skip 58.8%; dsa101-02 at 12 h: 181 views, skip 65.6%, and 229 views at 26 h; dsa101-01 at 23 h: 1255 views, skip 64.9%. Own history: 132 views and skip 65% at 2 h, 186 views and skip 65.3% at 17 h",
+      "worked": [
+        "The one comment seen at 2 h is still the only one at 17 h (1 comment; earlier DSA-101 reels had 0); one comment, so early-comment-ask is a hypothesis only",
+        "2 shares and 0 saves: shares moved from 1 (2 h) to 2 (17 h), so a few people found it sendable",
+        "Avg watch 14.3 s is above dsa101-02 (12.1-13.9 s) at a longer length, so the shorter lesson (130.5 s vs 153 s) did not cost watch time"
+      ],
+      "failed": [
+        "Skip rate 65.3% at 17 h is unchanged from 65% at 2 h and is the same as dsa101-01/02 (64.9-66%) and worse than dsa101-03 (58.8% at 15 h). The company-name plus all-different-puzzle opening did not lower skip rate; the stable value suggests the first seconds, not the first batch size, set it (hypothesis, one reel)",
+        "Views are 186 at 17 h, far behind dsa101-03 (1167 at 15 h): Instagram has not pushed it past a first test batch yet. It may still move after 24 h, so do not judge views yet",
+        "Avg watch 14.3 s is 11% of 130.5 s: the middle of the lesson still loses people, and 0 saves means nobody kept it; the end still stacks four asks (one-end-ask not applied)"
+      ],
+      "fixes": [
+        {
+          "id": "one-end-ask",
+          "change": "End on one ask only, not like + comment + share + follow",
+          "metric": "comments"
+        },
+        {
+          "id": "shorter-lesson",
+          "change": "Keep the lesson under about 120 s: cut one concept or dry-run scene",
+          "metric": "avgWatchSec"
+        },
+        {
+          "id": "recheck-after-24h",
+          "change": "Re-read this reel once it is over 24 h old and compare views and skip rate with dsa101-03 at the same age before changing the opening again",
+          "metric": "skipRate"
+        },
+        {
+          "id": "follow-reason",
+          "change": "Keep naming the next question",
+          "metric": "follows"
+        }
+      ]
     }
   ]
 }
