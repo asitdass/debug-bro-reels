@@ -118,5 +118,14 @@
     "postedAt": "2026-11-29T06:45:39.101Z",
     "kind": "reel",
     "delivered": "telegram"
+  },
+  {
+    "slug": "dsa101-06-group-anagrams",
+    "topic": "LeetCode 49 Group Anagrams: a hash map keyed by sorted letters",
+    "pillar": "interview",
+    "title": "Group Anagrams: sort the letters, make a key",
+    "postedAt": "2026-11-29T20:42:29.698Z",
+    "kind": "reel",
+    "delivered": "telegram"
   }
 ]
