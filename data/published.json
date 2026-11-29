@@ -100,5 +100,14 @@
     "postedAt": "2026-11-29T03:48:12.427Z",
     "kind": "reel",
     "delivered": "telegram"
+  },
+  {
+    "slug": "dsa101-04-contains-duplicate",
+    "topic": "LeetCode 217 Contains Duplicate: one pass with a hash set",
+    "pillar": "interview",
+    "title": "Contains Duplicate: let a set remember",
+    "postedAt": "2026-11-29T03:54:52.067Z",
+    "kind": "reel",
+    "delivered": "telegram"
   }
 ]
