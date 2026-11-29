@@ -119,7 +119,7 @@
     {
       "name": "Evaluate Reverse Polish Notation",
       "leetcode": 150,
-      "why": "The next question: use a stack to evaluate an expression."
+      "why": "Use a stack to evaluate an expression."
     },
     {
       "name": "Daily Temperatures",

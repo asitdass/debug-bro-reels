@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {episodeSchema} from '../src/schema.js';
 import {DSA2_ORDER, DSA2_REPEAT, checkDsa2Scene, checkDsaScene, notesSchema} from '../src/dsaSchema.js';
+import {dsaEpisodes, nextQuestion} from './dsa-order.mjs';
 import {checkLearning} from './review-gate.mjs';
 import {ROOT, epDir, latestSlug, readJSON} from './util.mjs';
 
@@ -132,6 +133,7 @@ function checkNumbers(ep, notes, sc, errors) {
   const list = readJSON(path.join(ROOT, 'data/dsa150.json'), {problems: []}).problems;
   const plain = (x) => String(x).toLowerCase().replace(/[^a-z0-9]/g, '');
   for (const q of notes?.practice ?? []) {
+    if (ep.style === 'dsa2' && /next (question|episode|reel)/i.test(q.why)) errors.push(`notes.json practice "${q.name}": do not call it the next question`);
     const hit = list.find((p) => p.leetcode === q.leetcode);
     if (!hit) errors.push(`notes.json practice: LeetCode ${q.leetcode} is not in data/dsa150.json, so it cannot be checked; pick a listed problem`);
     else if (plain(hit.name) !== plain(q.name)) errors.push(`notes.json practice: LeetCode ${q.leetcode} is "${hit.name}", not "${q.name}"`);
@@ -140,6 +142,26 @@ function checkNumbers(ep, notes, sc, errors) {
   const shown = JSON.stringify([ep.title, ep.topic, ep.caption, ep.keywords, ep.hashtags, ep.coverText, ep.leadMagnet, ep.hooks, sc, notes]);
   for (const m of shown.matchAll(/leet\s*code\s*(?:#|no\.?|number|problem)?\s*(\d+)/gi))
     if (!allowed.has(Number(m[1]))) errors.push(`"${m[0]}" is not this episode's number (${ep.dsa?.leetcode}) or a practice problem's`);
+}
+
+// Asit, 29 Nov: no closing screen mentions what comes next; every one asks to follow for more questions
+export function checkClosing(ep, problems = readJSON(path.join(ROOT, 'data/dsa150.json'), {problems: []}).problems) {
+  const errors = [];
+  const ask = ep.scenes.filter((s) => s.kind === 'ask');
+  const voice = ask.map((s) => s.vo).join(' ');
+  const closing = `${voice} ${ask.map((s) => JSON.stringify([s.data, s.pop])).join(' ')}`;
+  if (!/\bfollow\b[^.!?]*\bquestions\b/i.test(voice)) errors.push('closing line must say "follow for more questions" (or "follow ... questions")');
+  if (/\b(next|tomorrow)\b/i.test(closing) || /\b(tomorrow|next (question|problem|reel|episode|video))\b/i.test(ep.caption))
+    errors.push('the closing screen and caption never mention what comes next: no "next" or "tomorrow"');
+  const words = (x) => ` ${String(x).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;
+  const own = words(ep.dsa?.name ?? '');
+  const shown = words(`${closing} ${ep.caption}`);
+  for (const p of problems)
+    if (!own.includes(words(p.name)) && shown.includes(words(p.name))) errors.push(`closing screen or caption names another problem: "${p.name}"`);
+  const left = 150 - ep.dsa?.n;
+  for (const m of closing.replace(/\*/g, '').matchAll(/(\d+) (?:more )?to go/gi))
+    if (Number(m[1]) !== left) errors.push(`"${m[0]}" is wrong: ${left} questions are left after question ${ep.dsa?.n}`);
+  return errors;
 }
 
 // DSA-101 simple format: hook, series line, one question, a promise, the slow way, a guess, the payoff, code, one ask.
@@ -181,12 +203,21 @@ function validateDsa2(ep, errors, warnings) {
   // Asit, 28 Nov: never announce which question comes next
   const said = `${sc.map((s) => `${s.vo} ${JSON.stringify(s.data)}`).join(' ')} ${ep.caption}`;
   if (/next (question|problem|one)\s+is|next up|next\s*:|coming next|tomorrow'?s question/i.test(said)) errors.push('do not name the next question; say "follow for more questions"');
+  errors.push(...checkClosing(ep));
   if (ep.leadMagnet && !new RegExp(ep.leadMagnet.keyword, 'i').test(vo('ask'))) errors.push(`closing line must say the keyword ${ep.leadMagnet.keyword}`);
   if (!ep.leadMagnet) errors.push('set "leadMagnet" (the notes PDF keyword)');
 
   const meta = ep.dsa;
   if (!meta) errors.push('set "dsa" {n, leetcode, name, difficulty, category, companies, hook}');
   else {
+    // Asit, 29 Nov: questions go in list order, never picked at random
+    const sent = new Set(readJSON(path.join(ROOT, 'data/published.json'), []).map((p) => p.slug));
+    if (!sent.has(ep.slug)) {
+      const before = dsaEpisodes().filter((e) => e.slug !== ep.slug && (sent.has(e.slug) || e.n < meta.n));
+      const {episode, problem} = nextQuestion(before);
+      if (meta.n !== episode) errors.push(`dsa.n should be ${episode}: one more than the DSA episodes before this one`);
+      else if (problem && meta.leetcode !== problem.leetcode) errors.push(`out of order: question ${episode} is "${problem.name}" (LeetCode ${problem.leetcode}); run node pipeline/dsa-order.mjs`);
+    }
     const known = readJSON(path.join(ROOT, 'data/dsa150.json'), {problems: []}).problems.find((p) => p.leetcode === meta.leetcode);
     if (!known) errors.push(`dsa.leetcode ${meta.leetcode} is not in data/dsa150.json: check the number`);
     else for (const field of ['name', 'difficulty', 'category']) if (meta[field] !== known[field]) errors.push(`dsa.${field} should be "${known[field]}" (data/dsa150.json)`);

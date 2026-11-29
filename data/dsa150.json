@@ -1,6 +1,6 @@
 {
  "source": "neetcode.io NeetCode 150 (category counts and difficulty totals read from the page); names and LeetCode numbers from github.com/envico801/Neetcode-150-and-Blind-75, with 2 extras dropped and Generate Parentheses placed under Backtracking to match the page's counts",
- "note": "n = position in the NeetCode category order, NOT the episode order. Episode order: see DSA-101 plan. premiumLikely is unverified.",
+ "note": "n = position in the NeetCode category order and the DSA-101 episode order: lowest n without an episode comes next (node pipeline/dsa-order.mjs). premiumLikely is unverified.",
  "problems": [
   {
    "n": 1,
