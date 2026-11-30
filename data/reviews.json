@@ -323,6 +323,38 @@
           "metric": "follows"
         }
       ]
+    },
+    {
+      "slug": "dsa101-04-contains-duplicate",
+      "readAt": "2026-11-30T07:53:41.557Z",
+      "numbers": "203 views, reach 173, 1 like, 1 comment, 0 saves, 2 shares (saves+shares 0.99% of views), skip rate 65.9%, avg watch 15.4 s of 130.5 s (11.8%), 28 h old (past 24 h). Viewers, follows and non-follower % not available from the API read. Same-age comparison: dsa101-03 at 30 h: 1211 views, 10 saves, 3 shares, skip 58.9%; dsa101-02 at 26 h: 229 views, 3 saves, 1 share, skip 66%; dsa101-01 at 23 h: 1255 views, 18 saves, 7 shares, skip 64.9%. Own history: 132 views and skip 65% at 2 h, 186 views and skip 65.3% at 17 h, 203 views and skip 65.9% at 28 h",
+      "worked": [
+        "1 comment (seen at 2 h) is still there at 28 h; earlier DSA-101 reels had 0, so early-comment-ask may have helped, but it is one comment (hypothesis only)",
+        "Avg watch rose from 14.3 s (17 h) to 15.4 s (28 h), above dsa101-02 (13.9 s at 55 h) with a shorter lesson (130.5 s vs 117-153 s range), so shortening did not cost watch time",
+        "2 shares held from 17 h to 28 h"
+      ],
+      "failed": [
+        "Views are 203 at 28 h, close to dsa101-02 (229 at 26 h) and far behind dsa101-01 (1255 at 23 h) and dsa101-03 (1211 at 30 h): the reel stayed in its first test batch, so the 24 h re-check shows no later push",
+        "Skip rate is 65.9% at 28 h, the same as dsa101-01/02 (64.9-66%) and worse than dsa101-03 (58.9%): the company-name plus all-different-puzzle opening did not lower it (hypothesis, one reel)",
+        "0 saves at 28 h (dsa101-01: 18, dsa101-03: 10): nobody kept it. Avg watch 15.4 s is 11.8% of 130.5 s, so the middle still loses people, and the ending still stacks four asks (one-end-ask not yet applied)"
+      ],
+      "fixes": [
+        {
+          "id": "one-end-ask",
+          "change": "End on one ask only, not like + comment + share + follow",
+          "metric": "comments"
+        },
+        {
+          "id": "shorter-lesson",
+          "change": "Keep the lesson under about 120 s: cut one concept or dry-run scene",
+          "metric": "avgWatchSec"
+        },
+        {
+          "id": "follow-reason",
+          "change": "Keep naming the next question",
+          "metric": "follows"
+        }
+      ]
     }
   ]
 }
