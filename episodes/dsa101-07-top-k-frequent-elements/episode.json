@@ -1,0 +1,502 @@
+{
+ "slug": "dsa101-07-top-k-frequent-elements",
+ "number": 13,
+ "series": "DSA-101",
+ "title": "Top K Frequent Elements: count, then slots",
+ "topic": "LeetCode 347 Top K Frequent Elements: a hash map tally and slots indexed by count",
+ "pillar": "interview",
+ "format": "whiteboard",
+ "style": "dsa2",
+ "dsa": {
+  "n": 7,
+  "leetcode": 347,
+  "name": "Top K Frequent Elements",
+  "difficulty": "Medium",
+  "category": "Arrays & Hashing",
+  "companies": [],
+  "hook": "job-life"
+ },
+ "cover": {
+  "art": [
+   "111",
+   "22",
+   "3"
+  ],
+  "note": "top 2 = ?",
+  "pose": "shock"
+ },
+ "experiment": {
+  "change": "Shorter lesson: 16 scenes, about 250 words, no shortcut scene and three dry runs",
+  "why": "Question 4 lost viewers in the middle of a long lesson; Question 6 was 18 scenes, so test an even shorter one",
+  "metric": "watch-time"
+ },
+ "hooks": [
+  "Find the two most common numbers. Can't? Not interview ready.",
+  "Six numbers. Which two repeat most?",
+  "Count them without sorting. Prove it."
+ ],
+ "learnedFrom": {
+  "slug": "dsa101-04-contains-duplicate",
+  "fix": "shorter-lesson",
+  "how": "Question 6 had 18 scenes; this one has 16: no shortcut scene, the idea in one scene and three dry runs, so it should run shorter"
+ },
+ "leadMagnet": {
+  "keyword": "TOPK",
+  "promise": "the Top K Frequent Elements notes PDF with code in 4 languages"
+ },
+ "voice": {
+  "engine": "sarvam",
+  "voiceId": "sunny_en_social",
+  "lang": "en-IN",
+  "fallbackVoiceId": "en-IN-PrabhatNeural",
+  "rate": "+5%"
+ },
+ "caption": "Find the two most common numbers. Can't? Not ready. 👀\n\nWelcome to DSA-101: two interview classics every day.\nQuestion 7: Top K Frequent Elements (LeetCode #347)\nCount with a hash map, drop numbers into slots by count, and read from the end: no sorting.\n\n👇 Comment TOPK for the full notes PDF in Python, Java, C++ and JavaScript.\n\nSave it, share it with your placement friend and follow for more questions.",
+ "hashtags": [
+  "#dsa",
+  "#leetcode",
+  "#codinginterview",
+  "#programming",
+  "#computerscience"
+ ],
+ "keywords": [
+  "top k frequent elements",
+  "leetcode 347",
+  "bucket sort",
+  "dsa 101",
+  "coding interview",
+  "hash map",
+  "frequency count"
+ ],
+ "coverText": "TOP K FREQUENT",
+ "sources": [
+  "https://leetcode.com/problems/top-k-frequent-elements/"
+ ],
+ "scenes": [
+  {
+   "type": "dsa2",
+   "kind": "hook",
+   "vo": "Find the two most common numbers. Can't? Not interview ready.",
+   "data": {
+    "lines": [
+     "Top *two*",
+     "most common"
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      3
+     ]
+    },
+    "ask": "most often?"
+   },
+   "meter": 50
+  },
+  {
+   "type": "dsa2",
+   "kind": "series",
+   "vo": "Welcome to question seven of one hundred fifty popular LeetCode questions.",
+   "data": {
+    "total": 150
+   },
+   "meter": 50
+  },
+  {
+   "type": "dsa2",
+   "kind": "ops",
+   "vo": "Here is a list and a number k. Give back the k most common numbers. One appears three times, two appears twice, three once. With k equal to two, the answer is one and two.",
+   "data": {
+    "title": "The question",
+    "note": "k = 2: the 2 most common",
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      3
+     ],
+     "lit": [
+      0,
+      1,
+      2
+     ]
+    },
+    "result": "[1, 2]"
+   },
+   "meter": 55,
+   "level": "1/5 Question",
+   "pop": {
+    "icon": "share",
+    "text": "Send to a friend"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "catch",
+   "vo": "The catch: counting each number again and again is too slow. Stay till the end for your interview line.",
+   "data": {
+    "lines": [
+     "Count *fast*"
+    ],
+    "tag": "too slow"
+   },
+   "meter": 40,
+   "level": "1/5 Question"
+  },
+  {
+   "type": "dsa2",
+   "kind": "guess",
+   "vo": "How would you find the most common ones? Think. Three. Two. One.",
+   "data": {
+    "lines": [
+     "Your",
+     "*guess?*"
+    ],
+    "sticker": "Comment it before I show"
+   },
+   "meter": 40,
+   "level": "1/5 Question",
+   "pop": {
+    "icon": "comment",
+    "text": "Comment your guess"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "brute",
+   "vo": "Brute force: list each different number, sort them by how often they appear, and take the last k.",
+   "data": {
+    "title": "Brute force",
+    "note": "Sort by count, take last k",
+    "code": [
+     "u = list(set(nums))",
+     "u.sort(key=nums.count)",
+     "return u[-k:]"
+    ],
+    "line": [
+     0,
+     1
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      3
+     ]
+    },
+    "scan": true
+   },
+   "meter": 50,
+   "level": "2/5 Brute force"
+  },
+  {
+   "type": "dsa2",
+   "kind": "brute",
+   "vo": "But counting one number scans the whole list. A hundred thousand different numbers means about ten billion steps.",
+   "data": {
+    "title": "Too slow",
+    "note": "100K numbers: 10B steps",
+    "code": [
+     "u = list(set(nums))",
+     "u.sort(key=nums.count)",
+     "return u[-k:]"
+    ],
+    "line": [
+     1
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      3
+     ]
+    },
+    "scan": true,
+    "bad": true
+   },
+   "meter": 12,
+   "level": "2/5 Brute force",
+   "fx": "glitch"
+  },
+  {
+   "type": "dsa2",
+   "kind": "concept",
+   "vo": "So keep a tally. For each number, how many times we saw it. One three, two twos, one three.",
+   "data": {
+    "title": "A tally",
+    "note": "Number : how many times",
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      3
+     ],
+     "side": {
+      "title": "tally",
+      "values": [
+       "1:3",
+       "2:2",
+       "3:1"
+      ]
+     }
+    }
+   },
+   "meter": 60,
+   "level": "3/5 The idea"
+  },
+  {
+   "type": "dsa2",
+   "kind": "insight",
+   "vo": "A count can never beat the list length, six. So make six slots. Slot number is the count. Read slots from the right: biggest counts first. No sorting.",
+   "data": {
+    "title": "Slots by count",
+    "note": "Slot = how many times",
+    "board": {
+     "layout": "row",
+     "values": [
+      "3",
+      "2",
+      "1",
+      "-",
+      "-",
+      "-"
+     ],
+     "side": {
+      "title": "tally",
+      "values": [
+       "1:3",
+       "2:2",
+       "3:1"
+      ]
+     }
+    },
+    "grow": true
+   },
+   "meter": 85,
+   "level": "3/5 The idea",
+   "pop": {
+    "icon": "save",
+    "text": "Save this idea"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "code",
+   "vo": "The code. Count every number. Make the slots. Put each number in its slot. Then read from the right until we have k.",
+   "data": {
+    "lines": [
+     "The *code*"
+    ],
+    "code": [
+     "cnt = {}",
+     "for x in nums:",
+     "  cnt[x] = cnt.get(x, 0) + 1",
+     "b = [[] for _ in range(n + 1)]",
+     "for x, c in cnt.items():",
+     "  b[c].append(x)",
+     "for c in range(n, 0, -1):",
+     "  res += b[c]",
+     "  if len(res) >= k: return res[:k]"
+    ],
+    "focus": [
+     0,
+     2,
+     3,
+     5,
+     7,
+     8
+    ]
+   },
+   "meter": 85,
+   "level": "4/5 The code"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Dry run. Count the list: one is three, two is two, three is one.",
+   "data": {
+    "title": "Count",
+    "note": "1 : 3,  2 : 2,  3 : 1",
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      3
+     ],
+     "side": {
+      "title": "tally",
+      "values": [
+       "1:3",
+       "2:2",
+       "3:1"
+      ]
+     }
+    },
+    "show": [
+     0,
+     2
+    ],
+    "line": [
+     1,
+     2
+    ]
+   },
+   "meter": 80,
+   "level": "5/5 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Put each in its slot. Three goes to slot one, two to slot two, one to slot three.",
+   "data": {
+    "title": "Fill the slots",
+    "note": "Slot = count",
+    "board": {
+     "layout": "row",
+     "values": [
+      "3",
+      "2",
+      "1",
+      "-",
+      "-",
+      "-"
+     ],
+     "side": {
+      "title": "tally",
+      "values": [
+       "1:3",
+       "2:2",
+       "3:1"
+      ]
+     },
+     "lit": [
+      0,
+      1,
+      2
+     ]
+    },
+    "show": [
+     3,
+     5
+    ],
+    "line": [
+     4,
+     5
+    ]
+   },
+   "meter": 82,
+   "level": "5/5 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Read from the right. Slots six, five, four are empty. Slot three gives one. Slot two gives two. We have two. Stop.",
+   "data": {
+    "title": "Read right",
+    "note": "Slot 3: 1, slot 2: 2",
+    "board": {
+     "layout": "row",
+     "values": [
+      "3",
+      "2",
+      "1",
+      "-",
+      "-",
+      "-"
+     ],
+     "side": {
+      "title": "answer",
+      "values": [
+       "1",
+       "2"
+      ]
+     },
+     "lit": [
+      1,
+      2
+     ]
+    },
+    "show": [
+     6,
+     8
+    ],
+    "line": [
+     7,
+     8
+    ]
+   },
+   "meter": 95,
+   "level": "5/5 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "compare",
+   "vo": "A hundred thousand numbers. Counting each again: ten billion steps. Tally and slots: about a hundred thousand. The price is two small helpers.",
+   "data": {
+    "lines": [
+     "The *race*"
+    ],
+    "slow": {
+     "title": "Count each",
+     "value": "10B steps"
+    },
+    "fast": {
+     "title": "Tally + slots",
+     "value": "100K steps"
+    },
+    "note": "Cost: tally and slots"
+   },
+   "meter": 98,
+   "level": "Result"
+  },
+  {
+   "type": "dsa2",
+   "kind": "say",
+   "vo": "In the interview, say this: count with a hash map, put numbers in slots by count, read the slots from the end.",
+   "data": {
+    "lines": [
+     "Say *this*"
+    ],
+    "quote": "Count with a hash map, put each number in a slot by its count, then read the slots from the end."
+   },
+   "meter": 100,
+   "level": "Say this"
+  },
+  {
+   "type": "dsa2",
+   "kind": "ask",
+   "vo": "Question seven done. Like if it clicked, comment TOPK for the notes, share it with your placement friend, and follow for more questions.",
+   "data": {
+    "lines": [
+     "*143* to go"
+    ]
+   },
+   "meter": 100,
+   "level": "Done"
+  }
+ ]
+}
