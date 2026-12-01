@@ -145,5 +145,14 @@
     "postedAt": "2026-12-01T02:16:37.232Z",
     "kind": "reel",
     "delivered": "telegram"
+  },
+  {
+    "slug": "dsa101-09-product-of-array-except-self",
+    "topic": "LeetCode 238 Product of Array Except Self: left products and right products without division",
+    "pillar": "interview",
+    "title": "Product of Array Except Self: left times right",
+    "postedAt": "2026-12-01T12:02:17.375Z",
+    "kind": "reel",
+    "delivered": "telegram"
   }
 ]
