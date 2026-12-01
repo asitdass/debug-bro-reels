@@ -392,6 +392,43 @@
           "metric": "follows"
         }
       ]
+    },
+    {
+      "slug": "dsa101-05-valid-anagram",
+      "readAt": "2026-12-01T11:52:56.036Z",
+      "numbers": "387 views, reach 329, 4 likes, 0 comments, 3 saves, 0 shares (saves+shares 0.78% of views), skip rate 55.8%, avg watch 12.6 s of 125.3 s (10.1%), 28 h old (past 24 h). Viewers, follows and non-follower % not available from the API read. Same-age comparison from history: dsa101-04 at 28 h: 203 views, skip 65.9%, avg watch 15.4 s; dsa101-02 at 26 h: 229 views, skip 66%; dsa101-03 at 30 h: 1211 views, skip 58.9%, 10 saves; dsa101-01 at 23 h: 1255 views, 18 saves, 7 shares, skip 64.9%. Views grew 360 (18 h) to 387 (28 h)",
+      "worked": [
+        "Skip rate 55.8% at 28 h is the lowest of any DSA-101 reel at 24 h or older (dsa101-01: 64.9%, 02: 66%, 03: 58.9%, 04: 65.9%), so the dare-over-a-moving-puzzle opening may help; one reel, hypothesis only",
+        "387 views at 28 h is ahead of dsa101-02 (229 at 26 h) and dsa101-04 (203 at 28 h)",
+        "Saves held at 3 and saves+shares 0.78% of views, level with dsa101-04 (0.98%) but below dsa101-01 (2.0%) and dsa101-03 (1.07%)"
+      ],
+      "failed": [
+        "Views stopped far below dsa101-01 (1255 at 23 h) and dsa101-03 (1211 at 30 h): a lower skip rate did not unlock a bigger push, so skip rate alone does not explain reach",
+        "Avg watch 12.6 s of 125.3 s (10.1%) is below dsa101-04 (15.4 s at 28 h) and dsa101-03 (16.6 s): fewer people skip at once, but those who stay still leave in the middle of the lesson; the lesson was only 5 s shorter than dsa101-04, so shorter-lesson is still barely applied",
+        "0 shares, 0 comments, 4 likes at 28 h; the ending still stacks four asks, so one-end-ask is still not applied"
+      ],
+      "fixes": [
+        {
+          "id": "one-end-ask",
+          "change": "End on one ask only, not like + comment + share + follow",
+          "metric": "comments"
+        },
+        {
+          "id": "shorter-lesson",
+          "change": "Keep the lesson under about 120 s: cut one concept or dry-run scene (dsa101-05 was 125.3 s, avg watch 10.1% of it)",
+          "metric": "avgWatchSec"
+        },
+        {
+          "id": "keep-dare-opening",
+          "change": "Keep the dare-over-a-moving-puzzle opening with the question at once, so skip rate can be compared on a second reel",
+          "metric": "skipRate"
+        },
+        {
+          "id": "follow-reason",
+          "change": "Keep naming the next question",
+          "metric": "follows"
+        }
+      ]
     }
   ]
 }
