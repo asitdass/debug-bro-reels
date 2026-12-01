@@ -355,6 +355,43 @@
           "metric": "follows"
         }
       ]
+    },
+    {
+      "slug": "dsa101-05-valid-anagram",
+      "readAt": "2026-12-01T02:06:42.697Z",
+      "numbers": "360 views, reach 302, 3 likes, 0 comments, 3 saves, 0 shares (saves+shares 0.83% of views), skip rate 56%, avg watch 11.9 s of 125.3 s (9.5%), 18 h old (under 24 h, early; only one API read so far). Viewers, follows and non-follower % not available from the API read. Similar-age comparison: dsa101-03 at 13 h: 514 views, skip 51.9%, and 1167 views, skip 58.8% at 15 h; dsa101-04 at 17 h: 186 views, skip 65.3%, avg watch 14.3 s; dsa101-02 at 12 h: 181 views, skip 65.6%; dsa101-01 at 23 h: 1255 views, skip 64.9%",
+      "worked": [
+        "Skip rate 56% is lower than dsa101-01/02/04 (62-65.6% at similar ages), so the dare-over-a-moving-puzzle opening with the question at once may have helped; one reel, still under 24 h, hypothesis only",
+        "360 views at 18 h is ahead of dsa101-02 (181 at 12 h) and dsa101-04 (186 at 17 h), though far behind dsa101-03 (1167 at 15 h)",
+        "3 saves at 18 h, level with dsa101-03 (3 at 13 h)"
+      ],
+      "failed": [
+        "Avg watch 11.9 s of 125.3 s (9.5%) is lower than dsa101-04 (14.3 s at 17 h, 15.4 s at 28 h) and dsa101-03 (16.6 s), so the lower skip rate did not carry into the middle; the lesson at 125.3 s is only 5 s shorter than dsa101-04 (130.5 s), so shorter-lesson was barely applied",
+        "0 shares and 0 comments at 18 h; the ending still stacks four asks (like, comment ANAGRAM, share, follow), so one-end-ask is still not applied",
+        "Skip rate 56% is still worse than dsa101-03 (51.9% at 13 h), so the opening is not the best seen yet"
+      ],
+      "fixes": [
+        {
+          "id": "one-end-ask",
+          "change": "End on one ask only, not like + comment + share + follow",
+          "metric": "comments"
+        },
+        {
+          "id": "shorter-lesson",
+          "change": "Keep the lesson under about 120 s: cut one concept or dry-run scene (dsa101-05 was 125.3 s)",
+          "metric": "avgWatchSec"
+        },
+        {
+          "id": "recheck-after-24h",
+          "change": "Re-read this reel once it is over 24 h old and compare views and skip rate with dsa101-03 at the same age before changing the opening again",
+          "metric": "skipRate"
+        },
+        {
+          "id": "follow-reason",
+          "change": "Keep naming the next question",
+          "metric": "follows"
+        }
+      ]
     }
   ]
 }
