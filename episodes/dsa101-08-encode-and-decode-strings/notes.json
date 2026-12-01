@@ -1,0 +1,129 @@
+{
+ "title": "Encode and Decode Strings: length first",
+ "problem": "Design two functions. encode takes a list of strings and returns one single string. decode takes that string and returns exactly the original list. The strings can hold any characters, including digits, hashes and spaces, and some may be empty.",
+ "examples": [
+  {
+   "input": "[\"go\", \"hi\", \"yo\"]",
+   "output": "encode gives \"2#go2#hi2#yo\"; decode gives [\"go\", \"hi\", \"yo\"]",
+   "why": "Each word gets its length and a hash in front, so decode knows how many letters to take."
+  },
+  {
+   "input": "[\"a#b\", \"c\"]",
+   "output": "encode gives \"3#a#b1#c\"; decode gives [\"a#b\", \"c\"]",
+   "why": "The hash inside a#b is never read as a separator, because decode jumps over exactly 3 characters."
+  },
+  {
+   "input": "[]  and  [\"\"]",
+   "output": "\"\" and \"0#\" (decode returns [] and [\"\"])",
+   "why": "An empty list gives an empty string; one empty word still leaves its length 0 and a hash."
+  }
+ ],
+ "analogy": "Think of posting parcels in one box. If you only drop them in with a marker between, a parcel that itself contains the marker confuses the receiver. Instead, write the size on a sticker on each parcel. The receiver reads the sticker, takes exactly that much, and never looks inside.",
+ "brute": {
+  "explain": "Find a character that appears in no word, use it as the separator, and put it first so decode knows which one was chosen. Finding it means scanning all the text once for each candidate character, so up to 256 passes, and it fails if the text uses every candidate.",
+  "time": "O(256 * n)",
+  "space": "O(n)",
+  "code": "class Solution:\n    def encode(self, a):\n        if not a: return \"\"\n        for c in map(chr, range(256)):\n            if all(c not in w for w in a):\n                return c + c.join(a)\n\n    def decode(self, s):\n        if not s: return []\n        return s[1:].split(s[0])"
+ },
+ "insight": [
+  "A separator fails because words can contain it. Whatever character you choose, some word may use it, so splitting on it can cut a word in half.",
+  "A length does not have this problem. If we know a word has 3 characters, we take 3 characters and stop, whatever they are.",
+  "So write the length, then a hash, then the word. The hash only marks where the number ends. Decode reads digits up to the first hash after position i, which is always the one we wrote, because we always start exactly at the beginning of a length.",
+  "After the word we jump to the next length. A hash or a digit inside the word is jumped over, never read."
+ ],
+ "steps": [
+  "For each word, write its length, then a hash, then the word.",
+  "Join all these pieces into one string.",
+  "To decode, start at position i = 0.",
+  "Find the first hash at or after i; the number between i and the hash is the length n.",
+  "Take the next n characters as one word and add it to the answer.",
+  "Move i to just after that word and repeat until i reaches the end."
+ ],
+ "dryRun": {
+  "input": "[\"ab\", \"c#\", \"\"]",
+  "headers": [
+   "i",
+   "length n",
+   "word taken",
+   "next i"
+  ],
+  "rows": [
+   [
+    "0",
+    "2",
+    "ab",
+    "4"
+   ],
+   [
+    "4",
+    "2",
+    "c#",
+    "8"
+   ],
+   [
+    "8",
+    "0",
+    "(empty)",
+    "10  done"
+   ]
+  ]
+ },
+ "code": {
+  "python": {
+   "code": "class Solution:\n    def encode(self, a):\n        t = [f\"{len(w)}#{w}\" for w in a]     # length, hash, word\n        return \"\".join(t)\n\n    def decode(self, s):\n        res, i = [], 0\n        while i < len(s):\n            j = s.index(\"#\", i)  # hash ends the length\n            n = int(s[i:j])\n            res.append(s[j + 1:j + 1 + n])  # take n\n            i = j + 1 + n\n        return res",
+   "note": "s.index finds the hash that ends the length; the slice takes exactly n characters.",
+   "test": "s = Solution()\ndef rt(x): assert s.decode(s.encode(x)) == x\nrt([\"go\", \"hi\", \"yo\"])\nrt([\"lint\", \"code\", \"love\", \"you\"])\nrt([\"a#b\", \"c\"])\nrt([])\nrt([\"\"])\nrt([\"\", \"\"])\nrt([\"3#abc\", \"12#\", \"#\", \"7\"])\nrt([\"a\" * 25, \"b\"])\nrt([\"hello world\", \"\", \"x#y#z\"])\n"
+  },
+  "java": {
+   "code": "import java.util.*;\n\nclass Solution {\n    public String encode(List<String> a) {\n        StringBuilder sb = new StringBuilder();\n        for (String w : a) sb.append(w.length()).append('#').append(w);\n        return sb.toString();\n    }\n\n    public List<String> decode(String s) {\n        List<String> res = new ArrayList<>();\n        int i = 0;\n        while (i < s.length()) {\n            int j = s.indexOf('#', i);\n            int n = Integer.parseInt(s.substring(i, j));\n            res.add(s.substring(j + 1, j + 1 + n));\n            i = j + 1 + n;\n        }\n        return res;\n    }\n}",
+   "note": "indexOf finds the hash; substring takes exactly n characters.",
+   "test": "public class Main {\n    static void rt(List<String> x) {\n        Solution sol = new Solution();\n        if (!sol.decode(sol.encode(x)).equals(x)) System.exit(1);\n    }\n    public static void main(String[] args) {\n        rt(Arrays.asList(\"go\", \"hi\", \"yo\"));\n        rt(Arrays.asList(\"lint\", \"code\", \"love\", \"you\"));\n        rt(Arrays.asList(\"a#b\", \"c\"));\n        rt(new ArrayList<>());\n        rt(Arrays.asList(\"\"));\n        rt(Arrays.asList(\"\", \"\"));\n        rt(Arrays.asList(\"3#abc\", \"12#\", \"#\", \"7\"));\n        if (!new Solution().encode(Arrays.asList(\"a#b\", \"c\")).equals(\"3#a#b1#c\")) System.exit(1);\n    }\n}"
+  },
+  "cpp": {
+   "code": "#include <string>\n#include <vector>\nusing namespace std;\n\nclass Solution {\npublic:\n    string encode(vector<string>& a) {\n        string out;\n        for (auto& w : a) out += to_string(w.size()) + \"#\" + w;\n        return out;\n    }\n\n    vector<string> decode(string s) {\n        vector<string> res;\n        size_t i = 0;\n        while (i < s.size()) {\n            size_t j = s.find('#', i);\n            size_t n = stoi(s.substr(i, j - i));\n            res.push_back(s.substr(j + 1, n));    // take exactly n characters\n            i = j + 1 + n;\n        }\n        return res;\n    }\n};",
+   "note": "find gives the hash position; substr takes exactly n characters.",
+   "test": "#include <cstdlib>\nstatic void rt(vector<string> x) {\n    Solution sol;\n    if (sol.decode(sol.encode(x)) != x) exit(1);\n}\nint main() {\n    rt({\"go\", \"hi\", \"yo\"});\n    rt({\"lint\", \"code\", \"love\", \"you\"});\n    rt({\"a#b\", \"c\"});\n    rt({});\n    rt({\"\"});\n    rt({\"\", \"\"});\n    rt({\"3#abc\", \"12#\", \"#\", \"7\"});\n    Solution sol;\n    vector<string> v = {\"a#b\", \"c\"};\n    if (sol.encode(v) != \"3#a#b1#c\") exit(1);\n    return 0;\n}"
+  },
+  "javascript": {
+   "code": "function encode(a) {\n  return a.map((w) => w.length + \"#\" + w).join(\"\");   // length, hash, word\n}\n\nfunction decode(s) {\n  const res = [];\n  let i = 0;\n  while (i < s.length) {\n    const j = s.indexOf(\"#\", i);\n    const n = parseInt(s.slice(i, j), 10);\n    res.push(s.slice(j + 1, j + 1 + n));      // take exactly n characters\n    i = j + 1 + n;\n  }\n  return res;\n}",
+   "note": "indexOf finds the hash; slice takes exactly n characters.",
+   "test": "const rt = (x) => {\n  if (JSON.stringify(decode(encode(x))) !== JSON.stringify(x)) throw new Error(`wrong for ${x}`);\n};\nrt([\"go\", \"hi\", \"yo\"]);\nrt([\"lint\", \"code\", \"love\", \"you\"]);\nrt([\"a#b\", \"c\"]);\nrt([]);\nrt([\"\"]);\nrt([\"\", \"\"]);\nrt([\"3#abc\", \"12#\", \"#\", \"7\"]);\nif (encode([\"a#b\", \"c\"]) !== \"3#a#b1#c\") throw new Error(\"encode\");"
+  }
+ },
+ "complexity": {
+  "time": "O(total characters)",
+  "timeWhy": "Encode writes every character once and decode reads every character once, jumping over each word.",
+  "space": "O(total characters)",
+  "spaceWhy": "The encoded string holds every character plus a short length and a hash per word."
+ },
+ "mistakes": [
+  "Splitting on a separator such as a hash or a comma: any word containing it breaks the decode.",
+  "Stopping the length at the wrong hash: always search for the hash starting at i, not from the start of the string.",
+  "Forgetting empty words: an empty string still needs 0#, otherwise it disappears.",
+  "Reading a length as one digit: lengths like 12 have two digits, so read up to the hash.",
+  "Using the word text to guess where it ends instead of jumping by the length."
+ ],
+ "interview": [
+  "Start with the separator idea and show the input that breaks it, a word that contains the separator.",
+  "Mention escaping as another fix, then say length prefix is simpler because decode never has to look inside a word.",
+  "Say the cost: one pass to encode and one to decode, O(total characters).",
+  "Check the edge cases out loud: empty list, empty words, words with digits or hashes."
+ ],
+ "practice": [
+  {
+   "name": "Group Anagrams",
+   "leetcode": 49,
+   "why": "Another problem that turns strings into a useful key."
+  },
+  {
+   "name": "Valid Anagram",
+   "leetcode": 242,
+   "why": "Working with the characters of strings."
+  },
+  {
+   "name": "Two Sum",
+   "leetcode": 1,
+   "why": "The classic hash map warm-up."
+  }
+ ]
+}

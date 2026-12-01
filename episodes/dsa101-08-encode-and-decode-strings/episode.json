@@ -1,0 +1,462 @@
+{
+ "slug": "dsa101-08-encode-and-decode-strings",
+ "number": 14,
+ "series": "DSA-101",
+ "title": "Encode and Decode Strings: length first",
+ "topic": "LeetCode 271 Encode and Decode Strings: a length prefix instead of a separator",
+ "pillar": "interview",
+ "format": "whiteboard",
+ "style": "dsa2",
+ "dsa": {
+  "n": 8,
+  "leetcode": 271,
+  "name": "Encode and Decode Strings",
+  "difficulty": "Medium",
+  "category": "Arrays & Hashing",
+  "companies": [],
+  "hook": "wrong-answer"
+ },
+ "cover": {
+  "art": [
+   "a#b",
+   "c"
+  ],
+  "note": "join, split?",
+  "pose": "shock"
+ },
+ "experiment": {
+  "change": "Shorter lesson: 16 scenes, about 270 words, one question scene, no shortcut scene and three dry runs",
+  "why": "Question 5 had 23 scenes and 125.3 s; its average watch was only 9.5% of the length",
+  "metric": "watch-time"
+ },
+ "hooks": [
+  "Join with a hash, split it back. Wrong answer. Why?",
+  "Two words, one hash inside. Your split breaks.",
+  "Can you turn a list into a string and back?"
+ ],
+ "learnedFrom": {
+  "slug": "dsa101-05-valid-anagram",
+  "fix": "shorter-lesson",
+  "how": "Question 5 had 23 scenes; this one has 16: one question scene, the idea in one scene and three dry runs, so the lesson should run shorter"
+ },
+ "leadMagnet": {
+  "keyword": "CODEC",
+  "promise": "the Encode and Decode Strings notes PDF with code in 4 languages"
+ },
+ "voice": {
+  "engine": "sarvam",
+  "voiceId": "sunny_en_social",
+  "lang": "en-IN",
+  "fallbackVoiceId": "en-IN-PrabhatNeural",
+  "rate": "+5%"
+ },
+ "caption": "Join with a hash, split it back. Wrong answer. Why? 👀\n\nWelcome to DSA-101: two interview classics every day.\nQuestion 8: Encode and Decode Strings (LeetCode #271)\nWrite each word's length before it, then read by jumping: no separator can ever break it.\n\n👇 Comment CODEC for the full notes PDF in Python, Java, C++ and JavaScript.\n\nSave it, share it with your placement friend and follow for more questions.",
+ "hashtags": [
+  "#dsa",
+  "#leetcode",
+  "#codinginterview",
+  "#programming",
+  "#computerscience"
+ ],
+ "keywords": [
+  "encode and decode strings",
+  "leetcode 271",
+  "length prefix",
+  "dsa 101",
+  "coding interview",
+  "string encoding",
+  "delimiter"
+ ],
+ "coverText": "ENCODE DECODE",
+ "sources": [
+  "https://leetcode.com/problems/encode-and-decode-strings/"
+ ],
+ "scenes": [
+  {
+   "type": "dsa2",
+   "kind": "hook",
+   "vo": "Join with a hash, split it back. Wrong answer. Why?",
+   "data": {
+    "lines": [
+     "Join, split.",
+     "*Wrong?*"
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      "a#b",
+      "c"
+     ]
+    },
+    "ask": "which one broke?"
+   },
+   "meter": 50
+  },
+  {
+   "type": "dsa2",
+   "kind": "series",
+   "vo": "Welcome to question eight of one hundred fifty popular LeetCode questions.",
+   "data": {
+    "total": 150
+   },
+   "meter": 50
+  },
+  {
+   "type": "dsa2",
+   "kind": "ops",
+   "vo": "Turn a list of words into one string. Then turn that string back into the same list. Go, hi, yo: one string, then the same three words.",
+   "data": {
+    "title": "The question",
+    "note": "List to one string, and back",
+    "board": {
+     "layout": "row",
+     "values": [
+      "go",
+      "hi",
+      "yo"
+     ]
+    },
+    "result": "same 3 words"
+   },
+   "meter": 55,
+   "level": "1/5 Question",
+   "pop": {
+    "icon": "share",
+    "text": "Send to a friend"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "catch",
+   "vo": "The catch: words can contain anything, even your separator. Stay till the end for your interview line.",
+   "data": {
+    "lines": [
+     "Any *char* works"
+    ],
+    "tag": "even the hash"
+   },
+   "meter": 40,
+   "level": "1/5 Question"
+  },
+  {
+   "type": "dsa2",
+   "kind": "guess",
+   "vo": "How would you do it? Think. Three. Two. One.",
+   "data": {
+    "lines": [
+     "Your",
+     "*guess?*"
+    ],
+    "sticker": "Comment it before I show"
+   },
+   "meter": 40,
+   "level": "1/5 Question",
+   "pop": {
+    "icon": "comment",
+    "text": "Comment your guess"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "brute",
+   "vo": "Brute force: find a character that no word uses, and put it between the words.",
+   "data": {
+    "title": "Brute force",
+    "note": "Pick a separator no word uses",
+    "code": [
+     "for c in map(chr, range(256)):",
+     "  if all(c not in w for w in a):",
+     "    return c + c.join(a)"
+    ],
+    "line": [
+     0,
+     1
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      "a#b",
+      "c"
+     ]
+    },
+    "scan": true
+   },
+   "meter": 50,
+   "level": "2/5 Brute force"
+  },
+  {
+   "type": "dsa2",
+   "kind": "brute",
+   "vo": "But that scans all the text again for every character we try. Up to two hundred fifty-six passes, and some text uses every character.",
+   "data": {
+    "title": "Too slow",
+    "note": "Up to 256 passes over the text",
+    "code": [
+     "for c in map(chr, range(256)):",
+     "  if all(c not in w for w in a):",
+     "    return c + c.join(a)"
+    ],
+    "line": [
+     0,
+     1
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      "a#b",
+      "c"
+     ]
+    },
+    "scan": true,
+    "bad": true
+   },
+   "meter": 12,
+   "level": "2/5 Brute force",
+   "fx": "glitch"
+  },
+  {
+   "type": "dsa2",
+   "kind": "concept",
+   "vo": "Better: write each word's length in front of it. Two, hash, go. Now we always know how many letters to read.",
+   "data": {
+    "title": "Length first",
+    "note": "Length, hash, then the word",
+    "board": {
+     "layout": "row",
+     "values": [
+      "go",
+      "hi",
+      "yo"
+     ],
+     "side": {
+      "title": "prefix",
+      "values": [
+       "2#",
+       "2#",
+       "2#"
+      ]
+     }
+    }
+   },
+   "meter": 60,
+   "level": "3/5 The idea"
+  },
+  {
+   "type": "dsa2",
+   "kind": "insight",
+   "vo": "Why it works: read the length, then jump exactly that far. Even a hash inside a word is skipped. A hash b becomes three, hash, a hash b.",
+   "data": {
+    "title": "Jump by length",
+    "note": "3 then a#b: jump 3, skip the hash",
+    "board": {
+     "layout": "row",
+     "values": [
+      "a#b",
+      "c"
+     ],
+     "side": {
+      "title": "length",
+      "values": [
+       "3",
+       "1"
+      ]
+     }
+    },
+    "grow": true
+   },
+   "meter": 85,
+   "level": "3/5 The idea",
+   "pop": {
+    "icon": "save",
+    "text": "Save this idea"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "code",
+   "vo": "The code. Encode writes length, hash, word for every word, then joins them. Decode reads the length, then takes that many letters.",
+   "data": {
+    "lines": [
+     "The *code*"
+    ],
+    "code": [
+     "t = [f\"{len(w)}#{w}\" for w in a]",
+     "return \"\".join(t)",
+     "res, i = [], 0",
+     "while i < len(s):",
+     "  j = s.index(\"#\", i)",
+     "  n = int(s[i:j])",
+     "  res.append(s[j + 1:j + 1 + n])",
+     "  i = j + 1 + n",
+     "return res"
+    ],
+    "focus": [
+     0,
+     1,
+     5,
+     6,
+     7
+    ]
+   },
+   "meter": 85,
+   "level": "4/5 The code"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Dry run. Encode: two hash go, two hash hi, two hash yo.",
+   "data": {
+    "title": "Encode",
+    "note": "2#go2#hi2#yo",
+    "board": {
+     "layout": "row",
+     "values": [
+      "go",
+      "hi",
+      "yo"
+     ],
+     "side": {
+      "title": "encoded",
+      "values": [
+       "2#go",
+       "2#hi",
+       "2#yo"
+      ]
+     }
+    },
+    "show": [
+     0,
+     1
+    ],
+    "line": [
+     0,
+     1
+    ]
+   },
+   "meter": 80,
+   "level": "5/5 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Decode. At zero, the length is two. Take two letters: go. Jump to four.",
+   "data": {
+    "title": "Decode: i = 0",
+    "note": "n = 2, take go, i = 4",
+    "board": {
+     "layout": "row",
+     "values": [
+      "2#go",
+      "2#hi",
+      "2#yo"
+     ],
+     "side": {
+      "title": "answer",
+      "values": [
+       "go"
+      ]
+     },
+     "lit": [
+      0
+     ]
+    },
+    "show": [
+     3,
+     7
+    ],
+    "line": [
+     4,
+     5,
+     6
+    ]
+   },
+   "meter": 82,
+   "level": "5/5 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "At four: hi. At eight: yo. Twelve is the end. Done.",
+   "data": {
+    "title": "Decode: the rest",
+    "note": "i = 4, 8, then 12 = end",
+    "board": {
+     "layout": "row",
+     "values": [
+      "2#go",
+      "2#hi",
+      "2#yo"
+     ],
+     "side": {
+      "title": "answer",
+      "values": [
+       "go",
+       "hi",
+       "yo"
+      ]
+     },
+     "lit": [
+      1,
+      2
+     ]
+    },
+    "show": [
+     3,
+     7
+    ],
+    "line": [
+     3,
+     7
+    ]
+   },
+   "meter": 95,
+   "level": "5/5 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "compare",
+   "vo": "Brute force: up to two hundred fifty-six passes over all the text, and it can fail. Length first: one pass, never fails. The price: a few extra digits.",
+   "data": {
+    "lines": [
+     "The *race*"
+    ],
+    "slow": {
+     "title": "Pick separator",
+     "value": "256 passes"
+    },
+    "fast": {
+     "title": "Length first",
+     "value": "1 pass"
+    },
+    "note": "Cost: a few digits"
+   },
+   "meter": 98,
+   "level": "Result"
+  },
+  {
+   "type": "dsa2",
+   "kind": "say",
+   "vo": "In the interview, say this: write each word's length, a hash, then the word. To decode, read the length and jump.",
+   "data": {
+    "lines": [
+     "Say *this*"
+    ],
+    "quote": "Write each word's length, a hash, then the word. To decode, read the length and jump that far."
+   },
+   "meter": 100,
+   "level": "Say this"
+  },
+  {
+   "type": "dsa2",
+   "kind": "ask",
+   "vo": "Question eight done. Like if it clicked, comment CODEC for the notes, share it with your placement friend, and follow for more questions.",
+   "data": {
+    "lines": [
+     "*142* to go"
+    ]
+   },
+   "meter": 100,
+   "level": "Done"
+  }
+ ]
+}
