@@ -1,0 +1,135 @@
+{
+ "title": "Product of Array Except Self: left times right",
+ "problem": "Given a list of integers, return a new list where each spot holds the product of all the other numbers in the list. You may not use division, and the work should be one or two passes over the list, not a loop inside a loop.",
+ "examples": [
+  {
+   "input": "[1, 2, 3, 4]",
+   "output": "[24, 12, 8, 6]",
+   "why": "For the spot of the 3, the others are 1, 2 and 4, and 1 x 2 x 4 = 8, which is the third answer."
+  },
+  {
+   "input": "[-1, 1, 0, -3, 3]",
+   "output": "[0, 0, 9, 0, 0]",
+   "why": "Only the spot of the 0 skips the zero, and there the others multiply to -1 x 1 x -3 x 3 = 9. Every other spot contains the 0, so it is 0."
+  },
+  {
+   "input": "[5, 2]",
+   "output": "[2, 5]",
+   "why": "With two numbers, each spot is simply the other number."
+  }
+ ],
+ "analogy": "Imagine a row of people and each one wants the total of everyone else's marks multiplied together. Instead of asking each person to meet all the others, walk once from the left carrying the product so far, and once from the right carrying the product so far. Each person then just combines what came from their left with what came from their right.",
+ "brute": {
+  "explain": "For each spot, loop over the whole list and multiply every number except the one at that spot. That is n spots times n numbers, so it gets slow quickly.",
+  "time": "O(n^2)",
+  "space": "O(1) extra",
+  "code": "class Solution:\n    def productExceptSelf(self, a):\n        res = []\n        for i in range(len(a)):\n            p = 1\n            for j in range(len(a)):\n                if j != i:\n                    p *= a[j]\n            res.append(p)\n        return res"
+ },
+ "insight": [
+  "The answer at a spot is the product of everything on its left times the product of everything on its right. Nothing else is needed, and the number itself is never used.",
+  "In [1, 2, 3, 4], the left products are [1, 1, 2, 6] (the first spot has nothing on its left, so 1). The right products are [24, 12, 4, 1]. Multiply spot by spot: 24, 12, 8, 6.",
+  "We never need to store the right products. In the first pass we write the left products into the answer. In the second pass we walk from the right keeping a running product s, and multiply it into the answer before adding the current number to s.",
+  "This avoids division, so a zero in the list causes no trouble: the zero simply becomes part of the running products on the other spots."
+ ],
+ "steps": [
+  "Make the answer list res, filled with 1.",
+  "Walk left to right with p = 1. At each spot set res[i] = p, then multiply p by the number.",
+  "After this pass, res[i] holds the product of everything to the left of i.",
+  "Set s = 1 and walk right to left.",
+  "At each spot multiply res[i] by s, then multiply s by the number.",
+  "Return res."
+ ],
+ "dryRun": {
+  "input": "[2, 3, 4, 5]",
+  "headers": [
+   "i",
+   "res before",
+   "s before",
+   "res after"
+  ],
+  "rows": [
+   [
+    "3",
+    "24",
+    "1",
+    "24"
+   ],
+   [
+    "2",
+    "6",
+    "5",
+    "30"
+   ],
+   [
+    "1",
+    "2",
+    "20",
+    "40"
+   ],
+   [
+    "0",
+    "1",
+    "60",
+    "60"
+   ]
+  ]
+ },
+ "code": {
+  "python": {
+   "code": "class Solution:\n    def productExceptSelf(self, a):\n        res = [1] * len(a)       # answers\n        p = 1                    # product of everything on the left\n        for i in range(len(a)):\n            res[i] = p\n            p *= a[i]\n        s = 1                    # product of everything on the right\n        for i in reversed(range(len(a))):\n            res[i] *= s\n            s *= a[i]\n        return res",
+   "note": "The first loop stores left products in res; the second multiplies in the right ones.",
+   "test": "\ns = Solution()\nassert s.productExceptSelf([1, 2, 3, 4]) == [24, 12, 8, 6]\nassert s.productExceptSelf([-1, 1, 0, -3, 3]) == [0, 0, 9, 0, 0]\nassert s.productExceptSelf([2, 3, 4, 5]) == [60, 40, 30, 24]\nassert s.productExceptSelf([1, 0, 3]) == [0, 3, 0]\nassert s.productExceptSelf([0, 0]) == [0, 0]\nassert s.productExceptSelf([5, 2]) == [2, 5]\nassert s.productExceptSelf([-2, 4]) == [4, -2]"
+  },
+  "java": {
+   "code": "import java.util.*;\n\nclass Solution {\n    public int[] productExceptSelf(int[] a) {\n        int n = a.length;\n        int[] res = new int[n];\n        int p = 1;                       // product on the left\n        for (int i = 0; i < n; i++) {\n            res[i] = p;\n            p *= a[i];\n        }\n        int s = 1;                       // product on the right\n        for (int i = n - 1; i >= 0; i--) {\n            res[i] *= s;\n            s *= a[i];\n        }\n        return res;\n    }\n}",
+   "note": "Same two passes; res starts as zeros and every spot is set in the first pass.",
+   "test": "public class Main {\n    static void chk(int[] in, int[] want) {\n        if (!Arrays.equals(new Solution().productExceptSelf(in), want)) System.exit(1);\n    }\n    public static void main(String[] args) {\n        chk(new int[]{1, 2, 3, 4}, new int[]{24, 12, 8, 6});\n        chk(new int[]{-1, 1, 0, -3, 3}, new int[]{0, 0, 9, 0, 0});\n        chk(new int[]{2, 3, 4, 5}, new int[]{60, 40, 30, 24});\n        chk(new int[]{1, 0, 3}, new int[]{0, 3, 0});\n        chk(new int[]{0, 0}, new int[]{0, 0});\n        chk(new int[]{5, 2}, new int[]{2, 5});\n    }\n}"
+  },
+  "cpp": {
+   "code": "#include <vector>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> productExceptSelf(vector<int>& a) {\n        int n = a.size();\n        vector<int> res(n, 1);\n        int p = 1;                       // product on the left\n        for (int i = 0; i < n; i++) {\n            res[i] = p;\n            p *= a[i];\n        }\n        int s = 1;                       // product on the right\n        for (int i = n - 1; i >= 0; i--) {\n            res[i] *= s;\n            s *= a[i];\n        }\n        return res;\n    }\n};",
+   "note": "vector res(n, 1) then the same two loops.",
+   "test": "#include <cstdlib>\nstatic void chk(vector<int> v, vector<int> exp_) {\n    Solution sol;\n    if (sol.productExceptSelf(v) != exp_) exit(1);\n}\nint main() {\n    chk({1, 2, 3, 4}, {24, 12, 8, 6});\n    chk({-1, 1, 0, -3, 3}, {0, 0, 9, 0, 0});\n    chk({2, 3, 4, 5}, {60, 40, 30, 24});\n    chk({1, 0, 3}, {0, 3, 0});\n    chk({0, 0}, {0, 0});\n    chk({5, 2}, {2, 5});\n    return 0;\n}"
+  },
+  "javascript": {
+   "code": "function productExceptSelf(a) {\n  const n = a.length;\n  const res = new Array(n).fill(1);\n  let p = 1;                         // product on the left\n  for (let i = 0; i < n; i++) {\n    res[i] = p;\n    p *= a[i];\n  }\n  let s = 1;                         // product on the right\n  for (let i = n - 1; i >= 0; i--) {\n    res[i] *= s;\n    s *= a[i];\n  }\n  return res;\n}",
+   "note": "Array.fill gives the starting list; the loops are identical.",
+   "test": "const chk = (a, want) => {\n  if (JSON.stringify(productExceptSelf(a)) !== JSON.stringify(want)) throw new Error(`wrong for ${a}`);\n};\nchk([1, 2, 3, 4], [24, 12, 8, 6]);\nchk([-1, 1, 0, -3, 3], [0, 0, 9, 0, 0]);\nchk([2, 3, 4, 5], [60, 40, 30, 24]);\nchk([1, 0, 3], [0, 3, 0]);\nchk([0, 0], [0, 0]);\nchk([5, 2], [2, 5]);"
+  }
+ },
+ "complexity": {
+  "time": "O(n)",
+  "timeWhy": "Two passes over the list, each spot touched twice.",
+  "space": "O(1) extra",
+  "spaceWhy": "Apart from the answer list we keep only the two running products p and s."
+ },
+ "mistakes": [
+  "Using division: it fails when the list has a zero, and the question forbids it.",
+  "Multiplying res[i] by s after updating s: update s only after using it, or the spot's own number sneaks in.",
+  "Starting p or s at 0 instead of 1: everything becomes 0.",
+  "Building two full extra lists when one running product is enough."
+ ],
+ "interview": [
+  "Start with the brute force: a loop inside a loop, O(n^2).",
+  "Mention the division idea and say it breaks on zeros.",
+  "Explain left products and right products, then say you fold the right one into the answer list.",
+  "State the cost: O(n) time and O(1) extra space apart from the output.",
+  "Check out loud: a zero, two zeros, and a list of two numbers."
+ ],
+ "practice": [
+  {
+   "name": "Two Sum",
+   "leetcode": 1,
+   "why": "Another classic list problem solved by remembering what you have already seen."
+  },
+  {
+   "name": "Valid Anagram",
+   "leetcode": 242,
+   "why": "Counting things in one pass over a list."
+  },
+  {
+   "name": "Contains Duplicate",
+   "leetcode": 217,
+   "why": "A simple list warm-up."
+  }
+ ]
+}

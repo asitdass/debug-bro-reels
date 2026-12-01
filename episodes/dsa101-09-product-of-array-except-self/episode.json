@@ -1,0 +1,498 @@
+{
+ "slug": "dsa101-09-product-of-array-except-self",
+ "number": 15,
+ "series": "DSA-101",
+ "title": "Product of Array Except Self: left times right",
+ "topic": "LeetCode 238 Product of Array Except Self: left products and right products without division",
+ "pillar": "interview",
+ "format": "whiteboard",
+ "style": "dsa2",
+ "dsa": {
+  "n": 9,
+  "leetcode": 238,
+  "name": "Product of Array Except Self",
+  "difficulty": "Medium",
+  "category": "Arrays & Hashing",
+  "companies": [],
+  "hook": "job-life"
+ },
+ "cover": {
+  "art": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "note": "no divide",
+  "pose": "point"
+ },
+ "experiment": {
+  "change": "Shorter lesson: 17 scenes, no shortcut scene and three dry runs",
+  "why": "Question 5 had 23 scenes and 125.3 s; its average watch was only 10.1% of the length",
+  "metric": "watch-time"
+ },
+ "hooks": [
+  "No division allowed. Solve this, or you're not interview ready.",
+  "Multiply everything except yourself. Without division. Go.",
+  "Can you do this in two passes?"
+ ],
+ "learnedFrom": {
+  "slug": "dsa101-05-valid-anagram",
+  "fix": "shorter-lesson",
+  "how": "Question 5 had 23 scenes; this one has 17: no shortcut scene, the idea in two scenes and three dry runs, so the lesson should run shorter"
+ },
+ "leadMagnet": {
+  "keyword": "PRODUCT",
+  "promise": "the Product of Array Except Self notes PDF with code in 4 languages"
+ },
+ "voice": {
+  "engine": "sarvam",
+  "voiceId": "sunny_en_social",
+  "lang": "en-IN",
+  "fallbackVoiceId": "en-IN-PrabhatNeural",
+  "rate": "+5%"
+ },
+ "caption": "No division allowed. Solve this, or you're not interview ready. 👀\n\nWelcome to DSA-101: two interview classics every day.\nQuestion 9: Product of Array Except Self (LeetCode #238)\nMultiply everything on the left by everything on the right: two passes, no division.\n\n👇 Comment PRODUCT for the full notes PDF in Python, Java, C++ and JavaScript.\n\nSave it, share it with your placement friend and follow for more questions.",
+ "hashtags": [
+  "#dsa",
+  "#leetcode",
+  "#codinginterview",
+  "#programming",
+  "#computerscience"
+ ],
+ "keywords": [
+  "product of array except self",
+  "leetcode 238",
+  "prefix product",
+  "dsa 101",
+  "coding interview",
+  "arrays",
+  "running product"
+ ],
+ "coverText": "NO DIVISION",
+ "sources": [
+  "https://leetcode.com/problems/product-of-array-except-self/"
+ ],
+ "scenes": [
+  {
+   "type": "dsa2",
+   "kind": "hook",
+   "vo": "No division allowed. Solve this, or you're not interview ready.",
+   "data": {
+    "lines": [
+     "No *division*",
+     "allowed."
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "ask": "answer for 1?"
+   },
+   "meter": 50
+  },
+  {
+   "type": "dsa2",
+   "kind": "series",
+   "vo": "Welcome to question nine of one hundred fifty popular LeetCode questions.",
+   "data": {
+    "total": 150
+   },
+   "meter": 50
+  },
+  {
+   "type": "dsa2",
+   "kind": "ops",
+   "vo": "For each number, multiply all the other numbers. One, two, three, four gives twenty-four, twelve, eight, six.",
+   "data": {
+    "title": "The question",
+    "note": "Product of all the others",
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "result": "[24, 12, 8, 6]"
+   },
+   "meter": 55,
+   "level": "1/5 Question",
+   "pop": {
+    "icon": "share",
+    "text": "Send to a friend"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "catch",
+   "vo": "The catch: no division, and no loop inside a loop. Stay till the end for your interview line.",
+   "data": {
+    "lines": [
+     "No *division*"
+    ],
+    "tag": "and no slow loops"
+   },
+   "meter": 40,
+   "level": "1/5 Question"
+  },
+  {
+   "type": "dsa2",
+   "kind": "guess",
+   "vo": "How would you do it? Think. Three. Two. One.",
+   "data": {
+    "lines": [
+     "Your",
+     "*guess?*"
+    ],
+    "sticker": "Comment it before I show"
+   },
+   "meter": 40,
+   "level": "1/5 Question",
+   "pop": {
+    "icon": "comment",
+    "text": "Comment your guess"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "brute",
+   "vo": "Brute force: for each spot, multiply every other number. Skip only yourself.",
+   "data": {
+    "title": "Brute force",
+    "note": "For each spot, multiply the rest",
+    "code": [
+     "for i in range(len(a)):",
+     "  p = 1",
+     "  for j in range(len(a)):",
+     "    if j != i:",
+     "      p *= a[j]"
+    ],
+    "line": [
+     0,
+     3
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "scan": true
+   },
+   "meter": 50,
+   "level": "2/5 Brute force"
+  },
+  {
+   "type": "dsa2",
+   "kind": "brute",
+   "vo": "A loop inside a loop. Every number meets every other number. Double the list, four times the work. Your laptop fan starts praying.",
+   "data": {
+    "title": "Too slow",
+    "note": "n spots times n numbers",
+    "code": [
+     "for i in range(len(a)):",
+     "  p = 1",
+     "  for j in range(len(a)):",
+     "    if j != i:",
+     "      p *= a[j]"
+    ],
+    "line": [
+     0,
+     3
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "scan": true,
+    "bad": true
+   },
+   "meter": 12,
+   "level": "2/5 Brute force",
+   "fx": "glitch"
+  },
+  {
+   "type": "dsa2",
+   "kind": "concept",
+   "vo": "So we need two helper rows. Left: the product of everything before each spot. Like a running total, but multiplying.",
+   "data": {
+    "title": "Left products",
+    "note": "Product of everything before it",
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "side": {
+      "title": "left",
+      "values": [
+       1,
+       1,
+       2,
+       6
+      ]
+     }
+    }
+   },
+   "meter": 60,
+   "level": "3/5 The idea"
+  },
+  {
+   "type": "dsa2",
+   "kind": "insight",
+   "vo": "Look at one spot. Its answer is everything on its left, times everything on its right. For three: left is two, right is four. Eight.",
+   "data": {
+    "title": "Left times right",
+    "note": "For 3: left 1x2 = 2, right 4, so 8",
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "side": {
+      "title": "left x right",
+      "values": [
+       "1x24",
+       "1x12",
+       "2x4",
+       "6x1"
+      ]
+     },
+     "lit": [
+      2
+     ]
+    },
+    "grow": true
+   },
+   "meter": 85,
+   "level": "3/5 The idea",
+   "pop": {
+    "icon": "save",
+    "text": "Save this idea"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "code",
+   "vo": "The code. First pass keeps the product so far on the left. Second pass walks back and multiplies in the right side. No division.",
+   "data": {
+    "lines": [
+     "The *code*"
+    ],
+    "code": [
+     "res = [1] * len(a)",
+     "p = 1",
+     "for i in range(len(a)):",
+     "  res[i] = p",
+     "  p *= a[i]",
+     "s = 1",
+     "for i in reversed(range(len(a))):",
+     "  res[i] *= s",
+     "  s *= a[i]"
+    ],
+    "focus": [
+     1,
+     3,
+     4,
+     5,
+     7,
+     8
+    ]
+   },
+   "meter": 85,
+   "level": "4/5 The code"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Dry run. Left pass: p starts at one. Each spot takes p, then p grows. We get one, one, two, six.",
+   "data": {
+    "title": "Left pass",
+    "note": "p ends at 24; res = 1, 1, 2, 6",
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "side": {
+      "title": "res",
+      "values": [
+       1,
+       1,
+       2,
+       6
+      ]
+     },
+     "lit": [
+      1,
+      2,
+      3
+     ]
+    },
+    "show": [
+     1,
+     4
+    ],
+    "line": [
+     3,
+     4
+    ]
+   },
+   "meter": 80,
+   "level": "5/5 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Right pass: s starts at one. Last spot: six times one is six. Then s is four. Then two times four is eight.",
+   "data": {
+    "title": "Right: i = 3, 2",
+    "note": "6x1=6, s=4; 2x4=8, s=12",
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "side": {
+      "title": "res",
+      "values": [
+       1,
+       1,
+       8,
+       6
+      ]
+     },
+     "lit": [
+      2,
+      3
+     ]
+    },
+    "show": [
+     5,
+     8
+    ],
+    "line": [
+     7,
+     8
+    ]
+   },
+   "meter": 82,
+   "level": "5/5 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Now s is twelve. One times twelve is twelve. Then s is twenty-four, and one times twenty-four is twenty-four. Done.",
+   "data": {
+    "title": "Right: i = 1, 0",
+    "note": "1x12=12, s=24; 1x24=24",
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "side": {
+      "title": "res",
+      "values": [
+       24,
+       12,
+       8,
+       6
+      ]
+     },
+     "lit": [
+      0,
+      1
+     ]
+    },
+    "show": [
+     5,
+     8
+    ],
+    "line": [
+     7,
+     8
+    ]
+   },
+   "meter": 95,
+   "level": "5/5 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "compare",
+   "vo": "Brute force: every number meets every other, n times n. Two passes: about two n, and no division. The price: nothing extra but the answer row.",
+   "data": {
+    "lines": [
+     "The *race*"
+    ],
+    "slow": {
+     "title": "Loop in loop",
+     "value": "n x n"
+    },
+    "fast": {
+     "title": "Two passes",
+     "value": "2n"
+    },
+    "note": "Extra space: just p and s"
+   },
+   "meter": 98,
+   "level": "Result"
+  },
+  {
+   "type": "dsa2",
+   "kind": "say",
+   "vo": "In the interview, say this: one pass for left products, one for right, multiplied in place.",
+   "data": {
+    "lines": [
+     "Say *this*"
+    ],
+    "quote": "One pass builds the left products, a second pass multiplies in the right ones. O(n), no division."
+   },
+   "meter": 100,
+   "level": "Say this"
+  },
+  {
+   "type": "dsa2",
+   "kind": "ask",
+   "vo": "Question nine done. Like if it clicked, comment PRODUCT for the notes, share it with your placement friend, and follow for more questions.",
+   "data": {
+    "lines": [
+     "*141* to go"
+    ]
+   },
+   "meter": 100,
+   "level": "Done"
+  }
+ ]
+}
