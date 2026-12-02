@@ -505,6 +505,38 @@
           "metric": "follows"
         }
       ]
+    },
+    {
+      "slug": "dsa101-06-group-anagrams",
+      "readAt": "2026-12-02T18:14:23.817Z",
+      "numbers": "423 views, reach 363, 1 like, 0 comments, 3 saves, 0 shares (saves+shares 0.71% of views), skip rate 55.9%, avg watch 16.9 s of 123.5 s (13.7%), 25 h old (past 24 h). Viewers, follows and non-follower % not available from the API read. Change since the 18 h read: views 355 to 423, saves 2 to 3, skip rate 55.7% to 55.9%, avg watch 16.5 s to 16.9 s. Comparison at 24 h or older from history: dsa101-05 at 28 h: 387 views, skip 55.8%, avg watch 12.6 s; dsa101-04 at 28 h: 203 views, skip 65.9%, avg watch 15.4 s; dsa101-02 at 26 h: 229 views, skip 66%; dsa101-03 at 30 h: 1211 views, skip 58.9%; dsa101-01 at 23 h: 1255 views, skip 64.9%",
+      "worked": [
+        "Skip rate 55.9% at 25 h is level with dsa101-05 (55.8% at 28 h) and below dsa101-03 (58.9%), dsa101-01 (64.9%), dsa101-04 (65.9%) and dsa101-02 (66%): two reels in a row at about 56% with the dare-over-a-puzzle opening, so it may help (hypothesis, two reels)",
+        "Avg watch 16.9 s (13.7% of 123.5 s) is above dsa101-05 (12.6 s, 10.1%) and dsa101-04 (15.4 s), so the 18-scene lesson may hold people a little longer; the lesson was only 1.8 s shorter than dsa101-05, so this is not proven",
+        "Views grew from 355 to 423 after the 18 h read and passed dsa101-05 (387 at 28 h) and dsa101-04 (203 at 28 h)"
+      ],
+      "failed": [
+        "Views of 423 are far below dsa101-03 (1211 at 30 h) and dsa101-01 (1255 at 23 h): a lower skip rate has not unlocked a bigger push",
+        "3 saves, 0 shares, 1 like, 0 comments; saves+shares 0.71% of views is below dsa101-05 (0.78%) and dsa101-03 (1.07%), and nothing was sent on to a friend",
+        "shorter-lesson was not met: 123.5 s against the target of under about 120 s (dsa101-05 was 125.3 s); one-end-ask is still not applied (the last scene asks for like, comment, share and follow in one line)"
+      ],
+      "fixes": [
+        {
+          "id": "one-end-ask",
+          "change": "End on one ask only, not like + comment + share + follow; the caption should repeat that same single ask",
+          "metric": "comments"
+        },
+        {
+          "id": "shorter-lesson",
+          "change": "Hard cap: a lesson of 110 s or less (about 15 scenes). Cut one concept or dry-run scene before writing the voice-over, then check timings.json. The last two reels (125.3 s, 123.5 s) missed the 120 s target",
+          "metric": "avgWatchSec"
+        },
+        {
+          "id": "follow-reason",
+          "change": "Keep naming the next question",
+          "metric": "follows"
+        }
+      ]
     }
   ]
 }
