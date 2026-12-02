@@ -429,6 +429,44 @@
           "metric": "follows"
         }
       ]
+    },
+    {
+      "slug": "dsa101-06-group-anagrams",
+      "readAt": "2026-12-02T10:55:57.420Z",
+      "numbers": "342 views, reach 277, 1 like, 0 comments, 2 saves, 0 shares (saves+shares 0.58% of views), skip rate 54.9%, avg watch 16.4 s of 123.5 s (13.3%), 17 h old (under 24 h, early). Viewers, follows and non-follower % not available from the API read. Same-age comparison from history: dsa101-05 at 18 h: 360 views, skip 56%, avg watch 11.9 s; dsa101-04 at 17 h: 186 views, skip 65.3%, avg watch 14.3 s; dsa101-03 at 15 h: 1167 views, skip 58.8%; dsa101-02 at 12 h: 181 views, skip 65.6%",
+      "worked": [
+        "Skip rate 54.9% at 17 h is the lowest of any DSA-101 reel at a similar age except dsa101-03 at 13 h (51.9%); dsa101-05 was 56% at 18 h, dsa101-04 65.3% at 17 h. Second reel in a row near 55%, so the opening style may help; hypothesis, still under 24 h",
+        "Avg watch 16.4 s is the best of the last three reels at similar age (dsa101-05: 11.9 s at 18 h, dsa101-04: 14.3 s at 17 h); as a share of length 13.3% against 9.5% for dsa101-05 at 18 h. The lesson was 123.5 s vs 125.3 s, so the gain is probably not from length alone",
+        "342 views at 17 h is level with dsa101-05 (360 at 18 h) and ahead of dsa101-04 (186 at 17 h)"
+      ],
+      "failed": [
+        "Views are far below dsa101-03 (1167 at 15 h) and dsa101-01 (1255 at 23 h): a low skip rate still did not unlock a bigger push",
+        "2 saves, 0 shares, 1 like, 0 comments at 17 h; saves+shares 0.58% of views is below dsa101-05 (0.78% at 28 h) and dsa101-03 (1.07%)",
+        "shorter-lesson was not met: 123.5 s against the target of under about 120 s, only 1.8 s shorter than dsa101-05",
+        "The final scene still stacks four asks (like, comment GROUPS, share, follow) and the caption adds save and share, so one-end-ask is still not applied"
+      ],
+      "fixes": [
+        {
+          "id": "one-end-ask",
+          "change": "End on one ask only, not like + comment + share + follow; the caption should repeat that same single ask",
+          "metric": "comments"
+        },
+        {
+          "id": "shorter-lesson",
+          "change": "Keep the lesson under about 120 s: cut one concept or dry-run scene (dsa101-06 was 123.5 s)",
+          "metric": "avgWatchSec"
+        },
+        {
+          "id": "recheck-after-24h",
+          "change": "Re-read this reel once it is over 24 h old and compare views and skip rate with dsa101-05 at the same age before changing the opening",
+          "metric": "skipRate"
+        },
+        {
+          "id": "follow-reason",
+          "change": "Keep naming the next question",
+          "metric": "follows"
+        }
+      ]
     }
   ]
 }
