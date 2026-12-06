@@ -972,6 +972,37 @@
           "metric": "follows"
         }
       ]
+    },
+    {
+      "slug": "dsa101-06-group-anagrams",
+      "readAt": "2026-12-06T20:33:17.803Z",
+      "numbers": "433 views, reach 373, 1 like, 0 comments, 3 saves, 0 shares (saves+shares 0.69% of views), skip rate 55.7%, avg watch 16.9 s of 123.5 s (13.7%), 123 h old (past 24 h). Viewers, follows and non-follower % not available from the API read. Change since the 110 h read: views 432 to 433, skip rate 55.8% to 55.7%, everything else the same. Comparison at similar age from history: dsa101-05 392 views, 3 saves, 0 shares, skip 55.4% at 119 h; dsa101-03 1214 views, 10 saves, 3 shares, skip 58.8% at 128 h.",
+      "worked": [
+        "Skip rate 55.7% is level with dsa101-05 (55.4% at 119 h) and below dsa101-03 (58.8% at 128 h): two reels in a row with the dare-over-a-puzzle opening sit at about 55-56%, so the opening may help (hypothesis, two reels)",
+        "Avg watch 16.9 s (13.7% of 123.5 s) is above dsa101-05 (13.3 s); the lesson was only 1.8 s shorter, so the cause is not proven"
+      ],
+      "failed": [
+        "Views are flat at 433 (432 at the 110 h read), far below dsa101-03 (1214 at 128 h): a lower skip rate has not unlocked a bigger push, and growth has stopped",
+        "3 saves, 0 shares, 1 like, 0 comments; saves+shares 0.69% of views is below dsa101-03 (13 of 1214, 1.07%) and about level with dsa101-05 (3 of 392, 0.77%)",
+        "shorter-lesson was not met (123.5 s against the target) and one-end-ask is still not applied (the last scene asks for like, comment, share and follow in one line). No new reel has been posted since, so nothing new can be tested until dsa101-07 goes out"
+      ],
+      "fixes": [
+        {
+          "id": "one-end-ask",
+          "change": "End on one ask only, not like + comment + share + follow; the caption should repeat that same single ask",
+          "metric": "comments"
+        },
+        {
+          "id": "shorter-lesson",
+          "change": "Hard cap: a lesson of 110 s or less (about 15 scenes). Cut one concept or dry-run scene before writing the voice-over, then check timings.json. The last two reels (125.3 s, 123.5 s) missed the 120 s target",
+          "metric": "avgWatchSec"
+        },
+        {
+          "id": "follow-reason",
+          "change": "Keep naming the next question",
+          "metric": "follows"
+        }
+      ]
     }
   ]
 }
