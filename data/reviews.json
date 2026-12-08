@@ -1096,6 +1096,37 @@
           "metric": "follows"
         }
       ]
+    },
+    {
+      "slug": "dsa101-06-group-anagrams",
+      "readAt": "2026-12-08T02:01:59.084Z",
+      "numbers": "434 views, reach 374, 1 like, 0 comments, 3 saves, 0 shares (saves+shares 0.69% of views), skip rate 55.8%, avg watch 16.8 s of 123.5 s (13.6%), 153 h old (past 24 h). Viewers, follows and non-follower % not available from the API read. Change since the 134 h read: 1 view (433 to 434), skip 55.7% to 55.8%, saves and shares the same. Comparison from history: dsa101-05 402 views, 3 saves, 0 shares, skip 55.1% at 186 h (393 views, skip 55.3% at 156 h); dsa101-03 1220 views, 10 saves, 3 shares, skip 58.7% at 227 h; dsa101-04 213 views, 1 save, 2 shares, skip 64.4% at 214 h.",
+      "worked": [
+        "Skip rate 55.8% is level with dsa101-05 (55.1-55.3%) and below dsa101-03 (58.7%) and dsa101-04 (64.4%): the dare-over-a-puzzle opening has sat at about 55-56% on two reels (hypothesis, two reels)",
+        "Avg watch 16.8 s (13.6% of 123.5 s) is above dsa101-05 (13.2 s); the lesson was only 1.8 s shorter, so the cause is not proven"
+      ],
+      "failed": [
+        "Views have stopped at 434 (433 at 123-134 h); dsa101-03 had 1220",
+        "3 saves, 0 shares, 1 like, 0 comments: saves+shares 0.69% of views is below dsa101-03 (13 of 1220, 1.07%) and about level with dsa101-05 (3 of 402, 0.75%). A lower skip rate did not bring more views or saves",
+        "shorter-lesson was not met (123.5 s against the target) and one-end-ask is still not applied (the last scene asks for like, comment, share and follow in one line). No new reel has been posted since (dsa101-07 to 09 are in published.json but not in the Instagram API data), so nothing new can be tested until the next one goes out"
+      ],
+      "fixes": [
+        {
+          "id": "one-end-ask",
+          "change": "End on one ask only, not like + comment + share + follow; the caption should repeat that same single ask",
+          "metric": "comments"
+        },
+        {
+          "id": "shorter-lesson",
+          "change": "Hard cap: a lesson of 110 s or less (about 15 scenes). Cut one concept or dry-run scene before writing the voice-over, then check timings.json. The last two reels (125.3 s, 123.5 s) missed the 120 s target",
+          "metric": "avgWatchSec"
+        },
+        {
+          "id": "follow-reason",
+          "change": "Keep naming the next question",
+          "metric": "follows"
+        }
+      ]
     }
   ]
 }
