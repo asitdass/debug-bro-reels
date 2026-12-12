@@ -1654,6 +1654,38 @@
           "metric": "follows"
         }
       ]
+    },
+    {
+      "slug": "dsa101-07-top-k-frequent-elements",
+      "readAt": "2026-12-12T12:20:17.232Z",
+      "numbers": "978 views, reach 832, 8 likes, 0 comments, 4 saves, 0 shares (saves+shares 0.41% of views), skip rate 50.3%, avg watch 16 s of 118.6 s (13.5%), 5 h old (under 24 h: early). Viewers, follows and non-follower % not available from the API read. Only one read so far. Comparison (settled reads): dsa101-06 436 views, 3 saves, 0 shares, skip 55.6%, avg watch 16.7 s of 123.5 s; dsa101-05 403 views, skip 55.2%, avg watch 13.3 s; dsa101-03 1221 views, 10 saves, 3 shares, skip 58.7%, avg watch 16.5 s; dsa101-03 earlier read: 514 views, skip 51.9% at 13 h.",
+      "worked": [
+        "Skip rate 50.3% at 5 h is lower than every earlier DSA-101 reel (dsa101-03 51.9% at 13 h; 05: 55.2%; 06: 55.6%), though 5 h is a small first batch and the rate may move (hypothesis; the hook is a question about two most common numbers over a visible row 1,1,1,2,2,3)",
+        "978 views in 5 h is already above dsa101-02, 04, 05 and 06 (251, 214, 403, 436 at their latest reads), so the first batch passed the test",
+        "Lesson ran 118.6 s in 16 scenes, shorter than dsa101-06 (123.5 s, 18 scenes); avg watch 16 s is level with dsa101-06 (16.7 s) and dsa101-03 (16.5 s), so watch time did not fall"
+      ],
+      "failed": [
+        "Avg watch 16 s of 118.6 s (13.5%) is level with dsa101-06 (13.6%), not better: fewer scenes did not raise the share watched yet (early read, one reel)",
+        "4 saves and 0 shares, 0 comments: saves+shares 0.41% of views, below dsa101-03 (1.07%) and dsa101-01 (2.08%)",
+        "shorter-lesson missed its 110 s cap again (118.6 s), and one-end-ask is not applied: the last scene still says like + comment TOPK + share + follow"
+      ],
+      "fixes": [
+        {
+          "id": "one-end-ask",
+          "change": "End on one ask only, not like + comment + share + follow; the caption should repeat that same single ask",
+          "metric": "comments"
+        },
+        {
+          "id": "shorter-lesson",
+          "change": "Hard cap: a lesson of 110 s or less (about 15 scenes). Cut one concept or dry-run scene before writing the voice-over, then check timings.json. The last three reels (125.3 s, 123.5 s, 118.6 s) missed the cap",
+          "metric": "avgWatchSec"
+        },
+        {
+          "id": "follow-reason",
+          "change": "Keep naming the next question",
+          "metric": "follows"
+        }
+      ]
     }
   ]
 }
