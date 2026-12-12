@@ -11,6 +11,7 @@ import {FONT, H} from './theme';
 import {Mascot, PoseName} from './components/Mascot';
 import {useFonts} from './components/chrome';
 import {MouthCtx} from './components/themeContext';
+import {coverName} from './coverName.js';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const ANTON = '"Anton", "Inter", sans-serif';
@@ -688,11 +689,9 @@ export const Dsa2Cover: React.FC<{episode: any}> = ({episode}) => {
   }, [handle]);
   const d = episode.dsa;
   const total = d.total ?? 150;
-  // long names break into one word per line, so each stays huge
-  const lines: string[] = String(d.name).length > 10 ? String(d.name).split(' ') : [d.name];
-  const longest = Math.max(...lines.map((l) => l.length));
-  const size = Math.min(lines.length > 1 ? 140 : 210, Math.floor(940 / (longest * 0.5)));
+  const {lines, size} = coverName(d.name);
   const art: string[] = episode.cover?.art ?? [];
+  const tile = Math.min(150, Math.floor(530 / Math.max(1, art.length)) - 12);
   return (
     <AbsoluteFill style={{background: BG}}>
       <div style={{position: 'absolute', top: 258, left: 0, right: 0, textAlign: 'center', fontFamily: ANTON, textTransform: 'uppercase'}}>
@@ -703,7 +702,7 @@ export const Dsa2Cover: React.FC<{episode: any}> = ({episode}) => {
         </div>
       </div>
       <div style={{position: 'absolute', top: 580, left: 40, right: 40, height: 340, display: 'flex', flexDirection: 'column', justifyContent: 'center', textAlign: 'center'}}>
-        {lines.map((l) => (
+        {lines.map((l: string) => (
           <div key={l} style={{fontFamily: ANTON, fontSize: size, lineHeight: 1.14, color: WHITE, textTransform: 'uppercase'}}>
             {l}
           </div>
@@ -717,7 +716,7 @@ export const Dsa2Cover: React.FC<{episode: any}> = ({episode}) => {
       <div style={{position: 'absolute', top: 1070, left: 50, width: 560, height: 270, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 20}}>
         <div style={{display: 'flex', gap: 16}}>
           {art.map((v, i) => (
-            <div key={i} style={{width: Math.min(150, Math.floor(530 / art.length) - 12), height: 140, borderRadius: 22, background: CARD, border: `6px solid ${YELLOW}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: ANTON, fontSize: 88, color: WHITE}}>{v}</div>
+            <div key={i} style={{width: tile, height: 140, borderRadius: 22, background: CARD, border: `6px solid ${YELLOW}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: ANTON, fontSize: Math.min(88, Math.floor(((tile - 10) * 1.9) / Math.max(1, String(v).length))), color: WHITE}}>{v}</div>
           ))}
         </div>
         <div style={{fontFamily: ANTON, fontSize: 76, lineHeight: 1.2, color: YELLOW, textTransform: 'uppercase'}}>{episode.cover?.note}</div>
