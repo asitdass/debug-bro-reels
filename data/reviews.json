@@ -1934,6 +1934,37 @@
           "metric": "follows"
         }
       ]
+    },
+    {
+      "slug": "dsa101-07-top-k-frequent-elements",
+      "readAt": "2026-12-14T13:49:50.786Z",
+      "numbers": "API read 14 Dec 13:49, 55 h (past 24 h): 1150 views, reach 1010, 9 likes, 0 comments, 5 saves, 0 shares (0.43% of views, 5 of 1150), skip rate 52.9%, avg watch 15.3 s of 118.6 s (12.9%). Identical to the 51 h read (1150 views): growth has stopped. Comparison (settled reads): dsa101-06 436 views, 3 saves, 0 shares, skip 55.6%, avg watch 16.7 s of 123.5 s (13.5%); dsa101-05 403 views, skip 55.2%; dsa101-03 1221 views, 10 saves, 3 shares, skip 58.7%; dsa101-01 1301 views, 19 saves, 8 shares. Viewers, follows and non-follower % not available from the API read.",
+      "worked": [
+        "Views 1150 and reach 1010 at 51 h are above the settled totals of dsa101-02, 04, 05 and 06 (252, 215, 403, 436)",
+        "Skip rate 52.9% is still below dsa101-05 (55.2%), dsa101-06 (55.6%) and dsa101-03 (58.7%): the question over a visible row may help (hypothesis; one reel)"
+      ],
+      "failed": [
+        "Avg watch 15.3 s of 118.6 s (12.9%) is below dsa101-06 (16.7 s of 123.5 s, 13.5%): fewer scenes has not raised the share watched",
+        "5 saves, 0 shares, 0 comments: saves+shares 0.43% of views, below dsa101-03 (1.06%) and dsa101-01 (2.08%); saves stayed at 5 from 21 h to 51 h",
+        "shorter-lesson missed its 110 s cap (118.6 s) and one-end-ask is still not applied: the last scene still stacks like + comment TOPK + share + follow"
+      ],
+      "fixes": [
+        {
+          "id": "one-end-ask",
+          "change": "End on one ask only, not like + comment + share + follow; the caption should repeat that same single ask",
+          "metric": "comments"
+        },
+        {
+          "id": "shorter-lesson",
+          "change": "Hard cap: a lesson of 110 s or less (about 15 scenes). Cut one concept or dry-run scene before writing the voice-over, then check timings.json. The last three reels (125.3 s, 123.5 s, 118.6 s) missed the cap",
+          "metric": "avgWatchSec"
+        },
+        {
+          "id": "follow-reason",
+          "change": "Keep naming the next question",
+          "metric": "follows"
+        }
+      ]
     }
   ]
 }
