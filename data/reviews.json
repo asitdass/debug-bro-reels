@@ -3242,6 +3242,32 @@
           "metric": "follows"
         }
       ]
+    },
+    {
+      "slug": "dsa101-07-top-k-frequent-elements",
+      "readAt": "2026-12-25T03:08:18.287Z",
+      "numbers": "API read 25 Dec 03:08, 308 h (past 24 h): 1156 views, reach 1013, 9 likes, 0 comments, 5 saves, 0 shares (0.43% of views), skip rate 52.9%, avg watch 15.4 s of 118.6 s (13.0%). Identical to the 24 Dec 19:30, 18:45, 05:51 and 03:15 reads: the reel is settled. Comparison (settled reads): dsa101-06 436 views, 3 saves, 0 shares, skip 55.6%, avg watch 16.7 s; dsa101-05 403 views, skip 55.2%; dsa101-04 215 views, skip 64.2%. Viewers, follows and non-follower % not available from the API read. No newer reel is in insights.json.",
+      "worked": [
+        "Views 1156 and reach 1013 are above the settled totals of dsa101-02, 04, 05 and 06 (252, 215, 403, 436)",
+        "Skip rate 52.9% is below dsa101-05 (55.2%), dsa101-06 (55.6%) and dsa101-03 (58.7%): the question over a visible row may help (hypothesis; one reel)"
+      ],
+      "failed": [
+        "Avg watch 15.4 s of 118.6 s (13.0%) is below dsa101-06 (16.7 s of 123.5 s, 13.5%): fewer scenes did not raise the share watched",
+        "5 saves, 0 shares, 0 comments: saves+shares 0.43% of views, below dsa101-03 (1.06%) and dsa101-01 (2.08%)",
+        "shorter-lesson missed its 110 s cap (118.6 s) on 05, 06 and 07 and did not raise the share watched, so it is dropped as a lever; one-end-ask is still not applied"
+      ],
+      "fixes": [
+        {
+          "id": "one-end-ask",
+          "change": "End on one ask only, not like + comment + share + follow; the caption should repeat that same single ask",
+          "metric": "comments"
+        },
+        {
+          "id": "follow-reason",
+          "change": "Keep naming the next question",
+          "metric": "follows"
+        }
+      ]
     }
   ]
 }
