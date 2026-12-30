@@ -19,8 +19,9 @@ You write two files; the code in `src/dsa2.tsx` draws only what they say:
   Never pick or skip a question yourself. `number` = highest `number` of ANY episode + 1, `NN` = `dsa.n`.
 - `dsa.leetcode`, `name`, `difficulty`, `category` come exactly from `data/dsa150.json` (the validator checks them).
   Its `n` field is the list position, not the episode number. Write "LeetCode #X" in the caption; never from memory.
-- The picture is a stack or a row of cells with one helper structure. If this question cannot be shown honestly that
-  way (grids, trees, graphs, linked lists), write nothing and say which visual is missing. Do not take another question.
+- The picture is a stack, a row of cells or a 9 x 9 grid, with one helper structure. If this question cannot be shown
+  honestly that way (trees, graphs, linked lists, other grid sizes), write nothing and say which visual is missing. Do
+  not take another question.
 - `dsa.companies`: `[]` unless you opened a page showing it (then `companySource`, also in `sources`).
 
 ## 1b. Learn from the last reel
@@ -66,6 +67,10 @@ save, text} is a nudge, at most 3 in the reel besides the closing screen. `fx` o
 `lines` are headlines: 1-3 very short lines (at most 18 characters), at most one `*highlighted*` word. `title` at most 16
 characters, `note` at most 34. `board` = {layout: "stack" (up to 4, newest last) or "row" (up to 6), values, side?:
 {title, values}, slots?, lit?: [cell indices]}.
+For a 9 x 9 board use {layout: "grid", grid: [9 strings of 9 characters, "." = empty], row?, col?, box? (0-8, tinted),
+cells?: [[row, col]] (up to 4, solid), sweep? (the tint walks rows, columns, boxes), side?: {title, values}}. The
+hook's grid sweeps by itself, takes 2 headline lines at most, and must not reveal the answer. Check every grid with
+code: what the script says about it must be true.
 
 | kind, in this order (* repeats) | teaches | `data` |
 | --- | --- | --- |

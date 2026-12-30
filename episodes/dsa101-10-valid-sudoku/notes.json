@@ -1,0 +1,110 @@
+{
+ "title": "Valid Sudoku: three tags per digit",
+ "problem": "You get a 9 by 9 Sudoku board that is partly filled; a dot marks an empty cell. Answer true if no digit appears twice in any row, in any column, or in any of the nine 3 by 3 boxes. Only the filled cells matter. The board does not have to be solvable.",
+ "examples": [
+  {
+   "input": "7 at row 0 col 1 and at row 2 col 0",
+   "output": "false",
+   "why": "Different rows and columns, but the same top-left box."
+  },
+  {
+   "input": "3 at row 4 col 0 and at row 4 col 8",
+   "output": "false",
+   "why": "The same row has 3 twice."
+  },
+  {
+   "input": "a board with every cell empty",
+   "output": "true",
+   "why": "Nothing can repeat."
+  }
+ ],
+ "analogy": "Think of a guard with three guest lists: one for each row, one for each column and one for each box. A new digit must be missing from all three lists that apply to it. Then it is written into all three.",
+ "brute": {
+  "explain": "Check the 9 rows, then the 9 columns, then the 9 boxes, looking for a repeat in each. It is correct and, on a fixed 9 by 9 board, fast enough, but it reads every cell three times.",
+  "time": "O(81)",
+  "space": "O(9)",
+  "code": "class Solution:\n    def isValidSudoku(self, board):\n        def ok(cells):\n            digits = [x for x in cells if x != '.']\n            return len(digits) == len(set(digits))\n\n        def square(board, i):\n            top, left = 3 * (i // 3), 3 * (i % 3)\n            return [board[top + j // 3][left + j % 3] for j in range(9)]\n\n        for i in range(9):\n            row = board[i]\n            col = [r[i] for r in board]\n            box = square(board, i)\n            if not (ok(row) and ok(col) and ok(box)):\n                return False\n        return True"
+ },
+ "insight": [
+  "A filled cell matters to exactly three groups: its row, its column and its box.",
+  "Its box is found by dividing: (r // 3, c // 3) is the same for all nine cells of one box.",
+  "So one pass is enough if each digit leaves three tags in a set. A tag that is already there means a repeat."
+ ],
+ "steps": [
+  "Start with an empty set.",
+  "Visit all 81 cells and skip the empty ones.",
+  "Make three tags for the digit: row, column and box.",
+  "If any tag is already in the set, return false.",
+  "Otherwise add all three. After the last cell, return true."
+ ],
+ "dryRun": {
+  "input": "4 at (0,0), then 4 at (1,1)",
+  "headers": [
+   "cell",
+   "tags",
+   "returns"
+  ],
+  "rows": [
+   [
+    "(0,0) = 4",
+    "row 0, col 0, box 0,0",
+    "-"
+   ],
+   [
+    "(1,1) = 4",
+    "row 1, col 1, box 0,0",
+    "false: box repeats"
+   ]
+  ]
+ },
+ "code": {
+  "python": {
+   "code": "class Solution:\n    def isValidSudoku(self, board):\n        def keys(r, c, d):\n            return {(\"row\", r, d), (\"col\", c, d), (\"box\", r // 3, c // 3, d)}\n\n        seen = set()\n        for r in range(9):\n            for c in range(9):\n                d = board[r][c]\n                if d != '.':\n                    k = keys(r, c, d)\n                    if seen & k: return False\n                    seen |= k\n        return True",
+   "note": "The three tags are tuples in one set; the & operator finds any tag already seen.",
+   "test": "s = Solution()\nassert s.isValidSudoku([list(r) for r in ['57.6.....', '...912...', '7........', '..6.8...5', '........6', '1.53.6..9', '.6.8.12.3', '..125..67', '2.3.....1']]) is False\nassert s.isValidSudoku([list(r) for r in ['534678912', '678912534', '912534678', '346789125', '789125346', '125346789', '467891253', '891253467', '253467891']]) is True\nassert s.isValidSudoku([list(r) for r in ['.........', '.........', '.........', '.........', '.........', '.........', '.........', '.........', '.........']]) is True\nassert s.isValidSudoku([list(r) for r in ['.........', '.........', '.........', '.........', '3.......3', '.........', '.........', '.........', '.........']]) is False\nassert s.isValidSudoku([list(r) for r in ['......2..', '.........', '.........', '.........', '.........', '.........', '.........', '.........', '......2..']]) is False\nassert s.isValidSudoku([list(r) for r in ['.........', '.........', '.........', '...9.....', '.........', '.....9...', '.........', '.........', '.........']]) is False\nassert s.isValidSudoku([list(r) for r in ['1........', '...1.....', '......1..', '.........', '.........', '.........', '.........', '.........', '.........']]) is True\n"
+  },
+  "java": {
+   "code": "import java.util.HashSet;\nimport java.util.Set;\n\nclass Solution {\n    public boolean isValidSudoku(char[][] board) {\n        Set<String> seen = new HashSet<>();\n        for (int r = 0; r < 9; r++) {\n            for (int c = 0; c < 9; c++) {\n                char d = board[r][c];\n                if (d == '.') continue;\n                // add() returns false when the tag is already there\n                if (!seen.add(d + \" in row \" + r)\n                        || !seen.add(d + \" in col \" + c)\n                        || !seen.add(d + \" in box \" + r / 3 + c / 3)) {\n                    return false;\n                }\n            }\n        }\n        return true;\n    }\n}",
+   "note": "HashSet.add returns false for a tag that is already present. The box tag joins two digits, such as 01.",
+   "test": "public class Main {\n    static void check(String[] rows, boolean want) {\n        char[][] board = new char[9][];\n        for (int i = 0; i < 9; i++) board[i] = rows[i].toCharArray();\n        if (new Solution().isValidSudoku(board) != want) System.exit(1);\n    }\n    public static void main(String[] args) {\n        check(new String[]{\"57.6.....\", \"...912...\", \"7........\", \"..6.8...5\", \"........6\", \"1.53.6..9\", \".6.8.12.3\", \"..125..67\", \"2.3.....1\"}, false);\n        check(new String[]{\"534678912\", \"678912534\", \"912534678\", \"346789125\", \"789125346\", \"125346789\", \"467891253\", \"891253467\", \"253467891\"}, true);\n        check(new String[]{\".........\", \".........\", \".........\", \".........\", \".........\", \".........\", \".........\", \".........\", \".........\"}, true);\n        check(new String[]{\".........\", \".........\", \".........\", \".........\", \"3.......3\", \".........\", \".........\", \".........\", \".........\"}, false);\n        check(new String[]{\"......2..\", \".........\", \".........\", \".........\", \".........\", \".........\", \".........\", \".........\", \"......2..\"}, false);\n        check(new String[]{\".........\", \".........\", \".........\", \"...9.....\", \".........\", \".....9...\", \".........\", \".........\", \".........\"}, false);\n        check(new String[]{\"1........\", \"...1.....\", \"......1..\", \".........\", \".........\", \".........\", \".........\", \".........\", \".........\"}, true);\n    }\n}"
+  },
+  "cpp": {
+   "code": "#include <string>\n#include <unordered_set>\n#include <vector>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isValidSudoku(vector<vector<char>>& board) {\n        unordered_set<string> seen;\n        for (int r = 0; r < 9; r++) {\n            for (int c = 0; c < 9; c++) {\n                if (board[r][c] == '.') continue;\n                string d(1, board[r][c]);\n                string box = to_string(r / 3 * 3 + c / 3);\n                // insert().second is false when the tag is already there\n                if (!seen.insert(d + \" in row \" + to_string(r)).second ||\n                    !seen.insert(d + \" in col \" + to_string(c)).second ||\n                    !seen.insert(d + \" in box \" + box).second) {\n                    return false;\n                }\n            }\n        }\n        return true;\n    }\n};",
+   "note": "unordered_set holds the tags as strings.",
+   "test": "#include <cstdlib>\nstatic void check(const vector<string>& rows, bool want) {\n    vector<vector<char>> board;\n    for (const string& r : rows) board.push_back(vector<char>(r.begin(), r.end()));\n    Solution s;\n    if (s.isValidSudoku(board) != want) exit(1);\n}\nint main() {\n    check({\"57.6.....\", \"...912...\", \"7........\", \"..6.8...5\", \"........6\", \"1.53.6..9\", \".6.8.12.3\", \"..125..67\", \"2.3.....1\"}, false);\n    check({\"534678912\", \"678912534\", \"912534678\", \"346789125\", \"789125346\", \"125346789\", \"467891253\", \"891253467\", \"253467891\"}, true);\n    check({\".........\", \".........\", \".........\", \".........\", \".........\", \".........\", \".........\", \".........\", \".........\"}, true);\n    check({\".........\", \".........\", \".........\", \".........\", \"3.......3\", \".........\", \".........\", \".........\", \".........\"}, false);\n    check({\"......2..\", \".........\", \".........\", \".........\", \".........\", \".........\", \".........\", \".........\", \"......2..\"}, false);\n    check({\".........\", \".........\", \".........\", \"...9.....\", \".........\", \".....9...\", \".........\", \".........\", \".........\"}, false);\n    check({\"1........\", \"...1.....\", \"......1..\", \".........\", \".........\", \".........\", \".........\", \".........\", \".........\"}, true);\n    return 0;\n}"
+  },
+  "javascript": {
+   "code": "function isValidSudoku(board) {\n  const seen = new Set();\n  for (let r = 0; r < 9; r++) {\n    for (let c = 0; c < 9; c++) {\n      const d = board[r][c];\n      if (d === '.') continue;\n      const box = Math.floor(r / 3) * 3 + Math.floor(c / 3);\n      for (const tag of [`${d} row ${r}`, `${d} col ${c}`, `${d} box ${box}`]) {\n        if (seen.has(tag)) return false;\n        seen.add(tag);\n      }\n    }\n  }\n  return true;\n}",
+   "note": "A Set of template strings holds the tags.",
+   "test": "const check = (rows, want) => {\n  if (isValidSudoku(rows.map((r) => r.split(\"\"))) !== want) throw new Error(\"wrong\");\n};\ncheck([\"57.6.....\", \"...912...\", \"7........\", \"..6.8...5\", \"........6\", \"1.53.6..9\", \".6.8.12.3\", \"..125..67\", \"2.3.....1\"], false);\ncheck([\"534678912\", \"678912534\", \"912534678\", \"346789125\", \"789125346\", \"125346789\", \"467891253\", \"891253467\", \"253467891\"], true);\ncheck([\".........\", \".........\", \".........\", \".........\", \".........\", \".........\", \".........\", \".........\", \".........\"], true);\ncheck([\".........\", \".........\", \".........\", \".........\", \"3.......3\", \".........\", \".........\", \".........\", \".........\"], false);\ncheck([\"......2..\", \".........\", \".........\", \".........\", \".........\", \".........\", \".........\", \".........\", \"......2..\"], false);\ncheck([\".........\", \".........\", \".........\", \"...9.....\", \".........\", \".....9...\", \".........\", \".........\", \".........\"], false);\ncheck([\"1........\", \"...1.....\", \"......1..\", \".........\", \".........\", \".........\", \".........\", \".........\", \".........\"], true);\n"
+  }
+ },
+ "complexity": {
+  "time": "O(81)",
+  "timeWhy": "At most 81 cells, each with a fixed amount of work. For an n by n board it is O(n^2).",
+  "space": "O(243)",
+  "spaceWhy": "At most three tags for each of the 81 cells."
+ },
+ "mistakes": [
+  "Checking only rows and columns: a box can still be broken.",
+  "Trying to solve the puzzle; only the filled cells are checked.",
+  "Putting the dot for an empty cell into the set."
+ ],
+ "interview": [
+  "Say the three-pass check first; it is clear and correct.",
+  "Then describe the tags and how the box comes from dividing the row and column by 3.",
+  "Mention that the board size is fixed, so both ideas run in constant time."
+ ],
+ "practice": [
+  {
+   "name": "Contains Duplicate",
+   "leetcode": 217,
+   "why": "The same \"seen it before?\" set on a plain list."
+  },
+  {
+   "name": "Valid Anagram",
+   "leetcode": 242,
+   "why": "Another check that counts what appears."
+  }
+ ]
+}

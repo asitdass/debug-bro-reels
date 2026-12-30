@@ -79,7 +79,7 @@ jobs:
           prompt: |
             Write the next DSA-101 episode for Debug Bro: exactly one question. Follow .claude/skills/make-episode/dsa.md.
             The question is the one `node pipeline/dsa-order.mjs` prints: the order is fixed, never pick or skip one. If
-            its stack-or-row picture cannot show it honestly, write no files and say which visual is missing.
+            its stack, row or 9x9-grid picture cannot show it honestly, write no files and say which visual is missing.
             First run `node pipeline/review-gate.mjs` and read data/reviews.json and data/insights.json: apply one fix from
             the latest review and set "learnedFrom". Never invent numbers about past reels.
             Write the script as a good teacher says it: a hook in the first line, short sentences, one idea per scene.

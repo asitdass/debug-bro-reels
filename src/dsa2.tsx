@@ -64,10 +64,64 @@ const Words: React.FC<{lines: string[]; size?: number; at?: number; step?: numbe
  * The one picture of the reel. layout "stack": blocks pile up, newest on top; "row": cells left to right.
  * `side` is the helper structure (second stack, notebook, set): beside a stack, under a row.
  */
-type BoardSpec = {layout: 'stack' | 'row'; values: (string | number)[]; side?: {title: string; values: (string | number)[]}; slots?: number};
-const Board: React.FC<BoardSpec & {lit?: number[]; tone?: string; shown?: number; y?: number; w?: number; h?: number; drop?: boolean}> = ({layout, values, side, lit = [], tone = RED, shown, y = 800, w, h, drop, slots}) => {
+type Side = {title: string; values: (string | number)[]};
+type GridSpec = {grid: string[]; row?: number; col?: number; box?: number; cells?: [number, number][]; sweep?: boolean; side?: Side};
+type BoardSpec = {layout: 'stack' | 'row' | 'grid'; values: (string | number)[]; side?: Side; slots?: number} & Partial<GridSpec>;
+
+/** every highlight a sweeping grid steps through: rows, then columns, then boxes */
+const sweepAt = (frame: number) => {
+  const k = Math.floor(frame / 5) % 27;
+  return k < 9 ? {row: k} : k < 18 ? {col: k - 9} : {box: k - 18};
+};
+
+/** A 9 x 9 board with thick lines around the 3 x 3 boxes. `side` (a set, tags) stands to its right. */
+const Grid: React.FC<GridSpec & {top: number; cell: number; left?: number; tone?: string}> = ({grid, row, col, box, cells, sweep, side, top, cell, left, tone = RED}) => {
+  const frame = useCurrentFrame();
+  const size = cell * 9;
+  const x = left ?? (side ? 50 : (1080 - size) / 2);
+  const hi: {row?: number; col?: number; box?: number} = sweep ? sweepAt(frame) : {row, col, box};
+  const inRegion = (r: number, c: number) => hi.row === r || hi.col === c || hi.box === Math.floor(r / 3) * 3 + Math.floor(c / 3);
+  return (
+    <>
+      <div style={{position: 'absolute', left: x, top, width: size, height: size, background: CARD}}>
+        {grid.map((line, r) =>
+          line.split('').map((v, c) => {
+            const hot = cells?.some(([a, b]) => a === r && b === c);
+            return (
+              <div key={`${r}-${c}`} style={{position: 'absolute', left: c * cell, top: r * cell, width: cell, height: cell, boxSizing: 'border-box', border: `1px solid ${LINE}`, background: hot ? tone : inRegion(r, c) ? '#4a4318' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: ANTON, fontSize: cell * 0.62, color: hot ? '#08110c' : WHITE}}>
+                {v === '.' ? '' : v}
+              </div>
+            );
+          }),
+        )}
+        {[0, 3, 6, 9].map((k) => (
+          <React.Fragment key={k}>
+            <div style={{position: 'absolute', left: k * cell - 3, top: -3, width: 6, height: size + 6, background: MUTED}} />
+            <div style={{position: 'absolute', top: k * cell - 3, left: -3, height: 6, width: size + 6, background: MUTED}} />
+          </React.Fragment>
+        ))}
+      </div>
+      {side ? (
+        <div style={{position: 'absolute', left: x + size + 30, right: 30, top, height: size, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18}}>
+          <div style={{fontFamily: ANTON, fontSize: 46, color: GREEN, textTransform: 'uppercase'}}>{side.title}</div>
+          {side.values.map((v, i) => (
+            <div key={i} style={{fontFamily: ANTON, fontSize: 58, lineHeight: 1.35, color: WHITE, background: CARD, border: '5px solid #1f6b47', borderRadius: 18, padding: '0 26px', whiteSpace: 'nowrap'}}>{v}</div>
+          ))}
+        </div>
+      ) : null}
+    </>
+  );
+};
+const Board: React.FC<BoardSpec & {lit?: number[]; tone?: string; shown?: number; y?: number; w?: number; h?: number; drop?: boolean}> = (props) => {
+  const {layout, values, side, lit = [], tone = RED, shown, y = 800, w, h, drop, slots} = props;
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
+  if (layout === 'grid') {
+    // under a code panel (y from 800) the grid starts lower; either way it ends above the captions
+    const top = y >= 800 ? 830 : 500;
+    const cell = Math.min(top === 500 ? (side ? 70 : 82) : 60, Math.floor((1375 - top) / 9));
+    return <Grid {...(props as unknown as GridSpec)} top={top} cell={cell} tone={tone} />;
+  }
   const count = shown ?? values.length;
   const enter = (i: number) => (drop ? spring({frame: frame - (2 + i * 5), fps, config: {damping: 13, stiffness: 170}}) : 1);
   const cell = (v: string | number, key: number, cw: number, ch: number, on: string | null, edge: string) => (
@@ -145,6 +199,7 @@ type P = {d: any; dur: number; ep: any};
 const Puzzle: React.FC<{board: BoardSpec; dur: number; done?: boolean}> = ({board, dur, done}) => {
   const frame = useCurrentFrame();
   const {layout, values, side} = board;
+  if (layout === 'grid') return <Grid {...(board as unknown as GridSpec)} sweep={!done} side={undefined} left={40} top={645} cell={70} />;
   if (layout === 'row' && side) {
     const rows = [values, side.values];
     const longest = Math.max(values.length, side.values.length);
@@ -197,13 +252,16 @@ const Puzzle: React.FC<{board: BoardSpec; dur: number; done?: boolean}> = ({boar
   );
 };
 
-const OpeningBro: React.FC<{board: BoardSpec; pose: PoseName}> = ({board, pose}) => <Bro pose={pose} width={board.layout === 'stack' ? 450 : 270} x={board.layout === 'stack' ? 575 : 765} y={board.layout === 'stack' ? 880 : 1160} />;
+const OpeningBro: React.FC<{board: BoardSpec; pose: PoseName}> = ({board, pose}) => {
+  const at = {stack: {width: 450, x: 575, y: 880}, row: {width: 270, x: 765, y: 1160}, grid: {width: 310, x: 735, y: 1010}}[board.layout];
+  return <Bro pose={pose} {...at} />;
+};
 
 const Hook: React.FC<P> = ({d, dur}) => (
   <>
     <Words lines={d.lines} size={145} at={-30} top={205} />
     <Puzzle board={d.board} dur={dur} />
-    <div style={{position: 'absolute', top: d.board.layout === 'stack' ? 1285 : 1210, left: 40, width: d.board.layout === 'stack' ? 480 : 660, textAlign: 'center', fontFamily: ANTON, fontSize: 72, color: YELLOW, textTransform: 'uppercase'}}>{d.ask}</div>
+    <div style={{position: 'absolute', top: {stack: 1285, row: 1210, grid: 1288}[d.board.layout as 'row'], left: 40, width: {stack: 480, row: 660, grid: 630}[d.board.layout as 'row'], textAlign: 'center', fontFamily: ANTON, fontSize: d.board.layout === 'grid' ? 62 : 72, lineHeight: 1.3, color: YELLOW, textTransform: 'uppercase'}}>{d.ask}</div>
     <OpeningBro board={d.board} pose="shock" />
   </>
 );
@@ -298,13 +356,14 @@ const Guess: React.FC<P> = ({d, dur}) => {
 /** brute force: its code on top, the cells it has to look at below */
 const Brute: React.FC<P> = ({d, dur}) => {
   const frame = useCurrentFrame();
-  const order: number[] = d.board.values.map((_: unknown, i: number) => (d.board.layout === 'stack' ? d.board.values.length - 1 - i : i));
+  const grid = d.board.layout === 'grid';
+  const order: number[] = grid ? [0] : d.board.values.map((_: unknown, i: number) => (d.board.layout === 'stack' ? d.board.values.length - 1 - i : i));
   const k = Math.floor(interpolate(frame, [4, dur * 0.85], [0, order.length * 2 - 0.01], clamp)) % order.length;
   return (
     <>
       <Head title={d.title} note={d.note} color={d.bad ? RED : YELLOW} />
-      <CodeBox lines={d.code} line={d.line} top={500} height={385} />
-      <Board {...d.board} y={920} h={d.board.layout === 'stack' ? 112 : undefined} w={d.board.layout === 'stack' ? 290 : undefined} lit={d.scan ? [order[k]] : d.board.lit} tone={RED} />
+      <CodeBox lines={d.code} line={d.line} top={500} height={grid ? 310 : 385} />
+      <Board {...d.board} sweep={grid && d.scan ? true : d.board.sweep} y={920} h={d.board.layout === 'stack' ? 112 : undefined} w={d.board.layout === 'stack' ? 290 : undefined} lit={grid ? undefined : d.scan ? [order[k]] : d.board.lit} tone={RED} />
     </>
   );
 };
@@ -337,7 +396,7 @@ const Trap: React.FC<P> = ({d, dur}) => {
 
 const Insight: React.FC<P> = ({d, dur}) => {
   const frame = useCurrentFrame();
-  const total = d.board.values.length;
+  const total = d.board.values?.length ?? 1;
   const grown = Math.max(1, Math.min(total, 1 + Math.floor(interpolate(frame, [4, dur * 0.7], [0, total], clamp))));
   return (
     <>
@@ -369,8 +428,8 @@ const DryRun: React.FC<P> = ({d, ep}) => {
   return (
     <>
       <Head title={d.title} note={d.note} />
-      <CodeBox lines={code.slice(from, to + 1)} line={d.line.map((i: number) => i - from)} top={500} height={345} />
-      <Board {...d.board} y={stack ? 870 : 820} h={stack ? (d.board.values.length > 3 || d.board.slots === 4 ? 92 : 104) : undefined} w={stack ? 290 : undefined} tone={GREEN} />
+      <CodeBox lines={code.slice(from, to + 1)} line={d.line.map((i: number) => i - from)} top={500} height={d.board.layout === 'grid' ? 310 : 345} />
+      <Board {...d.board} y={stack ? 870 : 820} h={stack ? (d.board.values?.length > 3 || d.board.slots === 4 ? 92 : 104) : undefined} w={stack ? 290 : undefined} tone={GREEN} />
     </>
   );
 };

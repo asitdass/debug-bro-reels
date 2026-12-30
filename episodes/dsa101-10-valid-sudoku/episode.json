@@ -1,0 +1,591 @@
+{
+ "slug": "dsa101-10-valid-sudoku",
+ "number": 16,
+ "series": "DSA-101",
+ "title": "Valid Sudoku: three tags per digit",
+ "topic": "LeetCode 36 Valid Sudoku: one pass with a set of row, column and box tags",
+ "pillar": "interview",
+ "format": "whiteboard",
+ "style": "dsa2",
+ "dsa": {
+  "n": 10,
+  "leetcode": 36,
+  "name": "Valid Sudoku",
+  "difficulty": "Medium",
+  "category": "Arrays & Hashing",
+  "companies": [],
+  "hook": "wrong-answer"
+ },
+ "cover": {
+  "art": [
+   "7",
+   "7"
+  ],
+  "note": "allowed?",
+  "pose": "shock"
+ },
+ "experiment": {
+  "change": "First grid question: a 9x9 board that sweeps from frame 0, and a shorter lesson of 17 scenes",
+  "why": "The latest review asks for 110 s or less",
+  "metric": "watch-time"
+ },
+ "hooks": [
+  "Rows fine. Columns fine. So it's valid? Wrong.",
+  "Can you spot what breaks this Sudoku?",
+  "Placements soon. Check this board without solving it."
+ ],
+ "learnedFrom": {
+  "slug": "dsa101-06-group-anagrams",
+  "fix": "shorter-lesson",
+  "how": "No shortcut scene, one idea scene each and three dry runs, with short voice lines"
+ },
+ "leadMagnet": {
+  "keyword": "SUDOKU",
+  "promise": "the Valid Sudoku notes PDF with code in 4 languages"
+ },
+ "voice": {
+  "engine": "sarvam",
+  "voiceId": "sunny_en_social",
+  "lang": "en-IN",
+  "fallbackVoiceId": "en-IN-PrabhatNeural",
+  "rate": "+5%"
+ },
+ "caption": "Rows look fine, columns look fine. So is this Sudoku valid? 👀\n\nWelcome to DSA-101: two interview classics every day.\nQuestion 10: Valid Sudoku (LeetCode #36)\nThree tags per digit check rows, columns and boxes in a single pass.\n\n👇 Comment SUDOKU for the full notes PDF in Python, Java, C++ and JavaScript.\n\nSave it, share it with your placement friend and follow for more questions.",
+ "hashtags": [
+  "#dsa",
+  "#leetcode",
+  "#codinginterview",
+  "#programming",
+  "#computerscience"
+ ],
+ "keywords": [
+  "valid sudoku",
+  "leetcode 36",
+  "hash set",
+  "dsa 101",
+  "coding interview",
+  "matrix",
+  "time complexity"
+ ],
+ "coverText": "VALID SUDOKU",
+ "sources": [
+  "https://leetcode.com/problems/valid-sudoku/"
+ ],
+ "scenes": [
+  {
+   "type": "dsa2",
+   "kind": "hook",
+   "vo": "Rows look fine. Columns look fine. So it's valid? Wrong.",
+   "data": {
+    "lines": [
+     "Rows fine.",
+     "*Still* wrong?"
+    ],
+    "board": {
+     "layout": "grid",
+     "grid": [
+      "57.6.....",
+      "...912...",
+      "7........",
+      "..6.8...5",
+      "........6",
+      "1.53.6..9",
+      ".6.8.12.3",
+      "..125..67",
+      "2.3.....1"
+     ]
+    },
+    "ask": "find the fault"
+   },
+   "meter": 50
+  },
+  {
+   "type": "dsa2",
+   "kind": "series",
+   "vo": "Welcome to question ten of one hundred fifty popular LeetCode questions.",
+   "data": {
+    "total": 150
+   },
+   "meter": 50
+  },
+  {
+   "type": "dsa2",
+   "kind": "ops",
+   "vo": "Half filled Sudoku. A digit must not repeat in any row, column or small box.",
+   "data": {
+    "title": "The question",
+    "note": "No repeats in 3 places",
+    "board": {
+     "layout": "grid",
+     "grid": [
+      "57.6.....",
+      "...912...",
+      "7........",
+      "..6.8...5",
+      "........6",
+      "1.53.6..9",
+      ".6.8.12.3",
+      "..125..67",
+      "2.3.....1"
+     ],
+     "sweep": true
+    }
+   },
+   "meter": 55,
+   "level": "1/5 Question",
+   "pop": {
+    "icon": "share",
+    "text": "Send to a friend"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "ops",
+   "vo": "Here, this box has two sevens. So the answer is false.",
+   "data": {
+    "title": "Two sevens",
+    "note": "Same small box",
+    "board": {
+     "layout": "grid",
+     "grid": [
+      "57.6.....",
+      "...912...",
+      "7........",
+      "..6.8...5",
+      "........6",
+      "1.53.6..9",
+      ".6.8.12.3",
+      "..125..67",
+      "2.3.....1"
+     ],
+     "box": 0,
+     "cells": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "result": "false"
+   },
+   "meter": 55,
+   "level": "1/5 Question"
+  },
+  {
+   "type": "dsa2",
+   "kind": "catch",
+   "vo": "Rows and columns cannot see this mistake. Stay till the end for your interview line.",
+   "data": {
+    "lines": [
+     "Check",
+     "*all*",
+     "three"
+    ],
+    "tag": "rows, cols, boxes"
+   },
+   "meter": 40,
+   "level": "1/5 Question"
+  },
+  {
+   "type": "dsa2",
+   "kind": "guess",
+   "vo": "How would you check all three? Think. Three. Two. One.",
+   "data": {
+    "lines": [
+     "Your",
+     "*guess?*"
+    ],
+    "sticker": "Comment it before I show"
+   },
+   "meter": 40,
+   "level": "1/5 Question",
+   "pop": {
+    "icon": "comment",
+    "text": "Comment your guess"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "brute",
+   "vo": "Brute force: take every row, every column and every box, and look for a repeat in each.",
+   "data": {
+    "title": "Brute force",
+    "note": "Check all 27 groups",
+    "code": [
+     "for i in range(9):",
+     "  row = board[i]",
+     "  col = [r[i] for r in board]",
+     "  box = square(board, i)"
+    ],
+    "line": [
+     0,
+     1,
+     2
+    ],
+    "board": {
+     "layout": "grid",
+     "grid": [
+      "57.6.....",
+      "...912...",
+      "7........",
+      "..6.8...5",
+      "........6",
+      "1.53.6..9",
+      ".6.8.12.3",
+      "..125..67",
+      "2.3.....1"
+     ]
+    },
+    "scan": true
+   },
+   "meter": 50,
+   "level": "2/5 Brute force"
+  },
+  {
+   "type": "dsa2",
+   "kind": "brute",
+   "vo": "It works, and the board is tiny. But every cell gets read three times.",
+   "data": {
+    "title": "3 passes",
+    "note": "243 reads for 81 cells",
+    "code": [
+     "for i in range(9):",
+     "  row = board[i]",
+     "  col = [r[i] for r in board]",
+     "  box = square(board, i)"
+    ],
+    "line": [
+     3
+    ],
+    "board": {
+     "layout": "grid",
+     "grid": [
+      "57.6.....",
+      "...912...",
+      "7........",
+      "..6.8...5",
+      "........6",
+      "1.53.6..9",
+      ".6.8.12.3",
+      "..125..67",
+      "2.3.....1"
+     ]
+    },
+    "scan": true
+   },
+   "meter": 40,
+   "level": "2/5 Brute force"
+  },
+  {
+   "type": "dsa2",
+   "kind": "concept",
+   "vo": "Better: a set. It remembers what it has seen and checks in one look.",
+   "data": {
+    "title": "A set",
+    "note": "Seen before? One look",
+    "board": {
+     "layout": "grid",
+     "grid": [
+      "57.6.....",
+      "...912...",
+      "7........",
+      "..6.8...5",
+      "........6",
+      "1.53.6..9",
+      ".6.8.12.3",
+      "..125..67",
+      "2.3.....1"
+     ],
+     "cells": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "side": {
+      "title": "set",
+      "values": [
+       5,
+       7
+      ]
+     }
+    }
+   },
+   "meter": 65,
+   "level": "3/5 The idea"
+  },
+  {
+   "type": "dsa2",
+   "kind": "insight",
+   "vo": "Give each digit three tags: its row, its column and its box. A repeated tag means a broken board.",
+   "data": {
+    "title": "Three tags",
+    "note": "Row, column, box",
+    "board": {
+     "layout": "grid",
+     "grid": [
+      "57.6.....",
+      "...912...",
+      "7........",
+      "..6.8...5",
+      "........6",
+      "1.53.6..9",
+      ".6.8.12.3",
+      "..125..67",
+      "2.3.....1"
+     ],
+     "row": 0,
+     "cells": [
+      [
+       0,
+       1
+      ]
+     ],
+     "side": {
+      "title": "tags",
+      "values": [
+       "r0 7",
+       "c1 7",
+       "b0 7"
+      ]
+     }
+    }
+   },
+   "meter": 85,
+   "level": "3/5 The idea",
+   "pop": {
+    "icon": "save",
+    "text": "Save this idea"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "code",
+   "vo": "The code. Visit each filled cell. Make its three tags. Seen one already? False. Otherwise save them. Finished? True.",
+   "data": {
+    "lines": [
+     "The *code*"
+    ],
+    "code": [
+     "seen = set()",
+     "for r in range(9):",
+     "  for c in range(9):",
+     "    d = board[r][c]",
+     "    if d != '.':",
+     "      k = keys(r, c, d)",
+     "      if seen & k: return False",
+     "      seen |= k",
+     "return True"
+    ],
+    "focus": [
+     0,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   },
+   "meter": 85,
+   "level": "4/5 The code"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Dry run. First, a five. Three new tags, so save them.",
+   "data": {
+    "title": "Read 5",
+    "note": "3 new tags: save",
+    "board": {
+     "layout": "grid",
+     "grid": [
+      "57.6.....",
+      "...912...",
+      "7........",
+      "..6.8...5",
+      "........6",
+      "1.53.6..9",
+      ".6.8.12.3",
+      "..125..67",
+      "2.3.....1"
+     ],
+     "cells": [
+      [
+       0,
+       0
+      ]
+     ],
+     "side": {
+      "title": "tags",
+      "values": [
+       "r0 5",
+       "c0 5",
+       "b0 5"
+      ]
+     }
+    },
+    "show": [
+     5,
+     8
+    ],
+    "line": [
+     5,
+     7
+    ]
+   },
+   "meter": 80,
+   "level": "5/5 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Next, a seven. Also new. Save.",
+   "data": {
+    "title": "Read 7",
+    "note": "3 new tags: save",
+    "board": {
+     "layout": "grid",
+     "grid": [
+      "57.6.....",
+      "...912...",
+      "7........",
+      "..6.8...5",
+      "........6",
+      "1.53.6..9",
+      ".6.8.12.3",
+      "..125..67",
+      "2.3.....1"
+     ],
+     "cells": [
+      [
+       0,
+       1
+      ]
+     ],
+     "side": {
+      "title": "tags",
+      "values": [
+       "r0 7",
+       "c1 7",
+       "b0 7"
+      ]
+     }
+    },
+    "show": [
+     5,
+     8
+    ],
+    "line": [
+     5,
+     7
+    ]
+   },
+   "meter": 85,
+   "level": "5/5 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Later, another seven. New row, new column, but its box already has a seven. False!",
+   "data": {
+    "title": "7 again!",
+    "note": "b0 7 is taken",
+    "board": {
+     "layout": "grid",
+     "grid": [
+      "57.6.....",
+      "...912...",
+      "7........",
+      "..6.8...5",
+      "........6",
+      "1.53.6..9",
+      ".6.8.12.3",
+      "..125..67",
+      "2.3.....1"
+     ],
+     "cells": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "side": {
+      "title": "tags",
+      "values": [
+       "r2 7",
+       "c0 7",
+       "b0 7"
+      ]
+     }
+    },
+    "show": [
+     5,
+     8
+    ],
+    "line": [
+     6
+    ]
+   },
+   "meter": 95,
+   "level": "5/5 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "compare",
+   "vo": "Brute force: two hundred forty three reads. Tags: eighty one at most. The price is remembering them.",
+   "data": {
+    "lines": [
+     "The *race*"
+    ],
+    "slow": {
+     "title": "3 passes",
+     "value": "243 reads"
+    },
+    "fast": {
+     "title": "One pass",
+     "value": "81 reads"
+    },
+    "note": "Cost: a set of tags"
+   },
+   "meter": 98,
+   "level": "Result"
+  },
+  {
+   "type": "dsa2",
+   "kind": "say",
+   "vo": "Say this: I tag each digit with its row, column and box, and a repeated tag means the board is invalid.",
+   "data": {
+    "lines": [
+     "Say *this*"
+    ],
+    "quote": "I tag each digit with its row, column and box. A repeated tag means the board is invalid."
+   },
+   "meter": 100,
+   "level": "Say this"
+  },
+  {
+   "type": "dsa2",
+   "kind": "ask",
+   "vo": "Question ten done. Like if it clicked, comment SUDOKU for the notes, share it with your placement friend, and follow for more questions.",
+   "data": {
+    "lines": [
+     "*140* to go"
+    ]
+   },
+   "meter": 100,
+   "level": "Done"
+  }
+ ]
+}
