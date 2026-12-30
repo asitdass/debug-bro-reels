@@ -3788,6 +3788,41 @@
           "metric": "follows"
         }
       ]
+    },
+    {
+      "slug": "dsa101-08-encode-and-decode-strings",
+      "notPosted": true
+    },
+    {
+      "slug": "dsa101-09-product-of-array-except-self",
+      "notPosted": true
+    },
+    {
+      "slug": "dsa101-07-top-k-frequent-elements",
+      "readAt": "2026-12-30T03:35:46.000Z",
+      "numbers": "Browser read 30 Dec, about 18 days old: 1157 views, 1033 viewers, 98.7% non-followers, 9 likes, 0 comments, 5 saves, 0 shares (0.43% of views), 3 follows (0.29% of viewers), 3 profile activity. API: skip rate 52.9%, avg watch 15.4 s of 118.6 s (13.0%). Previous reel dsa101-06: 441 views, 381 viewers, 3 saves, 0 shares (0.68%), 1 follow (0.26% of viewers).",
+      "worked": [
+        "Views 1157 against 441 for dsa101-06 at a settled age, with a similar follow rate (0.29% and 0.26% of viewers)",
+        "Skip rate 52.9% is below dsa101-05 (55.2%) and dsa101-06 (55.6%): the question over a visible row may help (hypothesis; one reel)"
+      ],
+      "failed": [
+        "Follow rate 0.29% of viewers is well below dsa101-01 (12 of 1066, 1.13%)",
+        "Avg watch 13.0% of the length; 0 comments and 0 shares",
+        "Posted with a trending song, not original audio (effect not known from one reel)",
+        "The large all-inclusive totals on dsa101-03 and dsa101-05 include paid boosts, so they are not comparable with unboosted reels"
+      ],
+      "fixes": [
+        {
+          "id": "one-end-ask",
+          "change": "End on one ask only, not like + comment + share + follow; the caption should repeat that same single ask",
+          "metric": "comments"
+        },
+        {
+          "id": "follow-reason",
+          "change": "Keep naming the next question",
+          "metric": "follows"
+        }
+      ]
     }
   ]
 }
