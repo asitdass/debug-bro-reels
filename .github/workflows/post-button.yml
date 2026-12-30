@@ -1,0 +1,57 @@
+name: Post it button
+
+# Waits for the tap on Telegram after a DSA reel is delivered, then posts it to Instagram. A job may run 6 hours at
+# most, so four wait one after another. A newer reel replaces the one still waiting.
+on:
+  workflow_dispatch:
+    inputs:
+      slug: {description: "Delivered episode", required: true}
+      run_id: {description: "Run that rendered it", required: true}
+
+concurrency:
+  group: post-button
+  cancel-in-progress: true
+
+jobs:
+  wait1:
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/post-wait.yml
+    with:
+      slug: ${{ inputs.slug }}
+      run_id: ${{ inputs.run_id }}
+    secrets: inherit
+  wait2:
+    needs: wait1
+    if: needs.wait1.outputs.status == 'pending'
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/post-wait.yml
+    with:
+      slug: ${{ inputs.slug }}
+      run_id: ${{ inputs.run_id }}
+    secrets: inherit
+  wait3:
+    needs: wait2
+    if: needs.wait2.outputs.status == 'pending'
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/post-wait.yml
+    with:
+      slug: ${{ inputs.slug }}
+      run_id: ${{ inputs.run_id }}
+    secrets: inherit
+  wait4:
+    needs: wait3
+    if: needs.wait3.outputs.status == 'pending'
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/post-wait.yml
+    with:
+      slug: ${{ inputs.slug }}
+      run_id: ${{ inputs.run_id }}
+    secrets: inherit

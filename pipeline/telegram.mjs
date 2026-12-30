@@ -45,6 +45,13 @@ export async function askApproval({video, caption, slug}) {
   return fallback;
 }
 
+/** Sends the reel with "Post it" / "Skip" buttons and returns the message id. */
+export async function sendWithButtons({video, caption, slug}) {
+  const markup = JSON.stringify({inline_keyboard: [[{text: 'Post it', callback_data: `ok:${slug}`}, {text: 'Skip', callback_data: `no:${slug}`}]]});
+  const sent = await sendWithRetry(video, caption.slice(0, 1000), markup);
+  return sent.result.message_id;
+}
+
 /** Plain text message (Telegram limit 4096 chars). */
 export async function sendText(text) {
   const r = await (

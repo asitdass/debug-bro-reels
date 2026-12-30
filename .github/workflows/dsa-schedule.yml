@@ -1,14 +1,13 @@
-name: DSA-101 twice daily
+name: DSA-101 daily
 
-# Makes the next DSA-101 question and sends video, caption and PDF to Telegram, without Asit's Mac.
-# Wanted around 06:00 and 19:00 IST. GitHub often starts cron runs late, so each slot starts early and has a backup;
-# the "plan" job lets only one reel through per slot.
+# Makes the next DSA-101 question and sends it to Telegram with a "Post it" button, without Asit's Mac.
+# Asit posts around 18:30 IST. GitHub has started these runs up to 12 hours late, so the first try is just after
+# midnight IST and two backups follow; the "plan" job lets only one reel through per day.
 on:
   schedule:
-    - cron: "17 23 * * *" # 04:47 IST
-    - cron: "7 0 * * *" #   05:37 IST backup
-    - cron: "17 12 * * *" # 17:47 IST
-    - cron: "7 13 * * *" #  18:37 IST backup
+    - cron: "47 18 * * *" # 00:17 IST
+    - cron: "47 20 * * *" # 02:17 IST backup
+    - cron: "47 23 * * *" # 05:17 IST backup
   workflow_dispatch:
 
 concurrency: dsa-schedule
@@ -118,6 +117,7 @@ jobs:
     permissions:
       contents: write
       id-token: write
+      actions: write
     uses: ./.github/workflows/daily-reel.yml
     with:
       slug: ${{ needs.write.outputs.slug || needs.plan.outputs.slug }}
