@@ -8,6 +8,7 @@
 //
 // POST_MODE=manual (default while the Meta API is blocked): nothing is posted. The reel, its cover and the ready-to-paste
 // caption (with [keywords] and hashtags) go to Telegram, and the episode is logged as delivered. POST_MODE=auto posts.
+import {fullCaption} from './caption.mjs';
 import {spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -83,13 +84,24 @@ async function main() {
     faststart(files.video);
     const reviewFile = path.join(outDir(slug), 'review.md');
     const review = fs.existsSync(reviewFile) ? fs.readFileSync(reviewFile, 'utf8').trim().split('\n').slice(-1)[0] : '';
-    await sendPreview({
-      video: files.video,
-      caption: `Debug Bro ${String(episode.number).padStart(2, '0')}: ready to post\n${episode.title}\n\nCaption is in the next message (tap and hold to copy). Post between 6 and 9 pm.${review ? `\n\n${review}` : ''}`,
-    });
+    const head = `Debug Bro ${String(episode.number).padStart(2, '0')}: ready to post\n${episode.title}`;
+    const button = process.env.POST_BUTTON === '1';
+    if (button) {
+      // the buttons are read by pipeline/post-button.mjs (post-button.yml), which needs the message id
+      const {sendWithButtons} = await import('./telegram.mjs');
+      const {deadlineFor} = await import('./post-button.mjs');
+      const messageId = await sendWithButtons({
+        video: files.video,
+        slug,
+        caption: `${head}\n\nTap "Post it" to put it on Instagram with this video, the cover below and the next message as caption. The button works until 11 PM. Do not also post it by hand.${review ? `\n\n${review}` : ''}`,
+      });
+      writeJSON(path.join(outDir(slug), 'post.json'), {slug, messageId, deadline: deadlineFor()});
+    } else {
+      await sendPreview({video: files.video, caption: `${head}\n\nCaption is in the next message (tap and hold to copy). Post between 6 and 9 pm.${review ? `\n\n${review}` : ''}`});
+    }
     if (fs.existsSync(files.cover)) await sendPhotos([files.cover], 'Cover: set it in Edit cover (the grid shows this)').catch(() => {});
     await sendText(caption);
-    await sendText(postingChecklist(episode)).catch(() => {});
+    await sendText(postingChecklist(episode, {button})).catch(() => {});
     // the comment-keyword freebie, for Asit to DM to everyone who comments the keyword.
     // DSA-101: a written explanation with code in 4 languages (notes.json). Other reels: the reel's key frames.
     const dsa = String(episode.style).startsWith('dsa');
@@ -183,10 +195,13 @@ async function main() {
  * What Asit does by hand when posting (manual mode). Each line is something the outlier accounts do on every reel
  * (see data/swipe.md, 26 Nov 2026 study).
  */
-export function postingChecklist(episode) {
+export function postingChecklist(episode, {button = false} = {}) {
   const lines = ['Posting checklist:'];
-  lines.push('1. Cover: pick cover.jpg (or the first frame). Never a blank frame: it is the grid thumbnail.');
-  lines.push('2. Audio: keep the original audio. Do NOT add a trending song under the voice-over (every outlier we studied posts "Original audio").');
+  if (button) lines.push('1. Tap "Post it" on the video: cover, caption and original audio are set for you.');
+  else {
+    lines.push('1. Cover: pick cover.jpg (or the first frame). Never a blank frame: it is the grid thumbnail.');
+    lines.push('2. Audio: keep the original audio. Do NOT add a trending song under the voice-over (every outlier we studied posts "Original audio").');
+  }
   if (episode.leadMagnet) lines.push(`3. Pin this comment right after posting:\nComment "${episode.leadMagnet.keyword}" for ${episode.leadMagnet.promise}. DM mein bhejta hoon.`);
   // system-design reels: a "quiz" scene; DSA-101: a "dsa" scene of kind "quiz" with the fields in data
   const scene = episode.scenes.find((s) => s.type === 'quiz' || s.kind === 'quiz');
@@ -194,12 +209,6 @@ export function postingChecklist(episode) {
   if (quiz) lines.push(`4. Quiz answer: after ~2 hours, reply to the top comments and pin:\nAnswer: ${String.fromCharCode(65 + quiz.answer)} (${quiz.options[quiz.answer]}). ${quiz.why}`);
   lines.push('5. Reply to every comment in the first hour, and DM the PDF to everyone who comments the keyword.');
   return lines.join('\n\n');
-}
-
-/** Instagram caption: the text, then search keywords as one [comma, separated] list, then hashtags. */
-export function fullCaption(episode) {
-  const kw = episode.keywords?.length ? `[${episode.keywords.join(', ')}]` : '';
-  return [episode.caption, kw, episode.hashtags.join(' ')].filter(Boolean).join('\n\n').slice(0, 2200);
 }
 
 /** Moves the MP4 index to the front of the file (Instagram processes such files more reliably). */

@@ -1,0 +1,55 @@
+name: Wait for one tap (part of Post it button)
+
+on:
+  workflow_call:
+    inputs:
+      slug: {type: string, required: true}
+      run_id: {type: string, required: true}
+    outputs:
+      status:
+        value: ${{ jobs.wait.outputs.status }}
+
+jobs:
+  wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      status: ${{ steps.wait.outputs.status }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: post-${{ inputs.slug }}
+          path: out/${{ inputs.slug }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Wait for the tap, then post
+        id: wait
+        env:
+          SLUG: ${{ inputs.slug }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_GRAPH_HOST: graph.facebook.com
+          # never a song under the voice-over
+          TRENDING_AUDIO: "off"
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node pipeline/post-button.mjs "$SLUG"
+      - name: Log the post
+        if: steps.wait.outputs.status == 'posted'
+        run: |
+          git config user.name "debug-bro-bot"
+          git config user.email "debug-bro-bot@users.noreply.github.com"
+          git add data/published.json
+          git diff --cached --quiet || (git commit -q -m "log: posted to Instagram" && git pull --rebase -q && git push)
