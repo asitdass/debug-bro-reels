@@ -106,6 +106,20 @@ export const DSA2_ORDER = ['hook', 'series', 'ops', 'catch', 'guess', 'brute', '
 export const DSA2_ORDER_V1 = ['hook', 'series', 'concept', 'ops', 'catch', 'guess', 'brute', 'trap', 'insight', 'code', 'dryrun', 'compare', 'say', 'ask'];
 /** parts that may take several scenes (one per step, so voice and picture move together); "trap" may be left out */
 export const DSA2_REPEAT = ['concept', 'ops', 'brute', 'trap', 'insight', 'dryrun'];
+// a 9 x 9 grid (Sudoku and other boards): one string per row, "." is an empty cell; row/col/box/cells are highlights
+const nine = z.number().int().min(0).max(8);
+const gridBoard = z
+  .object({
+    layout: z.literal('grid'),
+    grid: z.array(z.string().regex(/^[1-9.]{9}$/, 'each row is 9 characters: digits or "."')).length(9),
+    row: nine.optional(),
+    col: nine.optional(),
+    box: nine.optional(),
+    cells: z.array(z.tuple([nine, nine])).max(4).optional(),
+    sweep: z.boolean().optional(),
+    side: z.object({title: s(12), values: z.array(value).max(6)}).strict().optional(),
+  })
+  .strict();
 // teaching pictures may start empty and fill up step by step
 const runCells = z.array(value).max(6);
 const runBoard = z
@@ -115,22 +129,23 @@ const runBoard = z
 const lineNo = z.number().int().min(0).max(8);
 const title = s(16);
 const note = s(34);
-const teach = d2({title, note, board: runBoard, drop: z.boolean().optional(), crash: z.boolean().optional(), result: s(18).optional()});
+const anyBoard = z.union([runBoard, gridBoard]);
+const teach = d2({title, note, board: anyBoard, drop: z.boolean().optional(), crash: z.boolean().optional(), result: s(18).optional()});
 const side = d2({title: s(16), value: s(16)});
 
 export const DSA2_DATA = {
-  hook: d2({lines: lines(4), board, ask: s(16)}),
+  hook: d2({lines: lines(4), board: z.union([board, gridBoard]), ask: s(16)}),
   series: d2({total: z.literal(150)}),
   concept: teach,
   ops: teach,
   catch: d2({lines: lines(3), tag: s(20)}),
   guess: d2({lines: lines(2), sticker: s(30)}),
-  brute: d2({title, note, code: z.array(z.string().max(34)).min(2).max(5), line: z.array(lineNo).min(1).max(3), board: runBoard, scan: z.boolean().optional(), bad: z.boolean().optional()}),
+  brute: d2({title, note, code: z.array(z.string().max(34)).min(2).max(5), line: z.array(lineNo).min(1).max(3), board: anyBoard, scan: z.boolean().optional(), bad: z.boolean().optional()}),
   trap: d2({title, note, board: runBoard, box: d2({label: s(14), value: s(4)}), bad: z.boolean().optional()}),
-  insight: d2({title, note, board: runBoard, grow: z.boolean().optional()}),
+  insight: d2({title, note, board: anyBoard, grow: z.boolean().optional()}),
   // the key lines only, copied from notes.json Python
   code: d2({lines: lines(2), code: z.array(z.string().max(34)).min(3).max(9), focus: z.array(lineNo).min(1).max(6)}),
-  dryrun: d2({title, note, board: runBoard, show: z.tuple([lineNo, lineNo]), line: z.array(lineNo).min(1).max(3)}),
+  dryrun: d2({title, note, board: anyBoard, show: z.tuple([lineNo, lineNo]), line: z.array(lineNo).min(1).max(3)}),
   compare: d2({lines: lines(1), slow: side, fast: side, note: s(26)}),
   say: d2({lines: lines(2), quote: s(110)}),
   // one line only: the like/comment/share/follow buttons start right under it
@@ -145,6 +160,7 @@ export function checkDsa2Scene(scene) {
   const d = r.data;
   const out = [];
   if (scene.kind === 'brute' && d.line.some((i) => i >= d.code.length)) out.push('data.line: no such code line');
+  if (scene.kind === 'hook' && d.board.layout === 'grid' && d.lines.length > 2) out.push('data.lines: 2 headline lines at most above a grid');
   if (scene.kind === 'code' && d.focus.some((i) => i >= d.code.length)) out.push('data.focus: no such code line');
   const marked = (d.lines ?? []).join(' ').match(/\*[^*]+\*/g) ?? [];
   if (scene.kind !== 'series' && d.lines && marked.length > 1) out.push('data.lines: highlight at most one *word*');
