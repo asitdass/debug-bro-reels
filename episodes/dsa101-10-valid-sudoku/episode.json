@@ -35,9 +35,9 @@
   "Placements soon. Check this board without solving it."
  ],
  "learnedFrom": {
-  "slug": "dsa101-06-group-anagrams",
-  "fix": "shorter-lesson",
-  "how": "No shortcut scene, one idea scene each and three dry runs, with short voice lines"
+  "slug": "dsa101-07-top-k-frequent-elements",
+  "fix": "one-end-ask",
+  "how": "The spoken close leads with one main ask, comment SUDOKU for the notes; like, share and follow come after as one short tail"
  },
  "leadMagnet": {
   "keyword": "SUDOKU",
@@ -578,7 +578,7 @@
   {
    "type": "dsa2",
    "kind": "ask",
-   "vo": "Question ten done. Like if it clicked, comment SUDOKU for the notes, share it with your placement friend, and follow for more questions.",
+   "vo": "Question ten done. Comment SUDOKU for the notes. And like, share it with your placement friend, and follow for more questions.",
    "data": {
     "lines": [
      "*140* to go"
