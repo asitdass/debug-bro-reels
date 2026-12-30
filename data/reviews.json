@@ -3790,10 +3790,6 @@
       ]
     },
     {
-      "slug": "dsa101-08-encode-and-decode-strings",
-      "notPosted": true
-    },
-    {
       "slug": "dsa101-09-product-of-array-except-self",
       "notPosted": true
     },
@@ -3823,6 +3819,35 @@
           "metric": "follows"
         }
       ]
+    },
+    {
+      "slug": "dsa101-08-encode-and-decode-strings",
+      "readAt": "2026-12-30T10:37:31.000Z",
+      "numbers": "Browser read 30 Dec, about 6 h after posting (early): 100 views, 85 viewers, 97% non-followers, 0 likes, 0 comments, 1 save, 0 shares (1.0% of views), 0 follows, 0 profile activity. Length 102.6 s, original audio; skip rate and watch time not shown. Previous reel dsa101-07 (18 days, settled): 1157 views, 5 saves, 0 shares (0.43%), 3 follows (0.29% of viewers).",
+      "worked": [
+        "97% of views from non-followers: it is being shown outside the followers (early)",
+        "The first frame shows a concrete failure (join, split, wrong?) over the two words that broke (hypothesis; skip rate not read)"
+      ],
+      "failed": [
+        "The end card still asks for a like, a comment, a share and a follow, and the caption asks for a comment, save, share and follow: one-end-ask is not applied",
+        "0 likes, 0 comments, 0 follows so far; too early and too few viewers to judge"
+      ],
+      "fixes": [
+        {
+          "id": "one-end-ask",
+          "change": "End on one ask only: comment the keyword for the notes PDF, spoken and in the caption, with no like, save, share or follow ask",
+          "metric": "comments"
+        },
+        {
+          "id": "follow-reason",
+          "change": "Keep naming the next question",
+          "metric": "follows"
+        }
+      ]
+    },
+    {
+      "slug": "dsa101-10-valid-sudoku",
+      "notPosted": true
     }
   ]
 }
