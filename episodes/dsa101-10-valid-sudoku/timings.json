@@ -1,1551 +1,1551 @@
 {
-  "totalMs": 90379,
+  "totalMs": 88607,
   "audio": "episodes/dsa101-10-valid-sudoku/voice.mp3",
   "scenes": [
     {
       "startMs": 0,
-      "durMs": 3956
+      "durMs": 3808
     },
     {
-      "startMs": 4216,
-      "durMs": 4615
+      "startMs": 4068,
+      "durMs": 3565
     },
     {
-      "startMs": 9091,
-      "durMs": 5261
+      "startMs": 7893,
+      "durMs": 4745
     },
     {
-      "startMs": 14612,
-      "durMs": 3262
+      "startMs": 12898,
+      "durMs": 3402
     },
     {
-      "startMs": 18134,
-      "durMs": 4640
+      "startMs": 16560,
+      "durMs": 4017
     },
     {
-      "startMs": 23034,
-      "durMs": 3816
+      "startMs": 20837,
+      "durMs": 3349
     },
     {
-      "startMs": 27110,
-      "durMs": 5790
+      "startMs": 24446,
+      "durMs": 5580
     },
     {
-      "startMs": 33160,
-      "durMs": 4192
+      "startMs": 30286,
+      "durMs": 4392
     },
     {
-      "startMs": 37612,
-      "durMs": 4019
+      "startMs": 34938,
+      "durMs": 4367
     },
     {
-      "startMs": 41891,
-      "durMs": 6346
+      "startMs": 39565,
+      "durMs": 7294
     },
     {
-      "startMs": 48498,
-      "durMs": 8184
+      "startMs": 47120,
+      "durMs": 7771
     },
     {
-      "startMs": 56942,
-      "durMs": 3795
+      "startMs": 55150,
+      "durMs": 3916
     },
     {
-      "startMs": 60997,
-      "durMs": 2683
+      "startMs": 59326,
+      "durMs": 2471
     },
     {
-      "startMs": 63940,
-      "durMs": 5204
+      "startMs": 62057,
+      "durMs": 5865
     },
     {
-      "startMs": 69403,
-      "durMs": 5979
+      "startMs": 68181,
+      "durMs": 6017
     },
     {
-      "startMs": 75642,
-      "durMs": 7404
+      "startMs": 74458,
+      "durMs": 6854
     },
     {
-      "startMs": 83306,
-      "durMs": 6472
+      "startMs": 81573,
+      "durMs": 6434
     }
   ],
   "words": [
     {
       "text": "Rows",
       "startMs": 300,
-      "endMs": 585,
+      "endMs": 573,
       "scene": 0
     },
     {
       "text": "look",
-      "startMs": 600,
-      "endMs": 884,
+      "startMs": 588,
+      "endMs": 861,
       "scene": 0
     },
     {
       "text": "fine.",
-      "startMs": 899,
-      "endMs": 1184,
+      "startMs": 875,
+      "endMs": 1148,
       "scene": 0
     },
     {
       "text": "Columns",
-      "startMs": 1379,
-      "endMs": 1834,
+      "startMs": 1335,
+      "endMs": 1772,
       "scene": 0
     },
     {
       "text": "look",
-      "startMs": 1858,
-      "endMs": 2143,
+      "startMs": 1795,
+      "endMs": 2068,
       "scene": 0
     },
     {
       "text": "fine.",
-      "startMs": 2158,
-      "endMs": 2443,
+      "startMs": 2083,
+      "endMs": 2356,
       "scene": 0
     },
     {
       "text": "So",
-      "startMs": 2638,
-      "endMs": 2808,
+      "startMs": 2543,
+      "endMs": 2706,
       "scene": 0
     },
     {
       "text": "it's",
-      "startMs": 2817,
-      "endMs": 3045,
+      "startMs": 2715,
+      "endMs": 2934,
       "scene": 0
     },
     {
       "text": "valid?",
-      "startMs": 3057,
-      "endMs": 3399,
+      "startMs": 2945,
+      "endMs": 3273,
       "scene": 0
     },
     {
       "text": "Wrong.",
-      "startMs": 3597,
-      "endMs": 3938,
+      "startMs": 3463,
+      "endMs": 3790,
       "scene": 0
     },
     {
       "text": "Welcome",
-      "startMs": 4216,
-      "endMs": 4703,
+      "startMs": 4068,
+      "endMs": 4444,
       "scene": 1
     },
     {
       "text": "to",
-      "startMs": 4729,
-      "endMs": 4912,
+      "startMs": 4464,
+      "endMs": 4605,
       "scene": 1
     },
     {
       "text": "question",
-      "startMs": 4921,
-      "endMs": 5469,
+      "startMs": 4612,
+      "endMs": 5036,
       "scene": 1
     },
     {
       "text": "ten",
-      "startMs": 5498,
-      "endMs": 5742,
+      "startMs": 5058,
+      "endMs": 5246,
       "scene": 1
     },
     {
       "text": "of",
-      "startMs": 5754,
-      "endMs": 5937,
+      "startMs": 5256,
+      "endMs": 5397,
       "scene": 1
     },
     {
       "text": "one",
-      "startMs": 5947,
-      "endMs": 6190,
+      "startMs": 5405,
+      "endMs": 5593,
       "scene": 1
     },
     {
       "text": "hundred",
-      "startMs": 6203,
-      "endMs": 6690,
+      "startMs": 5603,
+      "endMs": 5979,
       "scene": 1
     },
     {
       "text": "fifty",
-      "startMs": 6716,
-      "endMs": 7081,
+      "startMs": 5999,
+      "endMs": 6281,
       "scene": 1
     },
     {
       "text": "popular",
-      "startMs": 7100,
-      "endMs": 7587,
+      "startMs": 6296,
+      "endMs": 6672,
       "scene": 1
     },
     {
       "text": "LeetCode",
-      "startMs": 7613,
-      "endMs": 8161,
+      "startMs": 6692,
+      "endMs": 7115,
       "scene": 1
     },
     {
       "text": "questions.",
-      "startMs": 8190,
-      "endMs": 8799,
+      "startMs": 7138,
+      "endMs": 7608,
       "scene": 1
     },
     {
       "text": "Half",
-      "startMs": 9091,
-      "endMs": 9403,
+      "startMs": 7893,
+      "endMs": 8174,
       "scene": 2
     },
     {
       "text": "filled",
-      "startMs": 9420,
-      "endMs": 9857,
+      "startMs": 8189,
+      "endMs": 8584,
       "scene": 2
     },
     {
       "text": "Sudoku.",
-      "startMs": 9880,
-      "endMs": 10317,
+      "startMs": 8604,
+      "endMs": 8999,
       "scene": 2
     },
     {
       "text": "A",
-      "startMs": 10538,
-      "endMs": 10663,
+      "startMs": 9198,
+      "endMs": 9310,
       "scene": 2
     },
     {
       "text": "digit",
-      "startMs": 10669,
-      "endMs": 11044,
+      "startMs": 9316,
+      "endMs": 9654,
       "scene": 2
     },
     {
       "text": "must",
-      "startMs": 11064,
-      "endMs": 11376,
+      "startMs": 9672,
+      "endMs": 9954,
       "scene": 2
     },
     {
       "text": "not",
-      "startMs": 11393,
-      "endMs": 11643,
+      "startMs": 9969,
+      "endMs": 10194,
       "scene": 2
     },
     {
       "text": "repeat",
-      "startMs": 11656,
-      "endMs": 12093,
+      "startMs": 10206,
+      "endMs": 10600,
       "scene": 2
     },
     {
       "text": "in",
-      "startMs": 12116,
-      "endMs": 12303,
+      "startMs": 10621,
+      "endMs": 10790,
       "scene": 2
     },
     {
       "text": "any",
-      "startMs": 12313,
-      "endMs": 12563,
+      "startMs": 10799,
+      "endMs": 11024,
       "scene": 2
     },
     {
       "text": "row,",
-      "startMs": 12576,
-      "endMs": 12826,
+      "startMs": 11036,
+      "endMs": 11262,
       "scene": 2
     },
     {
       "text": "column",
-      "startMs": 13037,
-      "endMs": 13474,
+      "startMs": 11451,
+      "endMs": 11846,
       "scene": 2
     },
     {
       "text": "or",
-      "startMs": 13497,
-      "endMs": 13685,
+      "startMs": 11867,
+      "endMs": 12036,
       "scene": 2
     },
     {
       "text": "small",
-      "startMs": 13694,
-      "endMs": 14069,
+      "startMs": 12045,
+      "endMs": 12383,
       "scene": 2
     },
     {
       "text": "box.",
-      "startMs": 14089,
-      "endMs": 14339,
+      "startMs": 12400,
+      "endMs": 12626,
       "scene": 2
     },
     {
       "text": "Here,",
-      "startMs": 14612,
-      "endMs": 14879,
+      "startMs": 12898,
+      "endMs": 13176,
       "scene": 3
     },
     {
       "text": "this",
-      "startMs": 15062,
-      "endMs": 15329,
+      "startMs": 13367,
+      "endMs": 13646,
       "scene": 3
     },
     {
       "text": "box",
-      "startMs": 15343,
-      "endMs": 15557,
+      "startMs": 13660,
+      "endMs": 13883,
       "scene": 3
     },
     {
       "text": "has",
-      "startMs": 15568,
-      "endMs": 15782,
+      "startMs": 13895,
+      "endMs": 14118,
       "scene": 3
     },
     {
       "text": "two",
-      "startMs": 15793,
-      "endMs": 16007,
+      "startMs": 14129,
+      "endMs": 14352,
       "scene": 3
     },
     {
       "text": "sevens.",
-      "startMs": 16018,
-      "endMs": 16392,
+      "startMs": 14364,
+      "endMs": 14754,
       "scene": 3
     },
     {
       "text": "So",
-      "startMs": 16581,
-      "endMs": 16741,
+      "startMs": 14951,
+      "endMs": 15118,
       "scene": 3
     },
     {
       "text": "the",
-      "startMs": 16749,
-      "endMs": 16963,
+      "startMs": 15127,
+      "endMs": 15349,
       "scene": 3
     },
     {
       "text": "answer",
-      "startMs": 16974,
-      "endMs": 17349,
+      "startMs": 15361,
+      "endMs": 15751,
       "scene": 3
     },
     {
       "text": "is",
-      "startMs": 17368,
-      "endMs": 17529,
+      "startMs": 15772,
+      "endMs": 15939,
       "scene": 3
     },
     {
       "text": "false.",
-      "startMs": 17537,
-      "endMs": 17858,
+      "startMs": 15948,
+      "endMs": 16282,
       "scene": 3
     },
     {
       "text": "Rows",
-      "startMs": 18134,
-      "endMs": 18391,
+      "startMs": 16560,
+      "endMs": 16782,
       "scene": 4
     },
     {
       "text": "and",
-      "startMs": 18404,
-      "endMs": 18609,
+      "startMs": 16793,
+      "endMs": 16971,
       "scene": 4
     },
     {
       "text": "columns",
-      "startMs": 18620,
-      "endMs": 19030,
+      "startMs": 16980,
+      "endMs": 17335,
       "scene": 4
     },
     {
       "text": "cannot",
-      "startMs": 19052,
-      "endMs": 19410,
+      "startMs": 17354,
+      "endMs": 17664,
       "scene": 4
     },
     {
       "text": "see",
-      "startMs": 19429,
-      "endMs": 19634,
+      "startMs": 17681,
+      "endMs": 17858,
       "scene": 4
     },
     {
       "text": "this",
-      "startMs": 19645,
-      "endMs": 19901,
+      "startMs": 17868,
+      "endMs": 18089,
       "scene": 4
     },
     {
       "text": "mistake.",
-      "startMs": 19915,
-      "endMs": 20325,
+      "startMs": 18101,
+      "endMs": 18456,
       "scene": 4
     },
     {
       "text": "Stay",
-      "startMs": 20508,
-      "endMs": 20765,
+      "startMs": 18615,
+      "endMs": 18837,
       "scene": 4
     },
     {
       "text": "till",
-      "startMs": 20778,
-      "endMs": 21034,
+      "startMs": 18848,
+      "endMs": 19070,
       "scene": 4
     },
     {
       "text": "the",
-      "startMs": 21048,
-      "endMs": 21253,
+      "startMs": 19082,
+      "endMs": 19260,
       "scene": 4
     },
     {
       "text": "end",
-      "startMs": 21264,
-      "endMs": 21469,
+      "startMs": 19269,
+      "endMs": 19446,
       "scene": 4
     },
     {
       "text": "for",
-      "startMs": 21479,
-      "endMs": 21685,
+      "startMs": 19456,
+      "endMs": 19633,
       "scene": 4
     },
     {
       "text": "your",
-      "startMs": 21695,
-      "endMs": 21952,
+      "startMs": 19643,
+      "endMs": 19864,
       "scene": 4
     },
     {
       "text": "interview",
-      "startMs": 21965,
-      "endMs": 22478,
+      "startMs": 19876,
+      "endMs": 20320,
       "scene": 4
     },
     {
       "text": "line.",
-      "startMs": 22505,
-      "endMs": 22761,
+      "startMs": 20343,
+      "endMs": 20565,
       "scene": 4
     },
     {
       "text": "How",
-      "startMs": 23034,
-      "endMs": 23268,
+      "startMs": 20837,
+      "endMs": 21042,
       "scene": 5
     },
     {
       "text": "would",
-      "startMs": 23281,
-      "endMs": 23631,
+      "startMs": 21053,
+      "endMs": 21361,
       "scene": 5
     },
     {
       "text": "you",
-      "startMs": 23650,
-      "endMs": 23884,
+      "startMs": 21377,
+      "endMs": 21582,
       "scene": 5
     },
     {
       "text": "check",
-      "startMs": 23896,
-      "endMs": 24247,
+      "startMs": 21593,
+      "endMs": 21901,
       "scene": 5
     },
     {
       "text": "all",
-      "startMs": 24265,
-      "endMs": 24499,
+      "startMs": 21917,
+      "endMs": 22122,
       "scene": 5
     },
     {
       "text": "three?",
-      "startMs": 24512,
-      "endMs": 24862,
+      "startMs": 22133,
+      "endMs": 22441,
       "scene": 5
     },
     {
       "text": "Think.",
-      "startMs": 25065,
-      "endMs": 25416,
+      "startMs": 22619,
+      "endMs": 22927,
       "scene": 5
     },
     {
       "text": "Three.",
-      "startMs": 25619,
-      "endMs": 25970,
+      "startMs": 23106,
+      "endMs": 23414,
       "scene": 5
     },
     {
       "text": "Two.",
-      "startMs": 26173,
-      "endMs": 26407,
+      "startMs": 23592,
+      "endMs": 23797,
       "scene": 5
     },
     {
       "text": "One.",
-      "startMs": 26604,
-      "endMs": 26838,
+      "startMs": 23970,
+      "endMs": 24175,
       "scene": 5
     },
     {
       "text": "Brute",
-      "startMs": 27110,
-      "endMs": 27465,
+      "startMs": 24446,
+      "endMs": 24788,
       "scene": 6
     },
     {
       "text": "force:",
-      "startMs": 27484,
-      "endMs": 27839,
+      "startMs": 24806,
+      "endMs": 25148,
       "scene": 6
     },
     {
       "text": "take",
-      "startMs": 28044,
-      "endMs": 28340,
+      "startMs": 25346,
+      "endMs": 25631,
       "scene": 6
     },
     {
       "text": "every",
-      "startMs": 28356,
-      "endMs": 28710,
+      "startMs": 25646,
+      "endMs": 25988,
       "scene": 6
     },
     {
       "text": "row,",
-      "startMs": 28729,
-      "endMs": 28966,
+      "startMs": 26006,
+      "endMs": 26234,
       "scene": 6
     },
     {
       "text": "every",
-      "startMs": 29165,
-      "endMs": 29520,
+      "startMs": 26426,
+      "endMs": 26768,
       "scene": 6
     },
     {
       "text": "column",
-      "startMs": 29538,
-      "endMs": 29953,
+      "startMs": 26786,
+      "endMs": 27185,
       "scene": 6
     },
     {
       "text": "and",
-      "startMs": 29974,
-      "endMs": 30211,
+      "startMs": 27206,
+      "endMs": 27434,
       "scene": 6
     },
     {
       "text": "every",
-      "startMs": 30223,
-      "endMs": 30578,
+      "startMs": 27446,
+      "endMs": 27788,
       "scene": 6
     },
     {
       "text": "box,",
-      "startMs": 30597,
-      "endMs": 30833,
+      "startMs": 27806,
+      "endMs": 28034,
       "scene": 6
     },
     {
       "text": "and",
-      "startMs": 31033,
-      "endMs": 31269,
+      "startMs": 28226,
+      "endMs": 28454,
       "scene": 6
     },
     {
       "text": "look",
-      "startMs": 31282,
-      "endMs": 31577,
+      "startMs": 28466,
+      "endMs": 28751,
       "scene": 6
     },
     {
       "text": "for",
-      "startMs": 31593,
-      "endMs": 31830,
+      "startMs": 28766,
+      "endMs": 28994,
       "scene": 6
     },
     {
       "text": "a",
-      "startMs": 31842,
-      "endMs": 31960,
+      "startMs": 29006,
+      "endMs": 29120,
       "scene": 6
     },
     {
       "text": "repeat",
-      "startMs": 31967,
-      "endMs": 32381,
+      "startMs": 29126,
+      "endMs": 29525,
       "scene": 6
     },
     {
       "text": "in",
-      "startMs": 32402,
-      "endMs": 32580,
+      "startMs": 29546,
+      "endMs": 29717,
       "scene": 6
     },
     {
       "text": "each.",
-      "startMs": 32589,
-      "endMs": 32885,
+      "startMs": 29726,
+      "endMs": 30011,
       "scene": 6
     },
     {
       "text": "It",
-      "startMs": 33160,
-      "endMs": 33322,
+      "startMs": 30286,
+      "endMs": 30455,
       "scene": 7
     },
     {
       "text": "works,",
-      "startMs": 33330,
-      "endMs": 33653,
+      "startMs": 30464,
+      "endMs": 30803,
       "scene": 7
     },
     {
       "text": "and",
-      "startMs": 33840,
-      "endMs": 34055,
+      "startMs": 30998,
+      "endMs": 31224,
       "scene": 7
     },
     {
       "text": "the",
-      "startMs": 34067,
-      "endMs": 34282,
+      "startMs": 31236,
+      "endMs": 31461,
       "scene": 7
     },
     {
       "text": "board",
-      "startMs": 34293,
-      "endMs": 34616,
+      "startMs": 31473,
+      "endMs": 31812,
       "scene": 7
     },
     {
       "text": "is",
-      "startMs": 34633,
-      "endMs": 34795,
+      "startMs": 31829,
+      "endMs": 31998,
       "scene": 7
     },
     {
       "text": "tiny.",
-      "startMs": 34803,
-      "endMs": 35072,
+      "startMs": 32007,
+      "endMs": 32289,
       "scene": 7
     },
     {
       "text": "But",
-      "startMs": 35256,
-      "endMs": 35472,
+      "startMs": 32482,
+      "endMs": 32708,
       "scene": 7
     },
     {
       "text": "every",
-      "startMs": 35483,
-      "endMs": 35806,
+      "startMs": 32719,
+      "endMs": 33058,
       "scene": 7
     },
     {
       "text": "cell",
-      "startMs": 35823,
-      "endMs": 36092,
+      "startMs": 33076,
+      "endMs": 33357,
       "scene": 7
     },
     {
       "text": "gets",
-      "startMs": 36106,
-      "endMs": 36375,
+      "startMs": 33372,
+      "endMs": 33654,
       "scene": 7
     },
     {
       "text": "read",
-      "startMs": 36389,
-      "endMs": 36658,
+      "startMs": 33669,
+      "endMs": 33951,
       "scene": 7
     },
     {
       "text": "three",
-      "startMs": 36672,
-      "endMs": 36995,
+      "startMs": 33966,
+      "endMs": 34304,
       "scene": 7
     },
     {
       "text": "times.",
-      "startMs": 37012,
-      "endMs": 37335,
+      "startMs": 34322,
+      "endMs": 34660,
       "scene": 7
     },
     {
       "text": "Better:",
-      "startMs": 37612,
-      "endMs": 37983,
+      "startMs": 34938,
+      "endMs": 35341,
       "scene": 8
     },
     {
       "text": "a",
-      "startMs": 38170,
-      "endMs": 38276,
+      "startMs": 35544,
+      "endMs": 35660,
       "scene": 8
     },
     {
       "text": "set.",
-      "startMs": 38282,
-      "endMs": 38494,
+      "startMs": 35666,
+      "endMs": 35896,
       "scene": 8
     },
     {
       "text": "It",
-      "startMs": 38673,
-      "endMs": 38832,
+      "startMs": 36090,
+      "endMs": 36263,
       "scene": 8
     },
     {
       "text": "remembers",
-      "startMs": 38840,
-      "endMs": 39371,
+      "startMs": 36272,
+      "endMs": 36849,
       "scene": 8
     },
     {
       "text": "what",
-      "startMs": 39398,
-      "endMs": 39664,
+      "startMs": 36879,
+      "endMs": 37167,
       "scene": 8
     },
     {
       "text": "it",
-      "startMs": 39678,
-      "endMs": 39837,
+      "startMs": 37182,
+      "endMs": 37355,
       "scene": 8
     },
     {
       "text": "has",
-      "startMs": 39845,
-      "endMs": 40057,
+      "startMs": 37364,
+      "endMs": 37595,
       "scene": 8
     },
     {
       "text": "seen",
-      "startMs": 40068,
-      "endMs": 40333,
+      "startMs": 37607,
+      "endMs": 37895,
       "scene": 8
     },
     {
       "text": "and",
-      "startMs": 40347,
-      "endMs": 40560,
+      "startMs": 37910,
+      "endMs": 38141,
       "scene": 8
     },
     {
       "text": "checks",
-      "startMs": 40571,
-      "endMs": 40942,
+      "startMs": 38153,
+      "endMs": 38556,
       "scene": 8
     },
     {
       "text": "in",
-      "startMs": 40961,
-      "endMs": 41120,
+      "startMs": 38577,
+      "endMs": 38750,
       "scene": 8
     },
     {
       "text": "one",
-      "startMs": 41129,
-      "endMs": 41341,
+      "startMs": 38759,
+      "endMs": 38990,
       "scene": 8
     },
     {
       "text": "look.",
-      "startMs": 41352,
-      "endMs": 41617,
+      "startMs": 39002,
+      "endMs": 39290,
       "scene": 8
     },
     {
       "text": "Give",
-      "startMs": 41891,
-      "endMs": 42184,
+      "startMs": 39565,
+      "endMs": 39902,
       "scene": 9
     },
     {
       "text": "each",
-      "startMs": 42199,
-      "endMs": 42492,
+      "startMs": 39919,
+      "endMs": 40256,
       "scene": 9
     },
     {
       "text": "digit",
-      "startMs": 42507,
-      "endMs": 42859,
+      "startMs": 40274,
+      "endMs": 40677,
       "scene": 9
     },
     {
       "text": "three",
-      "startMs": 42877,
-      "endMs": 43228,
+      "startMs": 40698,
+      "endMs": 41102,
       "scene": 9
     },
     {
       "text": "tags:",
-      "startMs": 43247,
-      "endMs": 43539,
+      "startMs": 41123,
+      "endMs": 41460,
       "scene": 9
     },
     {
       "text": "its",
-      "startMs": 43740,
-      "endMs": 43974,
+      "startMs": 41690,
+      "endMs": 41959,
       "scene": 9
     },
     {
       "text": "row,",
-      "startMs": 43986,
-      "endMs": 44220,
+      "startMs": 41973,
+      "endMs": 42242,
       "scene": 9
     },
     {
       "text": "its",
-      "startMs": 44418,
-      "endMs": 44652,
+      "startMs": 42469,
+      "endMs": 42738,
       "scene": 9
     },
     {
       "text": "column",
-      "startMs": 44664,
-      "endMs": 45074,
+      "startMs": 42752,
+      "endMs": 43223,
       "scene": 9
     },
     {
       "text": "and",
-      "startMs": 45095,
-      "endMs": 45329,
+      "startMs": 43248,
+      "endMs": 43517,
       "scene": 9
     },
     {
       "text": "its",
-      "startMs": 45342,
-      "endMs": 45576,
+      "startMs": 43531,
+      "endMs": 43800,
       "scene": 9
     },
     {
       "text": "box.",
-      "startMs": 45588,
-      "endMs": 45822,
+      "startMs": 43814,
+      "endMs": 44084,
       "scene": 9
     },
     {
       "text": "A",
-      "startMs": 46020,
-      "endMs": 46137,
+      "startMs": 44310,
+      "endMs": 44445,
       "scene": 9
     },
     {
       "text": "repeated",
-      "startMs": 46143,
-      "endMs": 46670,
+      "startMs": 44452,
+      "endMs": 45057,
       "scene": 9
     },
     {
       "text": "tag",
-      "startMs": 46697,
-      "endMs": 46931,
+      "startMs": 45089,
+      "endMs": 45358,
       "scene": 9
     },
     {
       "text": "means",
-      "startMs": 46944,
-      "endMs": 47295,
+      "startMs": 45372,
+      "endMs": 45776,
       "scene": 9
     },
     {
       "text": "a",
-      "startMs": 47313,
-      "endMs": 47431,
+      "startMs": 45797,
+      "endMs": 45932,
       "scene": 9
     },
     {
       "text": "broken",
-      "startMs": 47437,
-      "endMs": 47846,
+      "startMs": 45939,
+      "endMs": 46410,
       "scene": 9
     },
     {
       "text": "board.",
-      "startMs": 47868,
-      "endMs": 48219,
+      "startMs": 46435,
+      "endMs": 46838,
       "scene": 9
     },
     {
       "text": "The",
-      "startMs": 48498,
-      "endMs": 48737,
+      "startMs": 47120,
+      "endMs": 47347,
       "scene": 10
     },
     {
       "text": "code.",
-      "startMs": 48750,
-      "endMs": 49049,
+      "startMs": 47359,
+      "endMs": 47643,
       "scene": 10
     },
     {
       "text": "Visit",
-      "startMs": 49253,
-      "endMs": 49612,
+      "startMs": 47837,
+      "endMs": 48178,
       "scene": 10
     },
     {
       "text": "each",
-      "startMs": 49631,
-      "endMs": 49930,
+      "startMs": 48196,
+      "endMs": 48479,
       "scene": 10
     },
     {
       "text": "filled",
-      "startMs": 49946,
-      "endMs": 50364,
+      "startMs": 48494,
+      "endMs": 48892,
       "scene": 10
     },
     {
       "text": "cell.",
-      "startMs": 50386,
-      "endMs": 50685,
+      "startMs": 48913,
+      "endMs": 49197,
       "scene": 10
     },
     {
       "text": "Make",
-      "startMs": 50890,
-      "endMs": 51189,
+      "startMs": 49391,
+      "endMs": 49675,
       "scene": 10
     },
     {
       "text": "its",
-      "startMs": 51205,
-      "endMs": 51444,
+      "startMs": 49690,
+      "endMs": 49917,
       "scene": 10
     },
     {
       "text": "three",
-      "startMs": 51457,
-      "endMs": 51815,
+      "startMs": 49929,
+      "endMs": 50270,
       "scene": 10
     },
     {
       "text": "tags.",
-      "startMs": 51834,
-      "endMs": 52133,
+      "startMs": 50288,
+      "endMs": 50572,
       "scene": 10
     },
     {
       "text": "Seen",
-      "startMs": 52338,
-      "endMs": 52637,
+      "startMs": 50766,
+      "endMs": 51050,
       "scene": 10
     },
     {
       "text": "one",
-      "startMs": 52653,
-      "endMs": 52892,
+      "startMs": 51065,
+      "endMs": 51292,
       "scene": 10
     },
     {
       "text": "already?",
-      "startMs": 52904,
-      "endMs": 53383,
+      "startMs": 51304,
+      "endMs": 51758,
       "scene": 10
     },
     {
       "text": "False.",
-      "startMs": 53597,
-      "endMs": 53956,
+      "startMs": 51961,
+      "endMs": 52302,
       "scene": 10
     },
     {
       "text": "Otherwise",
-      "startMs": 54164,
-      "endMs": 54762,
+      "startMs": 52499,
+      "endMs": 53067,
       "scene": 10
     },
     {
       "text": "save",
-      "startMs": 54793,
-      "endMs": 55092,
+      "startMs": 53097,
+      "endMs": 53381,
       "scene": 10
     },
     {
       "text": "them.",
-      "startMs": 55108,
-      "endMs": 55407,
+      "startMs": 53396,
+      "endMs": 53680,
       "scene": 10
     },
     {
       "text": "Finished?",
-      "startMs": 55612,
-      "endMs": 56150,
+      "startMs": 53874,
+      "endMs": 54385,
       "scene": 10
     },
     {
       "text": "True.",
-      "startMs": 56367,
-      "endMs": 56666,
+      "startMs": 54592,
+      "endMs": 54876,
       "scene": 10
     },
     {
       "text": "Dry",
-      "startMs": 56942,
-      "endMs": 57178,
+      "startMs": 55150,
+      "endMs": 55394,
       "scene": 11
     },
     {
       "text": "run.",
-      "startMs": 57191,
-      "endMs": 57427,
+      "startMs": 55407,
+      "endMs": 55651,
       "scene": 11
     },
     {
       "text": "First,",
-      "startMs": 57626,
-      "endMs": 57981,
+      "startMs": 55857,
+      "endMs": 56222,
       "scene": 11
     },
     {
       "text": "a",
-      "startMs": 58186,
-      "endMs": 58304,
+      "startMs": 56434,
+      "endMs": 56556,
       "scene": 11
     },
     {
       "text": "five.",
-      "startMs": 58310,
-      "endMs": 58606,
+      "startMs": 56563,
+      "endMs": 56868,
       "scene": 11
     },
     {
       "text": "Three",
-      "startMs": 58808,
-      "endMs": 59163,
+      "startMs": 57076,
+      "endMs": 57442,
       "scene": 11
     },
     {
       "text": "new",
-      "startMs": 59181,
-      "endMs": 59418,
+      "startMs": 57461,
+      "endMs": 57705,
       "scene": 11
     },
     {
       "text": "tags,",
-      "startMs": 59430,
-      "endMs": 59726,
+      "startMs": 57718,
+      "endMs": 58023,
       "scene": 11
     },
     {
       "text": "so",
-      "startMs": 59928,
-      "endMs": 60105,
+      "startMs": 58232,
+      "endMs": 58415,
       "scene": 11
     },
     {
       "text": "save",
-      "startMs": 60115,
-      "endMs": 60410,
+      "startMs": 58424,
+      "endMs": 58729,
       "scene": 11
     },
     {
       "text": "them.",
-      "startMs": 60426,
-      "endMs": 60721,
+      "startMs": 58745,
+      "endMs": 59050,
       "scene": 11
     },
     {
       "text": "Next,",
-      "startMs": 60997,
-      "endMs": 61351,
+      "startMs": 59326,
+      "endMs": 59652,
       "scene": 12
     },
     {
       "text": "a",
-      "startMs": 61593,
-      "endMs": 61734,
+      "startMs": 59875,
+      "endMs": 60006,
       "scene": 12
     },
     {
       "text": "seven.",
-      "startMs": 61742,
-      "endMs": 62167,
+      "startMs": 60013,
+      "endMs": 60404,
       "scene": 12
     },
     {
       "text": "Also",
-      "startMs": 62413,
-      "endMs": 62767,
+      "startMs": 60630,
+      "endMs": 60956,
       "scene": 12
     },
     {
       "text": "new.",
-      "startMs": 62785,
-      "endMs": 63068,
+      "startMs": 60973,
+      "endMs": 61234,
       "scene": 12
     },
     {
       "text": "Save.",
-      "startMs": 63307,
-      "endMs": 63661,
+      "startMs": 61454,
+      "endMs": 61780,
       "scene": 12
     },
     {
       "text": "Later,",
-      "startMs": 63940,
-      "endMs": 64262,
+      "startMs": 62057,
+      "endMs": 62420,
       "scene": 13
     },
     {
       "text": "another",
-      "startMs": 64449,
-      "endMs": 64878,
+      "startMs": 62631,
+      "endMs": 63115,
       "scene": 13
     },
     {
       "text": "seven.",
-      "startMs": 64901,
-      "endMs": 65224,
+      "startMs": 63141,
+      "endMs": 63504,
       "scene": 13
     },
     {
       "text": "New",
-      "startMs": 65410,
-      "endMs": 65625,
+      "startMs": 63714,
+      "endMs": 63956,
       "scene": 13
     },
     {
       "text": "row,",
-      "startMs": 65636,
-      "endMs": 65851,
+      "startMs": 63969,
+      "endMs": 64211,
       "scene": 13
     },
     {
       "text": "new",
-      "startMs": 66032,
-      "endMs": 66247,
+      "startMs": 64415,
+      "endMs": 64658,
       "scene": 13
     },
     {
       "text": "column,",
-      "startMs": 66259,
-      "endMs": 66635,
+      "startMs": 64670,
+      "endMs": 65094,
       "scene": 13
     },
     {
       "text": "but",
-      "startMs": 66824,
-      "endMs": 67039,
+      "startMs": 65308,
+      "endMs": 65550,
       "scene": 13
     },
     {
       "text": "its",
-      "startMs": 67051,
-      "endMs": 67265,
+      "startMs": 65563,
+      "endMs": 65805,
       "scene": 13
     },
     {
       "text": "box",
-      "startMs": 67277,
-      "endMs": 67492,
+      "startMs": 65818,
+      "endMs": 66060,
       "scene": 13
     },
     {
       "text": "already",
-      "startMs": 67503,
-      "endMs": 67933,
+      "startMs": 66073,
+      "endMs": 66557,
       "scene": 13
     },
     {
       "text": "has",
-      "startMs": 67956,
-      "endMs": 68170,
+      "startMs": 66583,
+      "endMs": 66825,
       "scene": 13
     },
     {
       "text": "a",
-      "startMs": 68182,
-      "endMs": 68289,
+      "startMs": 66838,
+      "endMs": 66959,
       "scene": 13
     },
     {
       "text": "seven.",
-      "startMs": 68295,
-      "endMs": 68617,
+      "startMs": 66965,
+      "endMs": 67329,
       "scene": 13
     },
     {
       "text": "False!",
-      "startMs": 68804,
-      "endMs": 69126,
+      "startMs": 67539,
+      "endMs": 67902,
       "scene": 13
     },
     {
       "text": "Brute",
-      "startMs": 69403,
-      "endMs": 69719,
+      "startMs": 68181,
+      "endMs": 68499,
       "scene": 14
     },
     {
       "text": "force:",
-      "startMs": 69735,
-      "endMs": 70051,
+      "startMs": 68516,
+      "endMs": 68833,
       "scene": 14
     },
     {
       "text": "two",
-      "startMs": 70234,
-      "endMs": 70444,
+      "startMs": 69017,
+      "endMs": 69229,
       "scene": 14
     },
     {
       "text": "hundred",
-      "startMs": 70455,
-      "endMs": 70876,
+      "startMs": 69240,
+      "endMs": 69663,
       "scene": 14
     },
     {
       "text": "forty",
-      "startMs": 70898,
-      "endMs": 71214,
+      "startMs": 69686,
+      "endMs": 70003,
       "scene": 14
     },
     {
       "text": "three",
-      "startMs": 71230,
-      "endMs": 71546,
+      "startMs": 70020,
+      "endMs": 70337,
       "scene": 14
     },
     {
       "text": "reads.",
-      "startMs": 71562,
-      "endMs": 71878,
+      "startMs": 70354,
+      "endMs": 70672,
       "scene": 14
     },
     {
       "text": "Tags:",
-      "startMs": 72061,
-      "endMs": 72324,
+      "startMs": 70855,
+      "endMs": 71120,
       "scene": 14
     },
     {
       "text": "eighty",
-      "startMs": 72503,
-      "endMs": 72872,
+      "startMs": 71301,
+      "endMs": 71672,
       "scene": 14
     },
     {
       "text": "one",
-      "startMs": 72891,
-      "endMs": 73101,
+      "startMs": 71691,
+      "endMs": 71903,
       "scene": 14
     },
     {
       "text": "at",
-      "startMs": 73112,
-      "endMs": 73270,
+      "startMs": 71914,
+      "endMs": 72073,
       "scene": 14
     },
     {
       "text": "most.",
-      "startMs": 73279,
-      "endMs": 73541,
+      "startMs": 72081,
+      "endMs": 72346,
       "scene": 14
     },
     {
       "text": "The",
-      "startMs": 73721,
-      "endMs": 73932,
+      "startMs": 72527,
+      "endMs": 72738,
       "scene": 14
     },
     {
       "text": "price",
-      "startMs": 73943,
-      "endMs": 74258,
+      "startMs": 72750,
+      "endMs": 73067,
       "scene": 14
     },
     {
       "text": "is",
-      "startMs": 74275,
-      "endMs": 74433,
+      "startMs": 73084,
+      "endMs": 73243,
       "scene": 14
     },
     {
       "text": "remembering",
-      "startMs": 74441,
-      "endMs": 75072,
+      "startMs": 73251,
+      "endMs": 73886,
       "scene": 14
     },
     {
       "text": "them.",
-      "startMs": 75105,
-      "endMs": 75368,
+      "startMs": 73920,
+      "endMs": 74184,
       "scene": 14
     },
     {
       "text": "Say",
-      "startMs": 75642,
-      "endMs": 75900,
+      "startMs": 74458,
+      "endMs": 74697,
       "scene": 15
     },
     {
       "text": "this:",
-      "startMs": 75914,
-      "endMs": 76237,
+      "startMs": 74710,
+      "endMs": 75008,
       "scene": 15
     },
     {
       "text": "I",
-      "startMs": 76457,
-      "endMs": 76586,
+      "startMs": 75213,
+      "endMs": 75332,
       "scene": 15
     },
     {
       "text": "tag",
-      "startMs": 76593,
-      "endMs": 76851,
+      "startMs": 75338,
+      "endMs": 75577,
       "scene": 15
     },
     {
       "text": "each",
-      "startMs": 76865,
-      "endMs": 77188,
+      "startMs": 75590,
+      "endMs": 75889,
       "scene": 15
     },
     {
       "text": "digit",
-      "startMs": 77204,
-      "endMs": 77592,
+      "startMs": 75904,
+      "endMs": 76263,
       "scene": 15
     },
     {
       "text": "with",
-      "startMs": 77612,
-      "endMs": 77935,
+      "startMs": 76282,
+      "endMs": 76580,
       "scene": 15
     },
     {
       "text": "its",
-      "startMs": 77952,
-      "endMs": 78210,
+      "startMs": 76596,
+      "endMs": 76835,
       "scene": 15
     },
     {
       "text": "row,",
-      "startMs": 78223,
-      "endMs": 78482,
+      "startMs": 76848,
+      "endMs": 77087,
       "scene": 15
     },
     {
       "text": "column",
-      "startMs": 78699,
-      "endMs": 79151,
+      "startMs": 77288,
+      "endMs": 77706,
       "scene": 15
     },
     {
       "text": "and",
-      "startMs": 79174,
-      "endMs": 79433,
+      "startMs": 77728,
+      "endMs": 77967,
       "scene": 15
     },
     {
       "text": "box,",
-      "startMs": 79446,
-      "endMs": 79704,
+      "startMs": 77980,
+      "endMs": 78219,
       "scene": 15
     },
     {
       "text": "and",
-      "startMs": 79922,
-      "endMs": 80180,
+      "startMs": 78420,
+      "endMs": 78659,
       "scene": 15
     },
     {
       "text": "a",
-      "startMs": 80193,
-      "endMs": 80322,
+      "startMs": 78671,
+      "endMs": 78791,
       "scene": 15
     },
     {
       "text": "repeated",
-      "startMs": 80329,
-      "endMs": 80910,
+      "startMs": 78797,
+      "endMs": 79335,
       "scene": 15
     },
     {
       "text": "tag",
-      "startMs": 80941,
-      "endMs": 81199,
+      "startMs": 79363,
+      "endMs": 79602,
       "scene": 15
     },
     {
       "text": "means",
-      "startMs": 81212,
-      "endMs": 81599,
+      "startMs": 79615,
+      "endMs": 79973,
       "scene": 15
     },
     {
       "text": "the",
-      "startMs": 81620,
-      "endMs": 81878,
+      "startMs": 79992,
+      "endMs": 80231,
       "scene": 15
     },
     {
       "text": "board",
-      "startMs": 81891,
-      "endMs": 82279,
+      "startMs": 80243,
+      "endMs": 80602,
       "scene": 15
     },
     {
       "text": "is",
-      "startMs": 82299,
-      "endMs": 82493,
+      "startMs": 80621,
+      "endMs": 80800,
       "scene": 15
     },
     {
       "text": "invalid.",
-      "startMs": 82503,
-      "endMs": 83019,
+      "startMs": 80809,
+      "endMs": 81287,
       "scene": 15
     },
     {
       "text": "Question",
-      "startMs": 83306,
-      "endMs": 83719,
+      "startMs": 81573,
+      "endMs": 81983,
       "scene": 16
     },
     {
       "text": "ten",
-      "startMs": 83741,
-      "endMs": 83925,
+      "startMs": 82005,
+      "endMs": 82187,
       "scene": 16
     },
     {
       "text": "done.",
-      "startMs": 83934,
-      "endMs": 84164,
+      "startMs": 82197,
+      "endMs": 82425,
       "scene": 16
     },
     {
       "text": "Comment",
-      "startMs": 84321,
-      "endMs": 84688,
+      "startMs": 82581,
+      "endMs": 82946,
       "scene": 16
     },
     {
       "text": "SUDOKU",
-      "startMs": 84707,
-      "endMs": 85028,
+      "startMs": 82965,
+      "endMs": 83284,
       "scene": 16
     },
     {
       "text": "for",
-      "startMs": 85045,
-      "endMs": 85229,
+      "startMs": 83301,
+      "endMs": 83484,
       "scene": 16
     },
     {
       "text": "the",
-      "startMs": 85238,
-      "endMs": 85422,
+      "startMs": 83493,
+      "endMs": 83676,
       "scene": 16
     },
     {
       "text": "notes.",
-      "startMs": 85432,
-      "endMs": 85707,
+      "startMs": 83685,
+      "endMs": 83959,
       "scene": 16
     },
     {
       "text": "And",
-      "startMs": 85866,
-      "endMs": 86050,
+      "startMs": 84117,
+      "endMs": 84300,
       "scene": 16
     },
     {
       "text": "like,",
-      "startMs": 86059,
-      "endMs": 86289,
+      "startMs": 84310,
+      "endMs": 84538,
       "scene": 16
     },
     {
       "text": "share",
-      "startMs": 86446,
-      "endMs": 86721,
+      "startMs": 84694,
+      "endMs": 84967,
       "scene": 16
     },
     {
       "text": "it",
-      "startMs": 86736,
-      "endMs": 86873,
+      "startMs": 84982,
+      "endMs": 85119,
       "scene": 16
     },
     {
       "text": "with",
-      "startMs": 86881,
-      "endMs": 87110,
+      "startMs": 85126,
+      "endMs": 85354,
       "scene": 16
     },
     {
       "text": "your",
-      "startMs": 87122,
-      "endMs": 87352,
+      "startMs": 85366,
+      "endMs": 85594,
       "scene": 16
     },
     {
       "text": "placement",
-      "startMs": 87364,
-      "endMs": 87822,
+      "startMs": 85606,
+      "endMs": 86062,
       "scene": 16
     },
     {
       "text": "friend,",
-      "startMs": 87847,
-      "endMs": 88168,
+      "startMs": 86086,
+      "endMs": 86405,
       "scene": 16
     },
     {
       "text": "and",
-      "startMs": 88330,
-      "endMs": 88513,
+      "startMs": 86566,
+      "endMs": 86749,
       "scene": 16
     },
     {
       "text": "follow",
-      "startMs": 88523,
-      "endMs": 88844,
+      "startMs": 86758,
+      "endMs": 87078,
       "scene": 16
     },
     {
       "text": "for",
-      "startMs": 88861,
-      "endMs": 89045,
+      "startMs": 87095,
+      "endMs": 87277,
       "scene": 16
     },
     {
       "text": "more",
-      "startMs": 89054,
-      "endMs": 89284,
+      "startMs": 87287,
+      "endMs": 87515,
       "scene": 16
     },
     {
       "text": "questions.",
-      "startMs": 89296,
-      "endMs": 89755,
+      "startMs": 87527,
+      "endMs": 87983,
       "scene": 16
     }
   ]
