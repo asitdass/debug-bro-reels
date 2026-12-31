@@ -183,5 +183,14 @@
     "delivered": "instagram",
     "mediaId": "18141306955781168",
     "permalink": "https://www.instagram.com/reel/DhjxxMNhO8I/"
+  },
+  {
+    "slug": "dsa101-11-longest-consecutive-sequence",
+    "topic": "LeetCode 128 Longest Consecutive Sequence: a hash set and walking only from the front of each run",
+    "pillar": "interview",
+    "title": "Longest Consecutive Sequence: start only at the front",
+    "postedAt": "2026-12-31T00:21:05.181Z",
+    "kind": "reel",
+    "delivered": "telegram"
   }
 ]
