@@ -1,20 +1,38 @@
 # Debug Bro reels
 
-Hands-off pipeline for **@debug_bro**: every evening it writes, voices, animates and posts a 35–55 s Hinglish
-system-design reel, then posts a carousel cheat-sheet twice a week and tracks what's working.
+An automated studio for [@debug_bro](https://www.instagram.com/debug_bro/). It is scheduled to make one Hinglish coding-interview reel a day, check it, and send it to my phone. Nothing reaches Instagram until I tap **Post it**.
 
-```
- GitHub Actions (cron, free)
- ├─ 1. Claude Code (/make-episode, your Pro plan)  picks topic → researches → episodes/<slug>/episode.json
- ├─ 2. pipeline/tts.py                             Hindi voice + word timings   (edge-tts, free)
- ├─ 3. Remotion                                    animated 1080×1920 MP4 + cover + carousel slides
- ├─ 4. Telegram bot                                video on your phone: [Post it] [Skip]   (optional)
- ├─ 5. Instagram Graph API (direct upload)         posts the Reel                         (free)
- └─ 6. pipeline/metrics.mjs                        sends-per-reach per pillar → feeds step 1
+![Three frames from a finished reel about Valid Sudoku](docs/reel-frames.jpg)
+
+## How a reel gets made
+
+```mermaid
+flowchart LR
+  A[Plan] --> B[Learn] --> C[Write] --> D[Test] --> E[Render] --> F[Approve] --> G[Post]
+  G -. results .-> B
 ```
 
-Cost: ₹0 beyond Claude Pro. Remotion is free for individuals; edge-tts, R2 (10 GB), Telegram, the Instagram API
-and GitHub Actions (public repo, or ~1,000 min/month private) are free.
+| Step | What happens |
+| --- | --- |
+| **Plan** | Checks whether today's reel is done, then takes the next question from a fixed list of 150 |
+| **Learn** | Pulls the last reel's Instagram numbers and saves what the next script should fix |
+| **Write** | Claude writes the script and notes as JSON, which must pass a validator |
+| **Test** | Compiles and runs the solution in Python, Java, C++ and JavaScript, in a job with no secrets |
+| **Render** | Makes the voice and word timings, reviews key frames, then draws the video with Remotion |
+| **Approve** | The reel arrives on Telegram with two buttons: Post it or Skip |
+| **Post** | Uploads to Instagram and logs it, so the same reel is never posted twice |
+
+## When something goes wrong
+
+- **A scheduled run starts late:** two backup runs follow, and only one reel gets through each day.
+- **A reel was written but never sent:** the next run delivers it instead of writing another.
+- **The solution has a bug:** it fails the test step and nothing is sent.
+- **The question can't be drawn accurately:** the run stops and alerts me. Valid Sudoku was blocked this way until I added a 9 by 9 grid.
+
+## Two series
+
+- **DSA-101** (`dsa-schedule.yml`) is the current one, described above.
+- **System design** (`daily-reel.yml`) came first. Its schedule is paused and it runs only by hand. The setup below was written for it, and most of it applies to both.
 
 ## 1. Run it on your laptop first (10 minutes)
 
@@ -67,9 +85,9 @@ Test with Actions → Daily reel → Run workflow (untick "Publish" for a dry ru
 ## Schedules (IST)
 | When | Workflow | What |
 | --- | --- | --- |
-| Daily 18:15 | `daily-reel.yml` | write → voice → render → Telegram → post ~19:00 |
-| Daily 07:30 | `carousel-and-metrics.yml` | pull Insights → `data/metrics.json` |
-| Wed + Sat 12:00 | `carousel-and-metrics.yml` | carousel cheat-sheet of the latest reel |
+| Daily 00:17, with backups at 02:17 and 05:17 | `dsa-schedule.yml` | the DSA-101 pipeline above |
+| By hand | `daily-reel.yml` | system-design reel |
+| By hand | `carousel-and-metrics.yml` | Insights and carousel cheat-sheet |
 
 ## Changing things
 - **Voice**: `EDGE_VOICE=hi-IN-SwaraNeural` (female) or `TTS_ENGINE=sarvam` (better Hinglish, free trial credits).
