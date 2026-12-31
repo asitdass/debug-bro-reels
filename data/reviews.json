@@ -3848,6 +3848,38 @@
     {
       "slug": "dsa101-10-valid-sudoku",
       "notPosted": true
+    },
+    {
+      "slug": "dsa101-08-encode-and-decode-strings",
+      "readAt": "2026-12-31T00:10:16.636Z",
+      "numbers": "API read 31 Dec 00:10, 20 h (under 24 h, early): 126 views, 85 viewers, reach 107, 97% non-followers, 0 likes, 0 comments, 1 save, 0 shares (0.79% of views), 0 follows, skip rate 67%, avg watch 10.9 s of 102.6 s (10.6%). Original audio. Earlier dsa101-07 (settled, 449 h): 1156 views, 5 saves, 0 shares (0.43%), skip 52.9%, avg watch 15.6 s of 118.6 s (13.1%). dsa101-06: skip 55.6%, avg watch 16.7 s (13.6%).",
+      "worked": [
+        "97% of viewers are non-followers, so it is shown outside the followers (early)",
+        "Lesson is 102.6 s, 16 s shorter than dsa101-07 (118.6 s) and under the 110 s cap"
+      ],
+      "failed": [
+        "Skip rate 67% is the highest of any DSA-101 reel (01: 64.6%, 02: 65.5%, 07: 52.9%): the opening (Join with a hash, split it back. Wrong answer. Why?) did not hold people, even with a failing example on frame 0 (hypothesis, one reel)",
+        "Avg watch 10.9 s (10.6% of length) is below 05, 06 and 07 (13.1-13.6%): the shorter lesson did not raise the share watched",
+        "126 views at 20 h against 1156 for dsa101-07: far less reach (107 vs 1013); 0 likes, 0 comments, 0 follows",
+        "The end card still stacks asks, so one-end-ask remains untested"
+      ],
+      "fixes": [
+        {
+          "id": "one-end-ask",
+          "change": "End on one ask only: comment the keyword for the notes PDF, spoken and in the caption, with no like, save, share or follow ask",
+          "metric": "comments"
+        },
+        {
+          "id": "first-line-stakes",
+          "change": "Open with a spoken first line that names the stake or a surprising claim in plain Hinglish (not the technical terms join/split), so a stranger gets the point in under 2 s",
+          "metric": "skipRate"
+        },
+        {
+          "id": "follow-reason",
+          "change": "Keep naming the next question",
+          "metric": "follows"
+        }
+      ]
     }
   ]
 }
