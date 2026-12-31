@@ -1,0 +1,147 @@
+{
+ "title": "Longest Consecutive Sequence: only start at the front",
+ "problem": "You get an unsorted list of whole numbers. Find the length of the longest run of values that follow each other by exactly 1 (like 5, 6, 7), in any order in the list. The solution must run in O(n) time.",
+ "examples": [
+  {
+   "input": "[100, 4, 200, 1, 3, 2]",
+   "output": "4",
+   "why": "1, 2, 3, 4 are all in the list, so the run has length 4."
+  },
+  {
+   "input": "[0, 3, 7, 2, 5, 8, 4, 6, 0, 1]",
+   "output": "9",
+   "why": "0 to 8 are all present; the repeated 0 counts once."
+  },
+  {
+   "input": "[]",
+   "output": "0",
+   "why": "An empty list has no run."
+  }
+ ],
+ "analogy": "Imagine students standing in random places, each holding a roll number. To find the longest block of consecutive roll numbers, you do not ask everyone to count. You ask only the student whose previous number is missing, the front of a block, to walk forward. Everyone in the middle stays quiet.",
+ "brute": {
+  "explain": "For every number, keep asking whether the next number is in the list, and count how far you get. Each question scans the whole list, so a long run makes it very slow.",
+  "time": "O(n^3) worst case",
+  "space": "O(1)",
+  "code": "class Solution:\n    def longestConsecutive(self, a):\n        best = 0\n        for x in a:\n            y = x\n            while y + 1 in a:        # a list: every check scans it\n                y += 1\n            best = max(best, y - x + 1)\n        return best"
+ },
+ "insight": [
+  "Sorting would work, but it costs O(n log n), and the problem asks for O(n).",
+  "A hash set answers \"is this number here?\" in constant time on average, so walking up a run costs one cheap check per step.",
+  "The waste is walking the same run from every number inside it. Fix: walk only from the front of a run, the number x where x - 1 is not in the set.",
+  "Each run then gets walked exactly once, from its front. Every number is visited as a start check once and inside a walk at most once, so the total work is O(n)."
+ ],
+ "steps": [
+  "Put all numbers in a set. Duplicates vanish.",
+  "Set best to 0.",
+  "For each x in the set, skip it if x - 1 is in the set: it is not a front.",
+  "Otherwise walk up while y + 1 is in the set.",
+  "Update best with the run length y - x + 1.",
+  "Return best."
+ ],
+ "dryRun": {
+  "input": "[10, 5, 12, 6, 11, 40]",
+  "headers": [
+   "x",
+   "x - 1 in set?",
+   "run walked",
+   "best"
+  ],
+  "rows": [
+   [
+    "5",
+    "no, front",
+    "5, 6",
+    "2"
+   ],
+   [
+    "6",
+    "yes, skip",
+    "-",
+    "2"
+   ],
+   [
+    "40",
+    "no, front",
+    "40",
+    "2"
+   ],
+   [
+    "10",
+    "no, front",
+    "10, 11, 12",
+    "3"
+   ],
+   [
+    "11",
+    "yes, skip",
+    "-",
+    "3"
+   ],
+   [
+    "12",
+    "yes, skip",
+    "-",
+    "3"
+   ]
+  ]
+ },
+ "code": {
+  "python": {
+   "code": "class Solution:\n    def longestConsecutive(self, a):\n        s = set(a)                   # instant \"is it here?\" checks\n        best = 0\n        for x in s:\n            if x - 1 not in s:       # x starts a streak\n                y = x\n                while y + 1 in s:    # walk the streak\n                    y += 1\n                best = max(best, y - x + 1)\n        return best",
+   "note": "set(a) removes duplicates and makes every check constant time on average.",
+   "test": "t = Solution()\nassert t.longestConsecutive([100, 4, 200, 1, 3, 2]) == 4\nassert t.longestConsecutive([0, 3, 7, 2, 5, 8, 4, 6, 0, 1]) == 9\nassert t.longestConsecutive([]) == 0\nassert t.longestConsecutive([5]) == 1\nassert t.longestConsecutive([1, 2, 0, 1]) == 3\nassert t.longestConsecutive([-1, -2, -3, 10]) == 3\nassert t.longestConsecutive([9, 1, 4, 7, 3, -1, 0, 5, 8, 6]) == 7\nassert t.longestConsecutive([7, 7, 7]) == 1\nassert t.longestConsecutive(list(range(0, 4000, 2))) == 1\nassert t.longestConsecutive(list(range(3000))) == 3000\n"
+  },
+  "java": {
+   "code": "import java.util.HashSet;\nimport java.util.Set;\n\nclass Solution {\n    public int longestConsecutive(int[] a) {\n        Set<Integer> s = new HashSet<>();\n        for (int x : a) s.add(x);\n        int best = 0;\n        for (int x : s) {\n            if (!s.contains(x - 1)) {      // x starts a streak\n                int y = x;\n                while (s.contains(y + 1)) y++;\n                best = Math.max(best, y - x + 1);\n            }\n        }\n        return best;\n    }\n}",
+   "note": "HashSet.contains is constant time on average.",
+   "test": "public class Main {\n    static void check(int[] a, int want) {\n        if (new Solution().longestConsecutive(a) != want) System.exit(1);\n    }\n    public static void main(String[] args) {\n        check(new int[]{100, 4, 200, 1, 3, 2}, 4);\n        check(new int[]{0, 3, 7, 2, 5, 8, 4, 6, 0, 1}, 9);\n        check(new int[]{}, 0);\n        check(new int[]{5}, 1);\n        check(new int[]{1, 2, 0, 1}, 3);\n        check(new int[]{-1, -2, -3, 10}, 3);\n        check(new int[]{7, 7, 7}, 1);\n    }\n}"
+  },
+  "cpp": {
+   "code": "#include <algorithm>\n#include <unordered_set>\n#include <vector>\nusing namespace std;\n\nclass Solution {\npublic:\n    int longestConsecutive(vector<int>& a) {\n        unordered_set<int> s(a.begin(), a.end());\n        int best = 0;\n        for (int x : s) {\n            if (!s.count(x - 1)) {         // x starts a streak\n                int y = x;\n                while (s.count(y + 1)) y++;\n                best = max(best, y - x + 1);\n            }\n        }\n        return best;\n    }\n};",
+   "note": "unordered_set::count returns 1 when the value is present.",
+   "test": "#include <cstdlib>\nstatic void check(vector<int> a, int want) {\n    Solution s;\n    if (s.longestConsecutive(a) != want) exit(1);\n}\nint main() {\n    check({100, 4, 200, 1, 3, 2}, 4);\n    check({0, 3, 7, 2, 5, 8, 4, 6, 0, 1}, 9);\n    check({}, 0);\n    check({5}, 1);\n    check({1, 2, 0, 1}, 3);\n    check({-1, -2, -3, 10}, 3);\n    check({7, 7, 7}, 1);\n    return 0;\n}"
+  },
+  "javascript": {
+   "code": "function longestConsecutive(a) {\n  const s = new Set(a);\n  let best = 0;\n  for (const x of s) {\n    if (!s.has(x - 1)) {         // x starts a streak\n      let y = x;\n      while (s.has(y + 1)) y++;\n      best = Math.max(best, y - x + 1);\n    }\n  }\n  return best;\n}",
+   "note": "Set.has is constant time on average.",
+   "test": "const check = (a, want) => {\n  if (longestConsecutive(a) !== want) throw new Error(`wrong for ${a}`);\n};\ncheck([100, 4, 200, 1, 3, 2], 4);\ncheck([0, 3, 7, 2, 5, 8, 4, 6, 0, 1], 9);\ncheck([], 0);\ncheck([5], 1);\ncheck([1, 2, 0, 1], 3);\ncheck([-1, -2, -3, 10], 3);\ncheck([7, 7, 7], 1);\n"
+  }
+ },
+ "complexity": {
+  "time": "O(n)",
+  "timeWhy": "Building the set is n steps. Each number is checked once as a start, and walks only run from fronts, so each number is walked at most once.",
+  "space": "O(n)",
+  "spaceWhy": "The set can hold every distinct number."
+ },
+ "mistakes": [
+  "Walking from every number instead of only fronts: a long run is walked again and again, and you are back to O(n^2).",
+  "Looping over the original list with duplicates: a repeated front walks its run twice. Loop over the set.",
+  "Using a list for the lookups: x in list scans everything.",
+  "Forgetting the empty list: the answer is 0.",
+  "Counting duplicates as extra length: [1, 1, 2] has a run of 2, not 3."
+ ],
+ "interview": [
+  "Say first that sorting gives O(n log n) and you want O(n).",
+  "Say the key line: only start counting when x - 1 is missing.",
+  "Explain why it is O(n): each run is walked once, from its front.",
+  "Mention the space price: a set of up to n numbers."
+ ],
+ "practice": [
+  {
+   "name": "Contains Duplicate",
+   "leetcode": 217,
+   "why": "The same set habit: remember what you have seen."
+  },
+  {
+   "name": "Two Sum",
+   "leetcode": 1,
+   "why": "Another problem where instant lookups beat scanning."
+  },
+  {
+   "name": "Valid Sudoku",
+   "leetcode": 36,
+   "why": "Sets again, as a record of what you have met."
+  }
+ ]
+}

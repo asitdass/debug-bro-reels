@@ -1,0 +1,591 @@
+{
+ "slug": "dsa101-11-longest-consecutive-sequence",
+ "number": 17,
+ "series": "DSA-101",
+ "title": "Longest Consecutive Sequence: start only at the front",
+ "topic": "LeetCode 128 Longest Consecutive Sequence: a hash set and walking only from the front of each run",
+ "pillar": "interview",
+ "format": "whiteboard",
+ "style": "dsa2",
+ "dsa": {
+  "n": 11,
+  "leetcode": 128,
+  "name": "Longest Consecutive Sequence",
+  "difficulty": "Medium",
+  "category": "Arrays & Hashing",
+  "companies": [],
+  "hook": "job-life"
+ },
+ "cover": {
+  "art": [
+   "100",
+   "4",
+   "200",
+   "1",
+   "3"
+  ],
+  "note": "longest run?",
+  "pose": "point"
+ },
+ "experiment": {
+  "change": "First spoken line names the stake in plain words (\"Sort this list, and you fail\") instead of technical terms",
+  "why": "Question 8 had the highest skip rate of the series (67%, early) after a technical first line",
+  "metric": "skip-rate"
+ },
+ "hooks": [
+  "Sort this list, and you fail the interview. Here's why.",
+  "Find the longest run in O(n). Sorting is not allowed.",
+  "Most people walk every number. You should skip almost all."
+ ],
+ "learnedFrom": {
+  "slug": "dsa101-08-encode-and-decode-strings",
+  "fix": "first-line-stakes",
+  "how": "Question 8 opened on technical terms (join, split) and had 67% skip; this one opens on a plain stake: sort the list and you fail"
+ },
+ "leadMagnet": {
+  "keyword": "LONGEST",
+  "promise": "the Longest Consecutive Sequence notes PDF with code in 4 languages"
+ },
+ "voice": {
+  "engine": "sarvam",
+  "voiceId": "sunny_en_social",
+  "lang": "en-IN",
+  "fallbackVoiceId": "en-IN-PrabhatNeural",
+  "rate": "+5%"
+ },
+ "caption": "Sort this list, and you fail the interview. Here's why. \ud83d\udc40\n\nWelcome to DSA-101: two interview classics every day.\nQuestion 11: Longest Consecutive Sequence (LeetCode #128)\nA hash set plus walking only from the front of each run finds the longest run in linear time.\n\n\ud83d\udc47 Comment LONGEST for the full notes PDF in Python, Java, C++ and JavaScript.\n\nSave it, share it with your placement friend and follow for more questions.",
+ "hashtags": [
+  "#dsa",
+  "#leetcode",
+  "#codinginterview",
+  "#programming",
+  "#computerscience"
+ ],
+ "keywords": [
+  "longest consecutive sequence",
+  "leetcode 128",
+  "hash set",
+  "dsa 101",
+  "coding interview",
+  "arrays",
+  "consecutive numbers"
+ ],
+ "coverText": "DON'T SORT",
+ "sources": [
+  "https://leetcode.com/problems/longest-consecutive-sequence/"
+ ],
+ "scenes": [
+  {
+   "type": "dsa2",
+   "kind": "hook",
+   "vo": "Sort this list, and you fail the interview. Here's why.",
+   "data": {
+    "lines": [
+     "Sort it?",
+     "You *fail*."
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      100,
+      4,
+      200,
+      1,
+      3,
+      2
+     ]
+    },
+    "ask": "longest run?"
+   },
+   "meter": 50
+  },
+  {
+   "type": "dsa2",
+   "kind": "series",
+   "vo": "Welcome to question eleven of one hundred fifty popular LeetCode questions.",
+   "data": {
+    "total": 150
+   },
+   "meter": 50
+  },
+  {
+   "type": "dsa2",
+   "kind": "ops",
+   "vo": "Find the longest run of numbers that follow each other. One, two, three, four is a run of four. The order in the list does not matter.",
+   "data": {
+    "title": "The question",
+    "note": "Longest run, any order",
+    "board": {
+     "layout": "row",
+     "values": [
+      100,
+      4,
+      200,
+      1,
+      3,
+      2
+     ]
+    },
+    "result": "4"
+   },
+   "meter": 55,
+   "level": "1/5 Question",
+   "pop": {
+    "icon": "share",
+    "text": "Send to a friend"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "catch",
+   "vo": "The catch: it must be fast, linear time. Sorting is not. Stay till the end for your interview line.",
+   "data": {
+    "lines": [
+     "No *sorting*"
+    ],
+    "tag": "must be O(n)"
+   },
+   "meter": 40,
+   "level": "1/5 Question"
+  },
+  {
+   "type": "dsa2",
+   "kind": "guess",
+   "vo": "How would you do it without sorting? Think. Three. Two. One.",
+   "data": {
+    "lines": [
+     "Your",
+     "*guess?*"
+    ],
+    "sticker": "Comment it before I show"
+   },
+   "meter": 40,
+   "level": "1/5 Question",
+   "pop": {
+    "icon": "comment",
+    "text": "Comment your guess"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "brute",
+   "vo": "Brute force: from each number, keep asking, is the next one in the list? Count how far you get.",
+   "data": {
+    "title": "Brute force",
+    "note": "From each x, walk up",
+    "code": [
+     "for x in a:",
+     "  y = x",
+     "  while y + 1 in a:",
+     "    y += 1",
+     "  best = max(best, y - x + 1)"
+    ],
+    "line": [
+     0,
+     3
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      100,
+      4,
+      200,
+      1,
+      3,
+      2
+     ],
+     "lit": [
+      3,
+      4
+     ]
+    },
+    "scan": true
+   },
+   "meter": 50,
+   "level": "2/5 Brute force"
+  },
+  {
+   "type": "dsa2",
+   "kind": "brute",
+   "vo": "But every question scans the whole list. A walk inside a loop, and each step searches again. Long lists will hang. Your laptop fan files a complaint.",
+   "data": {
+    "title": "Too slow",
+    "note": "Every check scans the list",
+    "code": [
+     "for x in a:",
+     "  y = x",
+     "  while y + 1 in a:",
+     "    y += 1",
+     "  best = max(best, y - x + 1)"
+    ],
+    "line": [
+     0,
+     3
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      100,
+      4,
+      200,
+      1,
+      3,
+      2
+     ]
+    },
+    "scan": true,
+    "bad": true
+   },
+   "meter": 12,
+   "level": "2/5 Brute force",
+   "fx": "glitch"
+  },
+  {
+   "type": "dsa2",
+   "kind": "concept",
+   "vo": "So we need instant answers. A set is a guest list: is this number here? Yes or no, at once. A list makes you search. A set just knows.",
+   "data": {
+    "title": "A set",
+    "note": "Is it here? Instant",
+    "board": {
+     "layout": "row",
+     "values": [
+      100,
+      4,
+      200,
+      1,
+      3,
+      2
+     ],
+     "side": {
+      "title": "set",
+      "values": [
+       1,
+       2,
+       3,
+       100,
+       4,
+       200
+      ]
+     }
+    }
+   },
+   "meter": 60,
+   "level": "3/5 The idea"
+  },
+  {
+   "type": "dsa2",
+   "kind": "insight",
+   "vo": "Here is the waste. Starting from two walks the run again, after one already did. So start only at the front. A front is a number whose previous number is missing.",
+   "data": {
+    "title": "Start at fronts",
+    "note": "x - 1 missing means x is a front",
+    "board": {
+     "layout": "row",
+     "values": [
+      100,
+      4,
+      200,
+      1,
+      3,
+      2
+     ],
+     "side": {
+      "title": "set",
+      "values": [
+       1,
+       2,
+       3,
+       100,
+       4,
+       200
+      ]
+     },
+     "lit": [
+      3
+     ]
+    },
+    "grow": true
+   },
+   "meter": 80,
+   "level": "3/5 The idea"
+  },
+  {
+   "type": "dsa2",
+   "kind": "insight",
+   "vo": "One is a front, zero is missing. Three is not, two is there. Every run has one front, so each run is walked once. That is linear time.",
+   "data": {
+    "title": "One walk per run",
+    "note": "1 is a front; 3 is not (2 exists)",
+    "board": {
+     "layout": "row",
+     "values": [
+      100,
+      4,
+      200,
+      1,
+      3,
+      2
+     ],
+     "side": {
+      "title": "set",
+      "values": [
+       1,
+       2,
+       3,
+       100,
+       4,
+       200
+      ]
+     },
+     "lit": [
+      3,
+      5,
+      4
+     ]
+    },
+    "grow": true
+   },
+   "meter": 88,
+   "level": "3/5 The idea",
+   "pop": {
+    "icon": "save",
+    "text": "Save this idea"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "code",
+   "vo": "The code. Put everything in a set. Skip any x whose previous number exists. Otherwise walk up, and keep the longest run.",
+   "data": {
+    "lines": [
+     "The *code*"
+    ],
+    "code": [
+     "s = set(a)",
+     "best = 0",
+     "for x in s:",
+     "  if x - 1 not in s:",
+     "    y = x",
+     "    while y + 1 in s:",
+     "      y += 1",
+     "    best = max(best, y - x + 1)"
+    ],
+    "focus": [
+     0,
+     3,
+     5,
+     7
+    ]
+   },
+   "meter": 85,
+   "level": "4/5 The code"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Dry run. The set hands numbers out in its own order: one, two, three, one hundred, four, two hundred. One first. Zero is missing, so it is a front.",
+   "data": {
+    "title": "x = 1",
+    "note": "0 not in set: front",
+    "board": {
+     "layout": "row",
+     "values": [
+      100,
+      4,
+      200,
+      1,
+      3,
+      2
+     ],
+     "side": {
+      "title": "best",
+      "values": [
+       0
+      ]
+     },
+     "lit": [
+      3
+     ]
+    },
+    "show": [
+     2,
+     4
+    ],
+    "line": [
+     3,
+     4
+    ]
+   },
+   "meter": 65,
+   "level": "5/5 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Walk: two is in, three is in, four is in, five is not. The run is four long. Best is four.",
+   "data": {
+    "title": "Walk 2, 3, 4",
+    "note": "y = 4; 4 - 1 + 1 = 4",
+    "board": {
+     "layout": "row",
+     "values": [
+      100,
+      4,
+      200,
+      1,
+      3,
+      2
+     ],
+     "side": {
+      "title": "best",
+      "values": [
+       4
+      ]
+     },
+     "lit": [
+      5,
+      4,
+      1
+     ]
+    },
+    "show": [
+     4,
+     7
+    ],
+    "line": [
+     5,
+     7
+    ]
+   },
+   "meter": 80,
+   "level": "5/5 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Next, two and three. Their previous numbers exist, so they are skipped. No walking. Best stays four.",
+   "data": {
+    "title": "x = 2, 3",
+    "note": "1 and 2 in set: skip",
+    "board": {
+     "layout": "row",
+     "values": [
+      100,
+      4,
+      200,
+      1,
+      3,
+      2
+     ],
+     "side": {
+      "title": "best",
+      "values": [
+       4
+      ]
+     },
+     "lit": [
+      5,
+      4
+     ]
+    },
+    "show": [
+     2,
+     3
+    ],
+    "line": [
+     2,
+     3
+    ]
+   },
+   "meter": 82,
+   "level": "5/5 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "One hundred is a front. Its next is missing, so the run is one. Four is skipped, three exists. Two hundred is a run of one. Best stays four.",
+   "data": {
+    "title": "x = 100, 4, 200",
+    "note": "100: 1, skip 4, 200: 1",
+    "board": {
+     "layout": "row",
+     "values": [
+      100,
+      4,
+      200,
+      1,
+      3,
+      2
+     ],
+     "side": {
+      "title": "best",
+      "values": [
+       4
+      ]
+     },
+     "lit": [
+      0,
+      2
+     ]
+    },
+    "show": [
+     3,
+     7
+    ],
+    "line": [
+     3,
+     7
+    ]
+   },
+   "meter": 92,
+   "level": "5/5 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "compare",
+   "vo": "Brute force searches the list again and again. The set version checks each number a few times, so it is linear. The price: a set of extra memory.",
+   "data": {
+    "lines": [
+     "The *race*"
+    ],
+    "slow": {
+     "title": "Search the list",
+     "value": "n x n x n"
+    },
+    "fast": {
+     "title": "Walk fronts",
+     "value": "n"
+    },
+    "note": "Extra space: the set"
+   },
+   "meter": 98,
+   "level": "Result"
+  },
+  {
+   "type": "dsa2",
+   "kind": "say",
+   "vo": "In the interview, say this: put numbers in a set, and only count from a number with no previous one.",
+   "data": {
+    "lines": [
+     "Say *this*"
+    ],
+    "quote": "Hash set, and start only where x - 1 is missing, so every run is walked once. O(n)."
+   },
+   "meter": 100,
+   "level": "Say this"
+  },
+  {
+   "type": "dsa2",
+   "kind": "ask",
+   "vo": "Question eleven done. Like if it clicked, comment LONGEST for the notes, share it with your placement friend, and follow for more questions.",
+   "data": {
+    "lines": [
+     "*139* to go"
+    ]
+   },
+   "meter": 100,
+   "level": "Done"
+  }
+ ]
+}
