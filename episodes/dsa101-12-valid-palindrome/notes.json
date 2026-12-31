@@ -1,0 +1,136 @@
+{
+ "title": "Valid Palindrome: two fingers, no copy",
+ "problem": "You get a piece of text. Ignore every character that is not a letter or a digit, and ignore capital letters. Return true if what is left reads the same forwards and backwards, otherwise false. An empty result counts as true.",
+ "examples": [
+  {
+   "input": "\",Ab,a!\"",
+   "output": "true",
+   "why": "Without the commas and the exclamation mark we have A, b, a. In lowercase that is aba, the same both ways."
+  },
+  {
+   "input": "\"ab,ca\"",
+   "output": "false",
+   "why": "We keep a, b, c, a. The second letter is b but the second from the end is c."
+  },
+  {
+   "input": "\" \"",
+   "output": "true",
+   "why": "A space is junk, nothing is left, and nothing cannot be unequal."
+  }
+ ],
+ "analogy": "Two friends stand at the two ends of a row of tiles with letters and symbols. Each steps forward until they stand on a letter or digit. Then they show each other their tile. If the tiles differ, it is not a palindrome. If they match, both step inward and repeat until they meet.",
+ "brute": {
+  "explain": "Build a clean lowercase list of the letters and digits, then compare it with its reverse. It is correct and runs in linear time, but it uses extra memory for the clean copy and again for the reversed copy.",
+  "time": "O(n)",
+  "space": "O(n)",
+  "code": "class Solution:\n    def isPalindrome(self, s):\n        s = s.lower()\n        t = [c for c in s if c.isalnum()]\n        return t == t[::-1]"
+ },
+ "insight": [
+  "If a text is a palindrome, its first character equals its last, its second equals its second last, and so on. So you never need the reversed copy: you only need to compare the two ends and move inward.",
+  "Junk characters do not count, so a pointer that lands on one simply steps over it. Skipping a character that is not part of the answer cannot hide a mismatch.",
+  "Each pointer only moves inward, so together they visit every position at most once. The total work is O(n) with only two integers of extra memory.",
+  "Compare in lowercase at the moment of comparing. That avoids building a lowercase copy."
+ ],
+ "steps": [
+  "Put l at index 0 and r at the last index.",
+  "While l is less than r, look at s[l] and s[r].",
+  "If s[l] is not a letter or digit, move l right.",
+  "Else if s[r] is not a letter or digit, move r left.",
+  "Else compare them in lowercase. If they differ, return false.",
+  "If they match, move both inward.",
+  "When the pointers meet or cross, return true."
+ ],
+ "dryRun": {
+  "input": "\"m,a;M\"",
+  "headers": [
+   "l",
+   "r",
+   "what happens",
+   "result"
+  ],
+  "rows": [
+   [
+    "0",
+    "4",
+    "m and M match in lowercase",
+    "l = 1, r = 3"
+   ],
+   [
+    "1",
+    "3",
+    "comma is junk",
+    "l = 2"
+   ],
+   [
+    "2",
+    "3",
+    "semicolon is junk",
+    "r = 2"
+   ],
+   [
+    "2",
+    "2",
+    "pointers meet, loop ends",
+    "true"
+   ]
+  ]
+ },
+ "code": {
+  "python": {
+   "code": "class Solution:\n    def isPalindrome(self, s):\n        l, r = 0, len(s) - 1  # one finger at each end\n        while l < r:\n            a, b = s[l], s[r]\n            if not a.isalnum(): l += 1       # skip junk on the left\n            elif not b.isalnum(): r -= 1     # skip junk on the right\n            elif a.lower() != b.lower():     # compare in lowercase\n                return False\n            else: l, r = l + 1, r - 1        # match: step inward\n        return True",
+   "note": "isalnum() is true for letters and digits. lower() is called only when comparing.",
+   "test": "t = Solution()\nassert t.isPalindrome(',Ab,a!') == True\nassert t.isPalindrome('ab,ca') == False\nassert t.isPalindrome('') == True\nassert t.isPalindrome(' ') == True\nassert t.isPalindrome('.,') == True\nassert t.isPalindrome('0P') == False\nassert t.isPalindrome('ab_a') == True\nassert t.isPalindrome('A man, a plan, a canal: Panama') == True\nassert t.isPalindrome('race a car') == False\nassert t.isPalindrome('a') == True\nassert t.isPalindrome('m,a;M') == True\nassert t.isPalindrome('ab') == False\nassert t.isPalindrome('a' * 50000 + ',' + 'a' * 50000) == True\nassert t.isPalindrome('a' * 50000 + 'b' * 50000) == False\n"
+  },
+  "java": {
+   "code": "class Solution {\n    public boolean isPalindrome(String s) {\n        int l = 0, r = s.length() - 1;\n        while (l < r) {\n            char a = s.charAt(l), b = s.charAt(r);\n            if (!Character.isLetterOrDigit(a)) l++;       // skip left\n            else if (!Character.isLetterOrDigit(b)) r--;  // skip right\n            else if (Character.toLowerCase(a) != Character.toLowerCase(b))\n                return false;                             // ends differ\n            else { l++; r--; }                            // match: step inward\n        }\n        return true;\n    }\n}",
+   "note": "Character.isLetterOrDigit decides what counts. No new string is built.",
+   "test": "public class Main {\n    static void check(String s, boolean want) {\n        if (new Solution().isPalindrome(s) != want) System.exit(1);\n    }\n    public static void main(String[] args) {\n        check(\",Ab,a!\", true);\n        check(\"ab,ca\", false);\n        check(\"\", true);\n        check(\" \", true);\n        check(\".,\", true);\n        check(\"0P\", false);\n        check(\"ab_a\", true);\n        check(\"A man, a plan, a canal: Panama\", true);\n        check(\"race a car\", false);\n        check(\"a\", true);\n        check(\"m,a;M\", true);\n        check(\"ab\", false);\n    }\n}"
+  },
+  "cpp": {
+   "code": "#include <cctype>\n#include <string>\nusing namespace std;\n\nclass Solution {\npublic:\n    bool isPalindrome(const string& s) {\n        int l = 0, r = (int)s.size() - 1;\n        while (l < r) {\n            unsigned char a = s[l], b = s[r];\n            if (!isalnum(a)) l++;                 // skip junk on the left\n            else if (!isalnum(b)) r--;            // skip junk on the right\n            else if (tolower(a) != tolower(b)) return false;  // ends differ\n            else { l++; r--; }                    // match: step inward\n        }\n        return true;\n    }\n};",
+   "note": "The unsigned char cast keeps isalnum and tolower safe for any byte.",
+   "test": "#include <cstdlib>\nint main() {\n    Solution t;\n    if (t.isPalindrome(\",Ab,a!\") != true) exit(1);\n    if (t.isPalindrome(\"ab,ca\") != false) exit(1);\n    if (t.isPalindrome(\"\") != true) exit(1);\n    if (t.isPalindrome(\" \") != true) exit(1);\n    if (t.isPalindrome(\".,\") != true) exit(1);\n    if (t.isPalindrome(\"0P\") != false) exit(1);\n    if (t.isPalindrome(\"ab_a\") != true) exit(1);\n    if (t.isPalindrome(\"A man, a plan, a canal: Panama\") != true) exit(1);\n    if (t.isPalindrome(\"race a car\") != false) exit(1);\n    if (t.isPalindrome(\"a\") != true) exit(1);\n    if (t.isPalindrome(\"m,a;M\") != true) exit(1);\n    if (t.isPalindrome(\"ab\") != false) exit(1);\n    return 0;\n}"
+  },
+  "javascript": {
+   "code": "class Solution {\n  isPalindrome(s) {\n    const isAlnum = (c) => /[a-z0-9]/i.test(c);\n    let l = 0, r = s.length - 1;\n    while (l < r) {\n      if (!isAlnum(s[l])) l++;                  // skip junk on the left\n      else if (!isAlnum(s[r])) r--;             // skip junk on the right\n      else if (s[l].toLowerCase() !== s[r].toLowerCase()) return false;\n      else { l++; r--; }                        // match: step inward\n    }\n    return true;\n  }\n}",
+   "note": "The regex test checks one character at a time. No new string is built.",
+   "test": "const t = new Solution();\nfunction check(s, want) {\n  if (t.isPalindrome(s) !== want) throw new Error('wrong: ' + s);\n}\ncheck(\",Ab,a!\", true);\ncheck(\"ab,ca\", false);\ncheck(\"\", true);\ncheck(\" \", true);\ncheck(\".,\", true);\ncheck(\"0P\", false);\ncheck(\"ab_a\", true);\ncheck(\"A man, a plan, a canal: Panama\", true);\ncheck(\"race a car\", false);\ncheck(\"a\", true);\ncheck(\"m,a;M\", true);\ncheck(\"ab\", false);\n"
+  }
+ },
+ "complexity": {
+  "time": "O(n)",
+  "timeWhy": "Each pointer moves inward and never back, so every position is looked at at most once.",
+  "space": "O(1)",
+  "spaceWhy": "Only the two integers l and r are stored."
+ },
+ "mistakes": [
+  "Reversing the raw text and comparing: commas, spaces and capitals make a real palindrome fail.",
+  "Forgetting to skip junk on the right side as well as the left.",
+  "Comparing without lowercasing: A and a are different characters.",
+  "Moving a pointer past the other one inside a skip loop without checking l < r.",
+  "Treating an empty or all-junk text as false: it is true."
+ ],
+ "interview": [
+  "Say the brute force first: clean copy and reverse, O(n) time and O(n) space.",
+  "Then say you can drop the copy with two pointers: O(1) space.",
+  "Name the three cases: skip left junk, skip right junk, compare.",
+  "Ask whether digits count and how an empty result should behave: true."
+ ],
+ "practice": [
+  {
+   "name": "Two Sum II - Input Array Is Sorted",
+   "leetcode": 167,
+   "why": "Two pointers walking inward from both ends again."
+  },
+  {
+   "name": "3Sum",
+   "leetcode": 15,
+   "why": "Two pointers inside a loop."
+  },
+  {
+   "name": "Valid Anagram",
+   "leetcode": 242,
+   "why": "Another text check, with counting instead of pointers."
+  }
+ ]
+}
