@@ -1,0 +1,2422 @@
+{
+  "totalMs": 140137,
+  "audio": "episodes/dsa101-12-valid-palindrome/voice.mp3",
+  "scenes": [
+    {
+      "startMs": 0,
+      "durMs": 3558
+    },
+    {
+      "startMs": 3818,
+      "durMs": 4608
+    },
+    {
+      "startMs": 8686,
+      "durMs": 9323
+    },
+    {
+      "startMs": 18269,
+      "durMs": 8031
+    },
+    {
+      "startMs": 26560,
+      "durMs": 7825
+    },
+    {
+      "startMs": 34645,
+      "durMs": 3546
+    },
+    {
+      "startMs": 38451,
+      "durMs": 6491
+    },
+    {
+      "startMs": 45203,
+      "durMs": 8334
+    },
+    {
+      "startMs": 53797,
+      "durMs": 8769
+    },
+    {
+      "startMs": 62826,
+      "durMs": 6892
+    },
+    {
+      "startMs": 69978,
+      "durMs": 8218
+    },
+    {
+      "startMs": 78457,
+      "durMs": 9555
+    },
+    {
+      "startMs": 88272,
+      "durMs": 7473
+    },
+    {
+      "startMs": 96005,
+      "durMs": 4630
+    },
+    {
+      "startMs": 100895,
+      "durMs": 5211
+    },
+    {
+      "startMs": 106366,
+      "durMs": 5641
+    },
+    {
+      "startMs": 112266,
+      "durMs": 7486
+    },
+    {
+      "startMs": 120012,
+      "durMs": 6057
+    },
+    {
+      "startMs": 126329,
+      "durMs": 6482
+    },
+    {
+      "startMs": 133071,
+      "durMs": 6466
+    }
+  ],
+  "words": [
+    {
+      "text": "Your",
+      "startMs": 300,
+      "endMs": 610,
+      "scene": 0
+    },
+    {
+      "text": "code",
+      "startMs": 626,
+      "endMs": 935,
+      "scene": 0
+    },
+    {
+      "text": "says",
+      "startMs": 952,
+      "endMs": 1261,
+      "scene": 0
+    },
+    {
+      "text": "false.",
+      "startMs": 1277,
+      "endMs": 1649,
+      "scene": 0
+    },
+    {
+      "text": "The",
+      "startMs": 1864,
+      "endMs": 2112,
+      "scene": 0
+    },
+    {
+      "text": "answer",
+      "startMs": 2125,
+      "endMs": 2558,
+      "scene": 0
+    },
+    {
+      "text": "is",
+      "startMs": 2581,
+      "endMs": 2767,
+      "scene": 0
+    },
+    {
+      "text": "true.",
+      "startMs": 2776,
+      "endMs": 3086,
+      "scene": 0
+    },
+    {
+      "text": "Why?",
+      "startMs": 3298,
+      "endMs": 3545,
+      "scene": 0
+    },
+    {
+      "text": "Welcome",
+      "startMs": 3818,
+      "endMs": 4285,
+      "scene": 1
+    },
+    {
+      "text": "to",
+      "startMs": 4310,
+      "endMs": 4485,
+      "scene": 1
+    },
+    {
+      "text": "question",
+      "startMs": 4494,
+      "endMs": 5019,
+      "scene": 1
+    },
+    {
+      "text": "twelve",
+      "startMs": 5047,
+      "endMs": 5456,
+      "scene": 1
+    },
+    {
+      "text": "of",
+      "startMs": 5477,
+      "endMs": 5652,
+      "scene": 1
+    },
+    {
+      "text": "one",
+      "startMs": 5661,
+      "endMs": 5895,
+      "scene": 1
+    },
+    {
+      "text": "hundred",
+      "startMs": 5907,
+      "endMs": 6374,
+      "scene": 1
+    },
+    {
+      "text": "fifty",
+      "startMs": 6399,
+      "endMs": 6749,
+      "scene": 1
+    },
+    {
+      "text": "popular",
+      "startMs": 6767,
+      "endMs": 7234,
+      "scene": 1
+    },
+    {
+      "text": "LeetCode",
+      "startMs": 7259,
+      "endMs": 7784,
+      "scene": 1
+    },
+    {
+      "text": "questions.",
+      "startMs": 7812,
+      "endMs": 8395,
+      "scene": 1
+    },
+    {
+      "text": "A",
+      "startMs": 8686,
+      "endMs": 8803,
+      "scene": 2
+    },
+    {
+      "text": "palindrome",
+      "startMs": 8809,
+      "endMs": 9455,
+      "scene": 2
+    },
+    {
+      "text": "reads",
+      "startMs": 9489,
+      "endMs": 9840,
+      "scene": 2
+    },
+    {
+      "text": "the",
+      "startMs": 9859,
+      "endMs": 10094,
+      "scene": 2
+    },
+    {
+      "text": "same",
+      "startMs": 10106,
+      "endMs": 10399,
+      "scene": 2
+    },
+    {
+      "text": "from",
+      "startMs": 10415,
+      "endMs": 10708,
+      "scene": 2
+    },
+    {
+      "text": "both",
+      "startMs": 10723,
+      "endMs": 11017,
+      "scene": 2
+    },
+    {
+      "text": "ends.",
+      "startMs": 11032,
+      "endMs": 11325,
+      "scene": 2
+    },
+    {
+      "text": "Here,",
+      "startMs": 11526,
+      "endMs": 11819,
+      "scene": 2
+    },
+    {
+      "text": "ignore",
+      "startMs": 12020,
+      "endMs": 12430,
+      "scene": 2
+    },
+    {
+      "text": "commas",
+      "startMs": 12452,
+      "endMs": 12863,
+      "scene": 2
+    },
+    {
+      "text": "and",
+      "startMs": 12884,
+      "endMs": 13119,
+      "scene": 2
+    },
+    {
+      "text": "symbols,",
+      "startMs": 13131,
+      "endMs": 13600,
+      "scene": 2
+    },
+    {
+      "text": "and",
+      "startMs": 13810,
+      "endMs": 14045,
+      "scene": 2
+    },
+    {
+      "text": "ignore",
+      "startMs": 14057,
+      "endMs": 14468,
+      "scene": 2
+    },
+    {
+      "text": "capital",
+      "startMs": 14489,
+      "endMs": 14959,
+      "scene": 2
+    },
+    {
+      "text": "letters.",
+      "startMs": 14983,
+      "endMs": 15453,
+      "scene": 2
+    },
+    {
+      "text": "A,",
+      "startMs": 15662,
+      "endMs": 15780,
+      "scene": 2
+    },
+    {
+      "text": "b,",
+      "startMs": 15971,
+      "endMs": 16088,
+      "scene": 2
+    },
+    {
+      "text": "a.",
+      "startMs": 16280,
+      "endMs": 16397,
+      "scene": 2
+    },
+    {
+      "text": "Same",
+      "startMs": 16589,
+      "endMs": 16882,
+      "scene": 2
+    },
+    {
+      "text": "both",
+      "startMs": 16897,
+      "endMs": 17190,
+      "scene": 2
+    },
+    {
+      "text": "ways.",
+      "startMs": 17206,
+      "endMs": 17499,
+      "scene": 2
+    },
+    {
+      "text": "True.",
+      "startMs": 17700,
+      "endMs": 17993,
+      "scene": 2
+    },
+    {
+      "text": "Another",
+      "startMs": 18269,
+      "endMs": 18939,
+      "scene": 3
+    },
+    {
+      "text": "one.",
+      "startMs": 18975,
+      "endMs": 19310,
+      "scene": 3
+    },
+    {
+      "text": "A,",
+      "startMs": 19592,
+      "endMs": 19760,
+      "scene": 3
+    },
+    {
+      "text": "b,",
+      "startMs": 20034,
+      "endMs": 20201,
+      "scene": 3
+    },
+    {
+      "text": "c,",
+      "startMs": 20475,
+      "endMs": 20643,
+      "scene": 3
+    },
+    {
+      "text": "a.",
+      "startMs": 20916,
+      "endMs": 21084,
+      "scene": 3
+    },
+    {
+      "text": "B",
+      "startMs": 21357,
+      "endMs": 21525,
+      "scene": 3
+    },
+    {
+      "text": "and",
+      "startMs": 21534,
+      "endMs": 21869,
+      "scene": 3
+    },
+    {
+      "text": "c",
+      "startMs": 21887,
+      "endMs": 22055,
+      "scene": 3
+    },
+    {
+      "text": "do",
+      "startMs": 22063,
+      "endMs": 22315,
+      "scene": 3
+    },
+    {
+      "text": "not",
+      "startMs": 22328,
+      "endMs": 22664,
+      "scene": 3
+    },
+    {
+      "text": "match.",
+      "startMs": 22681,
+      "endMs": 23184,
+      "scene": 3
+    },
+    {
+      "text": "False.",
+      "startMs": 23475,
+      "endMs": 23978,
+      "scene": 3
+    },
+    {
+      "text": "The",
+      "startMs": 24270,
+      "endMs": 24605,
+      "scene": 3
+    },
+    {
+      "text": "comma",
+      "startMs": 24623,
+      "endMs": 25126,
+      "scene": 3
+    },
+    {
+      "text": "never",
+      "startMs": 25152,
+      "endMs": 25655,
+      "scene": 3
+    },
+    {
+      "text": "counts.",
+      "startMs": 25682,
+      "endMs": 26269,
+      "scene": 3
+    },
+    {
+      "text": "The",
+      "startMs": 26560,
+      "endMs": 26773,
+      "scene": 4
+    },
+    {
+      "text": "catch:",
+      "startMs": 26785,
+      "endMs": 27106,
+      "scene": 4
+    },
+    {
+      "text": "junk",
+      "startMs": 27291,
+      "endMs": 27559,
+      "scene": 4
+    },
+    {
+      "text": "characters",
+      "startMs": 27573,
+      "endMs": 28161,
+      "scene": 4
+    },
+    {
+      "text": "hide",
+      "startMs": 28192,
+      "endMs": 28460,
+      "scene": 4
+    },
+    {
+      "text": "inside",
+      "startMs": 28474,
+      "endMs": 28848,
+      "scene": 4
+    },
+    {
+      "text": "the",
+      "startMs": 28868,
+      "endMs": 29082,
+      "scene": 4
+    },
+    {
+      "text": "text.",
+      "startMs": 29093,
+      "endMs": 29360,
+      "scene": 4
+    },
+    {
+      "text": "And",
+      "startMs": 29543,
+      "endMs": 29757,
+      "scene": 4
+    },
+    {
+      "text": "your",
+      "startMs": 29768,
+      "endMs": 30036,
+      "scene": 4
+    },
+    {
+      "text": "interviewer",
+      "startMs": 30050,
+      "endMs": 30692,
+      "scene": 4
+    },
+    {
+      "text": "wants",
+      "startMs": 30725,
+      "endMs": 31046,
+      "scene": 4
+    },
+    {
+      "text": "no",
+      "startMs": 31063,
+      "endMs": 31224,
+      "scene": 4
+    },
+    {
+      "text": "extra",
+      "startMs": 31232,
+      "endMs": 31553,
+      "scene": 4
+    },
+    {
+      "text": "copy.",
+      "startMs": 31570,
+      "endMs": 31837,
+      "scene": 4
+    },
+    {
+      "text": "Stay",
+      "startMs": 32020,
+      "endMs": 32288,
+      "scene": 4
+    },
+    {
+      "text": "till",
+      "startMs": 32302,
+      "endMs": 32569,
+      "scene": 4
+    },
+    {
+      "text": "the",
+      "startMs": 32583,
+      "endMs": 32797,
+      "scene": 4
+    },
+    {
+      "text": "end",
+      "startMs": 32808,
+      "endMs": 33022,
+      "scene": 4
+    },
+    {
+      "text": "for",
+      "startMs": 33034,
+      "endMs": 33247,
+      "scene": 4
+    },
+    {
+      "text": "your",
+      "startMs": 33259,
+      "endMs": 33526,
+      "scene": 4
+    },
+    {
+      "text": "interview",
+      "startMs": 33540,
+      "endMs": 34075,
+      "scene": 4
+    },
+    {
+      "text": "line.",
+      "startMs": 34103,
+      "endMs": 34371,
+      "scene": 4
+    },
+    {
+      "text": "How",
+      "startMs": 34645,
+      "endMs": 34890,
+      "scene": 5
+    },
+    {
+      "text": "would",
+      "startMs": 34903,
+      "endMs": 35270,
+      "scene": 5
+    },
+    {
+      "text": "you",
+      "startMs": 35289,
+      "endMs": 35534,
+      "scene": 5
+    },
+    {
+      "text": "check",
+      "startMs": 35547,
+      "endMs": 35915,
+      "scene": 5
+    },
+    {
+      "text": "it?",
+      "startMs": 35934,
+      "endMs": 36118,
+      "scene": 5
+    },
+    {
+      "text": "Think.",
+      "startMs": 36321,
+      "endMs": 36689,
+      "scene": 5
+    },
+    {
+      "text": "Three.",
+      "startMs": 36901,
+      "endMs": 37269,
+      "scene": 5
+    },
+    {
+      "text": "Two.",
+      "startMs": 37482,
+      "endMs": 37727,
+      "scene": 5
+    },
+    {
+      "text": "One.",
+      "startMs": 37933,
+      "endMs": 38178,
+      "scene": 5
+    },
+    {
+      "text": "Brute",
+      "startMs": 38451,
+      "endMs": 38810,
+      "scene": 6
+    },
+    {
+      "text": "force:",
+      "startMs": 38829,
+      "endMs": 39188,
+      "scene": 6
+    },
+    {
+      "text": "keep",
+      "startMs": 39396,
+      "endMs": 39696,
+      "scene": 6
+    },
+    {
+      "text": "only",
+      "startMs": 39712,
+      "endMs": 40011,
+      "scene": 6
+    },
+    {
+      "text": "letters",
+      "startMs": 40027,
+      "endMs": 40506,
+      "scene": 6
+    },
+    {
+      "text": "and",
+      "startMs": 40531,
+      "endMs": 40770,
+      "scene": 6
+    },
+    {
+      "text": "digits,",
+      "startMs": 40783,
+      "endMs": 41202,
+      "scene": 6
+    },
+    {
+      "text": "in",
+      "startMs": 41413,
+      "endMs": 41593,
+      "scene": 6
+    },
+    {
+      "text": "lowercase.",
+      "startMs": 41602,
+      "endMs": 42201,
+      "scene": 6
+    },
+    {
+      "text": "Then",
+      "startMs": 42422,
+      "endMs": 42721,
+      "scene": 6
+    },
+    {
+      "text": "compare",
+      "startMs": 42737,
+      "endMs": 43216,
+      "scene": 6
+    },
+    {
+      "text": "that",
+      "startMs": 43241,
+      "endMs": 43540,
+      "scene": 6
+    },
+    {
+      "text": "list",
+      "startMs": 43556,
+      "endMs": 43855,
+      "scene": 6
+    },
+    {
+      "text": "with",
+      "startMs": 43871,
+      "endMs": 44171,
+      "scene": 6
+    },
+    {
+      "text": "its",
+      "startMs": 44186,
+      "endMs": 44426,
+      "scene": 6
+    },
+    {
+      "text": "reverse.",
+      "startMs": 44438,
+      "endMs": 44917,
+      "scene": 6
+    },
+    {
+      "text": "It",
+      "startMs": 45203,
+      "endMs": 45356,
+      "scene": 7
+    },
+    {
+      "text": "works,",
+      "startMs": 45364,
+      "endMs": 45670,
+      "scene": 7
+    },
+    {
+      "text": "and",
+      "startMs": 45848,
+      "endMs": 46052,
+      "scene": 7
+    },
+    {
+      "text": "the",
+      "startMs": 46063,
+      "endMs": 46267,
+      "scene": 7
+    },
+    {
+      "text": "time",
+      "startMs": 46278,
+      "endMs": 46533,
+      "scene": 7
+    },
+    {
+      "text": "is",
+      "startMs": 46547,
+      "endMs": 46700,
+      "scene": 7
+    },
+    {
+      "text": "fine.",
+      "startMs": 46708,
+      "endMs": 46964,
+      "scene": 7
+    },
+    {
+      "text": "But",
+      "startMs": 47138,
+      "endMs": 47343,
+      "scene": 7
+    },
+    {
+      "text": "it",
+      "startMs": 47353,
+      "endMs": 47507,
+      "scene": 7
+    },
+    {
+      "text": "builds",
+      "startMs": 47515,
+      "endMs": 47872,
+      "scene": 7
+    },
+    {
+      "text": "two",
+      "startMs": 47891,
+      "endMs": 48095,
+      "scene": 7
+    },
+    {
+      "text": "extra",
+      "startMs": 48106,
+      "endMs": 48413,
+      "scene": 7
+    },
+    {
+      "text": "copies.",
+      "startMs": 48429,
+      "endMs": 48786,
+      "scene": 7
+    },
+    {
+      "text": "That",
+      "startMs": 48966,
+      "endMs": 49222,
+      "scene": 7
+    },
+    {
+      "text": "is",
+      "startMs": 49235,
+      "endMs": 49389,
+      "scene": 7
+    },
+    {
+      "text": "memory",
+      "startMs": 49397,
+      "endMs": 49754,
+      "scene": 7
+    },
+    {
+      "text": "for",
+      "startMs": 49773,
+      "endMs": 49977,
+      "scene": 7
+    },
+    {
+      "text": "the",
+      "startMs": 49988,
+      "endMs": 50192,
+      "scene": 7
+    },
+    {
+      "text": "whole",
+      "startMs": 50203,
+      "endMs": 50510,
+      "scene": 7
+    },
+    {
+      "text": "text.",
+      "startMs": 50526,
+      "endMs": 50781,
+      "scene": 7
+    },
+    {
+      "text": "The",
+      "startMs": 50956,
+      "endMs": 51160,
+      "scene": 7
+    },
+    {
+      "text": "interviewer",
+      "startMs": 51171,
+      "endMs": 51784,
+      "scene": 7
+    },
+    {
+      "text": "asks:",
+      "startMs": 51816,
+      "endMs": 52072,
+      "scene": 7
+    },
+    {
+      "text": "can",
+      "startMs": 52247,
+      "endMs": 52451,
+      "scene": 7
+    },
+    {
+      "text": "you",
+      "startMs": 52462,
+      "endMs": 52666,
+      "scene": 7
+    },
+    {
+      "text": "do",
+      "startMs": 52677,
+      "endMs": 52830,
+      "scene": 7
+    },
+    {
+      "text": "it",
+      "startMs": 52838,
+      "endMs": 52991,
+      "scene": 7
+    },
+    {
+      "text": "with",
+      "startMs": 52999,
+      "endMs": 53255,
+      "scene": 7
+    },
+    {
+      "text": "none?",
+      "startMs": 53268,
+      "endMs": 53524,
+      "scene": 7
+    },
+    {
+      "text": "Shortcut:",
+      "startMs": 53797,
+      "endMs": 54249,
+      "scene": 8
+    },
+    {
+      "text": "just",
+      "startMs": 54431,
+      "endMs": 54682,
+      "scene": 8
+    },
+    {
+      "text": "reverse",
+      "startMs": 54695,
+      "endMs": 55096,
+      "scene": 8
+    },
+    {
+      "text": "the",
+      "startMs": 55118,
+      "endMs": 55318,
+      "scene": 8
+    },
+    {
+      "text": "text",
+      "startMs": 55329,
+      "endMs": 55580,
+      "scene": 8
+    },
+    {
+      "text": "and",
+      "startMs": 55593,
+      "endMs": 55794,
+      "scene": 8
+    },
+    {
+      "text": "compare.",
+      "startMs": 55804,
+      "endMs": 56206,
+      "scene": 8
+    },
+    {
+      "text": "Our",
+      "startMs": 56385,
+      "endMs": 56586,
+      "scene": 8
+    },
+    {
+      "text": "example",
+      "startMs": 56597,
+      "endMs": 56998,
+      "scene": 8
+    },
+    {
+      "text": "reversed",
+      "startMs": 57019,
+      "endMs": 57471,
+      "scene": 8
+    },
+    {
+      "text": "starts",
+      "startMs": 57495,
+      "endMs": 57846,
+      "scene": 8
+    },
+    {
+      "text": "with",
+      "startMs": 57864,
+      "endMs": 58115,
+      "scene": 8
+    },
+    {
+      "text": "an",
+      "startMs": 58129,
+      "endMs": 58279,
+      "scene": 8
+    },
+    {
+      "text": "exclamation",
+      "startMs": 58287,
+      "endMs": 58889,
+      "scene": 8
+    },
+    {
+      "text": "mark.",
+      "startMs": 58921,
+      "endMs": 59172,
+      "scene": 8
+    },
+    {
+      "text": "It",
+      "startMs": 59344,
+      "endMs": 59494,
+      "scene": 8
+    },
+    {
+      "text": "does",
+      "startMs": 59502,
+      "endMs": 59753,
+      "scene": 8
+    },
+    {
+      "text": "not",
+      "startMs": 59766,
+      "endMs": 59967,
+      "scene": 8
+    },
+    {
+      "text": "match,",
+      "startMs": 59977,
+      "endMs": 60279,
+      "scene": 8
+    },
+    {
+      "text": "so",
+      "startMs": 60453,
+      "endMs": 60603,
+      "scene": 8
+    },
+    {
+      "text": "you",
+      "startMs": 60611,
+      "endMs": 60812,
+      "scene": 8
+    },
+    {
+      "text": "say",
+      "startMs": 60823,
+      "endMs": 61023,
+      "scene": 8
+    },
+    {
+      "text": "false.",
+      "startMs": 61034,
+      "endMs": 61335,
+      "scene": 8
+    },
+    {
+      "text": "Wrong.",
+      "startMs": 61509,
+      "endMs": 61810,
+      "scene": 8
+    },
+    {
+      "text": "It",
+      "startMs": 61985,
+      "endMs": 62135,
+      "scene": 8
+    },
+    {
+      "text": "is",
+      "startMs": 62143,
+      "endMs": 62294,
+      "scene": 8
+    },
+    {
+      "text": "true.",
+      "startMs": 62302,
+      "endMs": 62553,
+      "scene": 8
+    },
+    {
+      "text": "So",
+      "startMs": 62826,
+      "endMs": 63003,
+      "scene": 9
+    },
+    {
+      "text": "use",
+      "startMs": 63012,
+      "endMs": 63248,
+      "scene": 9
+    },
+    {
+      "text": "two",
+      "startMs": 63261,
+      "endMs": 63496,
+      "scene": 9
+    },
+    {
+      "text": "fingers.",
+      "startMs": 63509,
+      "endMs": 63981,
+      "scene": 9
+    },
+    {
+      "text": "One",
+      "startMs": 64192,
+      "endMs": 64428,
+      "scene": 9
+    },
+    {
+      "text": "at",
+      "startMs": 64440,
+      "endMs": 64617,
+      "scene": 9
+    },
+    {
+      "text": "the",
+      "startMs": 64627,
+      "endMs": 64863,
+      "scene": 9
+    },
+    {
+      "text": "start,",
+      "startMs": 64875,
+      "endMs": 65229,
+      "scene": 9
+    },
+    {
+      "text": "one",
+      "startMs": 65434,
+      "endMs": 65670,
+      "scene": 9
+    },
+    {
+      "text": "at",
+      "startMs": 65682,
+      "endMs": 65859,
+      "scene": 9
+    },
+    {
+      "text": "the",
+      "startMs": 65868,
+      "endMs": 66104,
+      "scene": 9
+    },
+    {
+      "text": "end.",
+      "startMs": 66117,
+      "endMs": 66353,
+      "scene": 9
+    },
+    {
+      "text": "They",
+      "startMs": 66551,
+      "endMs": 66846,
+      "scene": 9
+    },
+    {
+      "text": "walk",
+      "startMs": 66862,
+      "endMs": 67157,
+      "scene": 9
+    },
+    {
+      "text": "toward",
+      "startMs": 67172,
+      "endMs": 67585,
+      "scene": 9
+    },
+    {
+      "text": "each",
+      "startMs": 67607,
+      "endMs": 67902,
+      "scene": 9
+    },
+    {
+      "text": "other",
+      "startMs": 67918,
+      "endMs": 68271,
+      "scene": 9
+    },
+    {
+      "text": "and",
+      "startMs": 68290,
+      "endMs": 68526,
+      "scene": 9
+    },
+    {
+      "text": "meet",
+      "startMs": 68538,
+      "endMs": 68833,
+      "scene": 9
+    },
+    {
+      "text": "in",
+      "startMs": 68849,
+      "endMs": 69026,
+      "scene": 9
+    },
+    {
+      "text": "the",
+      "startMs": 69035,
+      "endMs": 69271,
+      "scene": 9
+    },
+    {
+      "text": "middle.",
+      "startMs": 69284,
+      "endMs": 69696,
+      "scene": 9
+    },
+    {
+      "text": "Why",
+      "startMs": 69978,
+      "endMs": 70167,
+      "scene": 10
+    },
+    {
+      "text": "it",
+      "startMs": 70177,
+      "endMs": 70319,
+      "scene": 10
+    },
+    {
+      "text": "works:",
+      "startMs": 70327,
+      "endMs": 70611,
+      "scene": 10
+    },
+    {
+      "text": "if",
+      "startMs": 70775,
+      "endMs": 70917,
+      "scene": 10
+    },
+    {
+      "text": "the",
+      "startMs": 70925,
+      "endMs": 71114,
+      "scene": 10
+    },
+    {
+      "text": "text",
+      "startMs": 71124,
+      "endMs": 71360,
+      "scene": 10
+    },
+    {
+      "text": "is",
+      "startMs": 71373,
+      "endMs": 71515,
+      "scene": 10
+    },
+    {
+      "text": "a",
+      "startMs": 71522,
+      "endMs": 71617,
+      "scene": 10
+    },
+    {
+      "text": "palindrome,",
+      "startMs": 71622,
+      "endMs": 72142,
+      "scene": 10
+    },
+    {
+      "text": "the",
+      "startMs": 72319,
+      "endMs": 72508,
+      "scene": 10
+    },
+    {
+      "text": "first",
+      "startMs": 72518,
+      "endMs": 72802,
+      "scene": 10
+    },
+    {
+      "text": "letter",
+      "startMs": 72817,
+      "endMs": 73149,
+      "scene": 10
+    },
+    {
+      "text": "equals",
+      "startMs": 73166,
+      "endMs": 73497,
+      "scene": 10
+    },
+    {
+      "text": "the",
+      "startMs": 73515,
+      "endMs": 73704,
+      "scene": 10
+    },
+    {
+      "text": "last.",
+      "startMs": 73714,
+      "endMs": 73950,
+      "scene": 10
+    },
+    {
+      "text": "Then",
+      "startMs": 74112,
+      "endMs": 74349,
+      "scene": 10
+    },
+    {
+      "text": "the",
+      "startMs": 74361,
+      "endMs": 74551,
+      "scene": 10
+    },
+    {
+      "text": "second",
+      "startMs": 74561,
+      "endMs": 74892,
+      "scene": 10
+    },
+    {
+      "text": "equals",
+      "startMs": 74909,
+      "endMs": 75240,
+      "scene": 10
+    },
+    {
+      "text": "the",
+      "startMs": 75258,
+      "endMs": 75447,
+      "scene": 10
+    },
+    {
+      "text": "second",
+      "startMs": 75457,
+      "endMs": 75788,
+      "scene": 10
+    },
+    {
+      "text": "last.",
+      "startMs": 75806,
+      "endMs": 76042,
+      "scene": 10
+    },
+    {
+      "text": "So",
+      "startMs": 76204,
+      "endMs": 76346,
+      "scene": 10
+    },
+    {
+      "text": "compare",
+      "startMs": 76354,
+      "endMs": 76732,
+      "scene": 10
+    },
+    {
+      "text": "the",
+      "startMs": 76752,
+      "endMs": 76941,
+      "scene": 10
+    },
+    {
+      "text": "ends,",
+      "startMs": 76951,
+      "endMs": 77188,
+      "scene": 10
+    },
+    {
+      "text": "then",
+      "startMs": 77350,
+      "endMs": 77586,
+      "scene": 10
+    },
+    {
+      "text": "step",
+      "startMs": 77599,
+      "endMs": 77836,
+      "scene": 10
+    },
+    {
+      "text": "inward.",
+      "startMs": 77848,
+      "endMs": 78179,
+      "scene": 10
+    },
+    {
+      "text": "Junk?",
+      "startMs": 78457,
+      "endMs": 78737,
+      "scene": 11
+    },
+    {
+      "text": "A",
+      "startMs": 78928,
+      "endMs": 79041,
+      "scene": 11
+    },
+    {
+      "text": "finger",
+      "startMs": 79046,
+      "endMs": 79439,
+      "scene": 11
+    },
+    {
+      "text": "that",
+      "startMs": 79459,
+      "endMs": 79739,
+      "scene": 11
+    },
+    {
+      "text": "lands",
+      "startMs": 79754,
+      "endMs": 80090,
+      "scene": 11
+    },
+    {
+      "text": "on",
+      "startMs": 80108,
+      "endMs": 80276,
+      "scene": 11
+    },
+    {
+      "text": "it",
+      "startMs": 80285,
+      "endMs": 80453,
+      "scene": 11
+    },
+    {
+      "text": "just",
+      "startMs": 80462,
+      "endMs": 80742,
+      "scene": 11
+    },
+    {
+      "text": "steps",
+      "startMs": 80757,
+      "endMs": 81093,
+      "scene": 11
+    },
+    {
+      "text": "over",
+      "startMs": 81111,
+      "endMs": 81391,
+      "scene": 11
+    },
+    {
+      "text": "it.",
+      "startMs": 81406,
+      "endMs": 81574,
+      "scene": 11
+    },
+    {
+      "text": "Skipping",
+      "startMs": 81760,
+      "endMs": 82264,
+      "scene": 11
+    },
+    {
+      "text": "cannot",
+      "startMs": 82290,
+      "endMs": 82683,
+      "scene": 11
+    },
+    {
+      "text": "hide",
+      "startMs": 82703,
+      "endMs": 82983,
+      "scene": 11
+    },
+    {
+      "text": "a",
+      "startMs": 82998,
+      "endMs": 83110,
+      "scene": 11
+    },
+    {
+      "text": "mismatch,",
+      "startMs": 83116,
+      "endMs": 83620,
+      "scene": 11
+    },
+    {
+      "text": "junk",
+      "startMs": 83824,
+      "endMs": 84104,
+      "scene": 11
+    },
+    {
+      "text": "never",
+      "startMs": 84119,
+      "endMs": 84455,
+      "scene": 11
+    },
+    {
+      "text": "counts.",
+      "startMs": 84473,
+      "endMs": 84865,
+      "scene": 11
+    },
+    {
+      "text": "Fingers",
+      "startMs": 85063,
+      "endMs": 85511,
+      "scene": 11
+    },
+    {
+      "text": "only",
+      "startMs": 85534,
+      "endMs": 85815,
+      "scene": 11
+    },
+    {
+      "text": "move",
+      "startMs": 85829,
+      "endMs": 86109,
+      "scene": 11
+    },
+    {
+      "text": "inward,",
+      "startMs": 86124,
+      "endMs": 86516,
+      "scene": 11
+    },
+    {
+      "text": "so",
+      "startMs": 86714,
+      "endMs": 86882,
+      "scene": 11
+    },
+    {
+      "text": "the",
+      "startMs": 86891,
+      "endMs": 87115,
+      "scene": 11
+    },
+    {
+      "text": "work",
+      "startMs": 87127,
+      "endMs": 87407,
+      "scene": 11
+    },
+    {
+      "text": "is",
+      "startMs": 87422,
+      "endMs": 87590,
+      "scene": 11
+    },
+    {
+      "text": "linear.",
+      "startMs": 87599,
+      "endMs": 87991,
+      "scene": 11
+    },
+    {
+      "text": "The",
+      "startMs": 88272,
+      "endMs": 88484,
+      "scene": 12
+    },
+    {
+      "text": "code.",
+      "startMs": 88495,
+      "endMs": 88760,
+      "scene": 12
+    },
+    {
+      "text": "Two",
+      "startMs": 88941,
+      "endMs": 89153,
+      "scene": 12
+    },
+    {
+      "text": "fingers.",
+      "startMs": 89164,
+      "endMs": 89588,
+      "scene": 12
+    },
+    {
+      "text": "If",
+      "startMs": 89777,
+      "endMs": 89936,
+      "scene": 12
+    },
+    {
+      "text": "the",
+      "startMs": 89945,
+      "endMs": 90157,
+      "scene": 12
+    },
+    {
+      "text": "left",
+      "startMs": 90168,
+      "endMs": 90433,
+      "scene": 12
+    },
+    {
+      "text": "one",
+      "startMs": 90447,
+      "endMs": 90659,
+      "scene": 12
+    },
+    {
+      "text": "is",
+      "startMs": 90670,
+      "endMs": 90829,
+      "scene": 12
+    },
+    {
+      "text": "junk,",
+      "startMs": 90837,
+      "endMs": 91102,
+      "scene": 12
+    },
+    {
+      "text": "move",
+      "startMs": 91283,
+      "endMs": 91548,
+      "scene": 12
+    },
+    {
+      "text": "it.",
+      "startMs": 91562,
+      "endMs": 91721,
+      "scene": 12
+    },
+    {
+      "text": "Else",
+      "startMs": 91897,
+      "endMs": 92162,
+      "scene": 12
+    },
+    {
+      "text": "if",
+      "startMs": 92176,
+      "endMs": 92335,
+      "scene": 12
+    },
+    {
+      "text": "the",
+      "startMs": 92343,
+      "endMs": 92555,
+      "scene": 12
+    },
+    {
+      "text": "right",
+      "startMs": 92566,
+      "endMs": 92884,
+      "scene": 12
+    },
+    {
+      "text": "is",
+      "startMs": 92901,
+      "endMs": 93060,
+      "scene": 12
+    },
+    {
+      "text": "junk,",
+      "startMs": 93068,
+      "endMs": 93333,
+      "scene": 12
+    },
+    {
+      "text": "move",
+      "startMs": 93514,
+      "endMs": 93779,
+      "scene": 12
+    },
+    {
+      "text": "it.",
+      "startMs": 93793,
+      "endMs": 93952,
+      "scene": 12
+    },
+    {
+      "text": "Else",
+      "startMs": 94128,
+      "endMs": 94392,
+      "scene": 12
+    },
+    {
+      "text": "compare,",
+      "startMs": 94406,
+      "endMs": 94830,
+      "scene": 12
+    },
+    {
+      "text": "in",
+      "startMs": 95020,
+      "endMs": 95179,
+      "scene": 12
+    },
+    {
+      "text": "lowercase.",
+      "startMs": 95187,
+      "endMs": 95717,
+      "scene": 12
+    },
+    {
+      "text": "Dry",
+      "startMs": 96005,
+      "endMs": 96271,
+      "scene": 13
+    },
+    {
+      "text": "run.",
+      "startMs": 96285,
+      "endMs": 96552,
+      "scene": 13
+    },
+    {
+      "text": "Left",
+      "startMs": 96777,
+      "endMs": 97110,
+      "scene": 13
+    },
+    {
+      "text": "starts",
+      "startMs": 97127,
+      "endMs": 97594,
+      "scene": 13
+    },
+    {
+      "text": "on",
+      "startMs": 97618,
+      "endMs": 97818,
+      "scene": 13
+    },
+    {
+      "text": "a",
+      "startMs": 97829,
+      "endMs": 97962,
+      "scene": 13
+    },
+    {
+      "text": "comma.",
+      "startMs": 97969,
+      "endMs": 98369,
+      "scene": 13
+    },
+    {
+      "text": "Junk,",
+      "startMs": 98600,
+      "endMs": 98934,
+      "scene": 13
+    },
+    {
+      "text": "so",
+      "startMs": 99162,
+      "endMs": 99362,
+      "scene": 13
+    },
+    {
+      "text": "left",
+      "startMs": 99372,
+      "endMs": 99705,
+      "scene": 13
+    },
+    {
+      "text": "moves",
+      "startMs": 99723,
+      "endMs": 100123,
+      "scene": 13
+    },
+    {
+      "text": "to",
+      "startMs": 100144,
+      "endMs": 100344,
+      "scene": 13
+    },
+    {
+      "text": "one.",
+      "startMs": 100354,
+      "endMs": 100621,
+      "scene": 13
+    },
+    {
+      "text": "Now",
+      "startMs": 100895,
+      "endMs": 101142,
+      "scene": 14
+    },
+    {
+      "text": "left",
+      "startMs": 101155,
+      "endMs": 101465,
+      "scene": 14
+    },
+    {
+      "text": "is",
+      "startMs": 101481,
+      "endMs": 101667,
+      "scene": 14
+    },
+    {
+      "text": "A.",
+      "startMs": 101676,
+      "endMs": 101800,
+      "scene": 14
+    },
+    {
+      "text": "Right",
+      "startMs": 102002,
+      "endMs": 102373,
+      "scene": 14
+    },
+    {
+      "text": "is",
+      "startMs": 102393,
+      "endMs": 102578,
+      "scene": 14
+    },
+    {
+      "text": "an",
+      "startMs": 102588,
+      "endMs": 102774,
+      "scene": 14
+    },
+    {
+      "text": "exclamation",
+      "startMs": 102784,
+      "endMs": 103526,
+      "scene": 14
+    },
+    {
+      "text": "mark.",
+      "startMs": 103565,
+      "endMs": 103875,
+      "scene": 14
+    },
+    {
+      "text": "Junk,",
+      "startMs": 104086,
+      "endMs": 104396,
+      "scene": 14
+    },
+    {
+      "text": "so",
+      "startMs": 104607,
+      "endMs": 104793,
+      "scene": 14
+    },
+    {
+      "text": "right",
+      "startMs": 104803,
+      "endMs": 105174,
+      "scene": 14
+    },
+    {
+      "text": "moves",
+      "startMs": 105194,
+      "endMs": 105565,
+      "scene": 14
+    },
+    {
+      "text": "to",
+      "startMs": 105585,
+      "endMs": 105770,
+      "scene": 14
+    },
+    {
+      "text": "four.",
+      "startMs": 105780,
+      "endMs": 106089,
+      "scene": 14
+    },
+    {
+      "text": "A",
+      "startMs": 106366,
+      "endMs": 106496,
+      "scene": 15
+    },
+    {
+      "text": "and",
+      "startMs": 106503,
+      "endMs": 106765,
+      "scene": 15
+    },
+    {
+      "text": "a.",
+      "startMs": 106778,
+      "endMs": 106909,
+      "scene": 15
+    },
+    {
+      "text": "Same",
+      "startMs": 107122,
+      "endMs": 107449,
+      "scene": 15
+    },
+    {
+      "text": "in",
+      "startMs": 107466,
+      "endMs": 107662,
+      "scene": 15
+    },
+    {
+      "text": "lowercase.",
+      "startMs": 107673,
+      "endMs": 108326,
+      "scene": 15
+    },
+    {
+      "text": "Both",
+      "startMs": 108567,
+      "endMs": 108894,
+      "scene": 15
+    },
+    {
+      "text": "step",
+      "startMs": 108911,
+      "endMs": 109237,
+      "scene": 15
+    },
+    {
+      "text": "inward.",
+      "startMs": 109255,
+      "endMs": 109712,
+      "scene": 15
+    },
+    {
+      "text": "Left",
+      "startMs": 109943,
+      "endMs": 110269,
+      "scene": 15
+    },
+    {
+      "text": "is",
+      "startMs": 110286,
+      "endMs": 110483,
+      "scene": 15
+    },
+    {
+      "text": "two,",
+      "startMs": 110493,
+      "endMs": 110754,
+      "scene": 15
+    },
+    {
+      "text": "right",
+      "startMs": 110974,
+      "endMs": 111366,
+      "scene": 15
+    },
+    {
+      "text": "is",
+      "startMs": 111387,
+      "endMs": 111583,
+      "scene": 15
+    },
+    {
+      "text": "three.",
+      "startMs": 111593,
+      "endMs": 111986,
+      "scene": 15
+    },
+    {
+      "text": "Left",
+      "startMs": 112266,
+      "endMs": 112592,
+      "scene": 16
+    },
+    {
+      "text": "is",
+      "startMs": 112610,
+      "endMs": 112805,
+      "scene": 16
+    },
+    {
+      "text": "b,",
+      "startMs": 112816,
+      "endMs": 112946,
+      "scene": 16
+    },
+    {
+      "text": "a",
+      "startMs": 113159,
+      "endMs": 113289,
+      "scene": 16
+    },
+    {
+      "text": "letter.",
+      "startMs": 113296,
+      "endMs": 113753,
+      "scene": 16
+    },
+    {
+      "text": "Right",
+      "startMs": 113983,
+      "endMs": 114375,
+      "scene": 16
+    },
+    {
+      "text": "is",
+      "startMs": 114395,
+      "endMs": 114591,
+      "scene": 16
+    },
+    {
+      "text": "a",
+      "startMs": 114601,
+      "endMs": 114732,
+      "scene": 16
+    },
+    {
+      "text": "comma,",
+      "startMs": 114739,
+      "endMs": 115130,
+      "scene": 16
+    },
+    {
+      "text": "junk.",
+      "startMs": 115357,
+      "endMs": 115683,
+      "scene": 16
+    },
+    {
+      "text": "Right",
+      "startMs": 115906,
+      "endMs": 116298,
+      "scene": 16
+    },
+    {
+      "text": "moves",
+      "startMs": 116318,
+      "endMs": 116710,
+      "scene": 16
+    },
+    {
+      "text": "to",
+      "startMs": 116730,
+      "endMs": 116926,
+      "scene": 16
+    },
+    {
+      "text": "two.",
+      "startMs": 116936,
+      "endMs": 117197,
+      "scene": 16
+    },
+    {
+      "text": "Fingers",
+      "startMs": 117417,
+      "endMs": 117939,
+      "scene": 16
+    },
+    {
+      "text": "meet.",
+      "startMs": 117966,
+      "endMs": 118293,
+      "scene": 16
+    },
+    {
+      "text": "Loop",
+      "startMs": 118516,
+      "endMs": 118842,
+      "scene": 16
+    },
+    {
+      "text": "ends.",
+      "startMs": 118859,
+      "endMs": 119185,
+      "scene": 16
+    },
+    {
+      "text": "True.",
+      "startMs": 119409,
+      "endMs": 119735,
+      "scene": 16
+    },
+    {
+      "text": "Both",
+      "startMs": 120012,
+      "endMs": 120286,
+      "scene": 17
+    },
+    {
+      "text": "take",
+      "startMs": 120300,
+      "endMs": 120574,
+      "scene": 17
+    },
+    {
+      "text": "linear",
+      "startMs": 120589,
+      "endMs": 120973,
+      "scene": 17
+    },
+    {
+      "text": "time.",
+      "startMs": 120993,
+      "endMs": 121267,
+      "scene": 17
+    },
+    {
+      "text": "The",
+      "startMs": 121454,
+      "endMs": 121673,
+      "scene": 17
+    },
+    {
+      "text": "brute",
+      "startMs": 121685,
+      "endMs": 122014,
+      "scene": 17
+    },
+    {
+      "text": "force",
+      "startMs": 122031,
+      "endMs": 122360,
+      "scene": 17
+    },
+    {
+      "text": "copies",
+      "startMs": 122377,
+      "endMs": 122761,
+      "scene": 17
+    },
+    {
+      "text": "the",
+      "startMs": 122781,
+      "endMs": 123000,
+      "scene": 17
+    },
+    {
+      "text": "text",
+      "startMs": 123012,
+      "endMs": 123286,
+      "scene": 17
+    },
+    {
+      "text": "twice.",
+      "startMs": 123300,
+      "endMs": 123629,
+      "scene": 17
+    },
+    {
+      "text": "Two",
+      "startMs": 123820,
+      "endMs": 124039,
+      "scene": 17
+    },
+    {
+      "text": "fingers",
+      "startMs": 124050,
+      "endMs": 124489,
+      "scene": 17
+    },
+    {
+      "text": "use",
+      "startMs": 124512,
+      "endMs": 124731,
+      "scene": 17
+    },
+    {
+      "text": "no",
+      "startMs": 124743,
+      "endMs": 124907,
+      "scene": 17
+    },
+    {
+      "text": "extra",
+      "startMs": 124916,
+      "endMs": 125244,
+      "scene": 17
+    },
+    {
+      "text": "memory",
+      "startMs": 125262,
+      "endMs": 125645,
+      "scene": 17
+    },
+    {
+      "text": "at",
+      "startMs": 125666,
+      "endMs": 125830,
+      "scene": 17
+    },
+    {
+      "text": "all.",
+      "startMs": 125839,
+      "endMs": 126058,
+      "scene": 17
+    },
+    {
+      "text": "In",
+      "startMs": 126329,
+      "endMs": 126486,
+      "scene": 18
+    },
+    {
+      "text": "the",
+      "startMs": 126494,
+      "endMs": 126703,
+      "scene": 18
+    },
+    {
+      "text": "interview,",
+      "startMs": 126714,
+      "endMs": 127236,
+      "scene": 18
+    },
+    {
+      "text": "say",
+      "startMs": 127428,
+      "endMs": 127637,
+      "scene": 18
+    },
+    {
+      "text": "this:",
+      "startMs": 127648,
+      "endMs": 127909,
+      "scene": 18
+    },
+    {
+      "text": "two",
+      "startMs": 128087,
+      "endMs": 128296,
+      "scene": 18
+    },
+    {
+      "text": "pointers",
+      "startMs": 128307,
+      "endMs": 128777,
+      "scene": 18
+    },
+    {
+      "text": "from",
+      "startMs": 128801,
+      "endMs": 129062,
+      "scene": 18
+    },
+    {
+      "text": "both",
+      "startMs": 129076,
+      "endMs": 129337,
+      "scene": 18
+    },
+    {
+      "text": "ends,",
+      "startMs": 129351,
+      "endMs": 129612,
+      "scene": 18
+    },
+    {
+      "text": "skip",
+      "startMs": 129790,
+      "endMs": 130051,
+      "scene": 18
+    },
+    {
+      "text": "anything",
+      "startMs": 130065,
+      "endMs": 130534,
+      "scene": 18
+    },
+    {
+      "text": "not",
+      "startMs": 130559,
+      "endMs": 130768,
+      "scene": 18
+    },
+    {
+      "text": "alphanumeric,",
+      "startMs": 130779,
+      "endMs": 131457,
+      "scene": 18
+    },
+    {
+      "text": "compare",
+      "startMs": 131658,
+      "endMs": 132075,
+      "scene": 18
+    },
+    {
+      "text": "in",
+      "startMs": 132097,
+      "endMs": 132254,
+      "scene": 18
+    },
+    {
+      "text": "lowercase.",
+      "startMs": 132262,
+      "endMs": 132784,
+      "scene": 18
+    },
+    {
+      "text": "Question",
+      "startMs": 133071,
+      "endMs": 133450,
+      "scene": 19
+    },
+    {
+      "text": "twelve",
+      "startMs": 133470,
+      "endMs": 133764,
+      "scene": 19
+    },
+    {
+      "text": "done.",
+      "startMs": 133780,
+      "endMs": 133990,
+      "scene": 19
+    },
+    {
+      "text": "Like",
+      "startMs": 134134,
+      "endMs": 134344,
+      "scene": 19
+    },
+    {
+      "text": "if",
+      "startMs": 134355,
+      "endMs": 134482,
+      "scene": 19
+    },
+    {
+      "text": "it",
+      "startMs": 134488,
+      "endMs": 134615,
+      "scene": 19
+    },
+    {
+      "text": "clicked,",
+      "startMs": 134621,
+      "endMs": 134958,
+      "scene": 19
+    },
+    {
+      "text": "comment",
+      "startMs": 135108,
+      "endMs": 135445,
+      "scene": 19
+    },
+    {
+      "text": "PALIN",
+      "startMs": 135463,
+      "endMs": 135715,
+      "scene": 19
+    },
+    {
+      "text": "for",
+      "startMs": 135728,
+      "endMs": 135897,
+      "scene": 19
+    },
+    {
+      "text": "the",
+      "startMs": 135905,
+      "endMs": 136074,
+      "scene": 19
+    },
+    {
+      "text": "notes,",
+      "startMs": 136083,
+      "endMs": 136335,
+      "scene": 19
+    },
+    {
+      "text": "share",
+      "startMs": 136481,
+      "endMs": 136734,
+      "scene": 19
+    },
+    {
+      "text": "it",
+      "startMs": 136747,
+      "endMs": 136873,
+      "scene": 19
+    },
+    {
+      "text": "with",
+      "startMs": 136880,
+      "endMs": 137090,
+      "scene": 19
+    },
+    {
+      "text": "your",
+      "startMs": 137101,
+      "endMs": 137311,
+      "scene": 19
+    },
+    {
+      "text": "placement",
+      "startMs": 137323,
+      "endMs": 137743,
+      "scene": 19
+    },
+    {
+      "text": "friend,",
+      "startMs": 137765,
+      "endMs": 138060,
+      "scene": 19
+    },
+    {
+      "text": "and",
+      "startMs": 138208,
+      "endMs": 138377,
+      "scene": 19
+    },
+    {
+      "text": "follow",
+      "startMs": 138385,
+      "endMs": 138680,
+      "scene": 19
+    },
+    {
+      "text": "for",
+      "startMs": 138695,
+      "endMs": 138864,
+      "scene": 19
+    },
+    {
+      "text": "more",
+      "startMs": 138873,
+      "endMs": 139083,
+      "scene": 19
+    },
+    {
+      "text": "questions.",
+      "startMs": 139094,
+      "endMs": 139515,
+      "scene": 19
+    }
+  ]
+}
