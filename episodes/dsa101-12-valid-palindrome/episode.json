@@ -514,7 +514,7 @@
    "kind": "dryrun",
    "vo": "A and a. Same in lowercase. Both step inward. Left is two, right is three.",
    "data": {
-    "title": "A = a",
+    "title": "Big A = small a",
     "note": "Match: l = 2, r = 3",
     "board": {
      "layout": "row",
