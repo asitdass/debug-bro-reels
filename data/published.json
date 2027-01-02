@@ -201,5 +201,14 @@
     "postedAt": "2027-01-01T00:05:19.491Z",
     "kind": "reel",
     "delivered": "telegram"
+  },
+  {
+    "slug": "dsa101-13-two-sum-ii-input-array-is-sorted",
+    "topic": "LeetCode 167 Two Sum II: two pointers from both ends of a sorted array",
+    "pillar": "interview",
+    "title": "Two Sum II: two fingers on a sorted list",
+    "postedAt": "2027-01-02T00:23:53.444Z",
+    "kind": "reel",
+    "delivered": "telegram"
   }
 ]
