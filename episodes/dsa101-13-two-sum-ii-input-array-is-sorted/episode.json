@@ -157,7 +157,7 @@
       11
      ],
      "side": {
-      "title": "l, r",
+      "title": "places",
       "values": [
        3,
        4
@@ -306,7 +306,7 @@
      ]
     },
     "box": {
-     "label": "12 > 10: l ?",
+     "label": "12 > 10: l up?",
      "value": "Lost"
     },
     "bad": true
