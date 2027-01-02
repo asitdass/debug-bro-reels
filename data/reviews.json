@@ -3913,6 +3913,38 @@
           "metric": "follows"
         }
       ]
+    },
+    {
+      "slug": "dsa101-08-encode-and-decode-strings",
+      "readAt": "2027-01-02T00:13:35.993Z",
+      "numbers": "API read 2 Jan 00:13, 68 h (past 24 h, settled): 128 views, 85 viewers, reach 107, 97% non-followers, 0 likes, 0 comments, 1 save, 0 shares (0.78% of views), 0 follows, skip rate 66.4%, avg watch 12.3 s of 102.6 s (12.0%). Identical to the 44 h read (31 Dec 23:55). Earlier dsa101-07 (settled): 1156 views, 5 saves, 0 shares (0.43%), skip 52.9%, avg watch 15.6 s of 118.6 s (13.1%). dsa101-06: skip 55.6%, avg watch 16.7 s (13.6%).",
+      "worked": [
+        "97% of viewers are non-followers, so it is shown outside the followers",
+        "Lesson is 102.6 s, under the 110 s cap"
+      ],
+      "failed": [
+        "Skip rate 66.4% is still the highest of the recent DSA-101 reels (07: 52.9%, 06: 55.6%): the opening did not hold people (hypothesis, one reel)",
+        "Avg watch 12.3 s (12.0% of length) is below 06 and 07: the shorter lesson did not raise the share watched",
+        "128 views and reach 107 against 1156 views and reach 1013 for dsa101-07; 0 likes, 0 comments, 0 shares, 0 follows; the reel is settled, so there is nothing new since the last review",
+        "The end card still stacks asks, so one-end-ask is untested"
+      ],
+      "fixes": [
+        {
+          "id": "one-end-ask",
+          "change": "End on one ask only: comment the keyword for the notes PDF, spoken and in the caption, with no like, save, share or follow ask",
+          "metric": "comments"
+        },
+        {
+          "id": "first-line-stakes",
+          "change": "Open with a spoken first line that names the stake or a surprising claim in plain Hinglish (not the technical terms join/split), so a stranger gets the point in under 2 s",
+          "metric": "skipRate"
+        },
+        {
+          "id": "follow-reason",
+          "change": "Keep naming the next question",
+          "metric": "follows"
+        }
+      ]
     }
   ]
 }
