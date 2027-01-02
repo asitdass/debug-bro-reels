@@ -1,0 +1,704 @@
+{
+ "slug": "dsa101-13-two-sum-ii-input-array-is-sorted",
+ "number": 19,
+ "series": "DSA-101",
+ "title": "Two Sum II: two fingers on a sorted list",
+ "topic": "LeetCode 167 Two Sum II: two pointers from both ends of a sorted array",
+ "pillar": "interview",
+ "format": "whiteboard",
+ "style": "dsa2",
+ "dsa": {
+  "n": 13,
+  "leetcode": 167,
+  "name": "Two Sum II - Input Array Is Sorted",
+  "difficulty": "Medium",
+  "category": "Two Pointers",
+  "companies": [],
+  "hook": "job-life"
+ },
+ "cover": {
+  "art": [
+   "1",
+   "3",
+   "4",
+   "6",
+   "8"
+  ],
+  "note": "sum = 10?",
+  "pose": "point"
+ },
+ "experiment": {
+  "change": "First spoken line is a plain stake (\"Use two loops here, and you're out of the interview.\") over the moving puzzle, with no technical term",
+  "why": "Question 8 opened on technical words and had a 66.4% skip rate; the same fix on questions 11 and 12 has no reading yet",
+  "metric": "skip-rate"
+ },
+ "hooks": [
+  "Use two loops here, and you're out of the interview.",
+  "Sorted list, find the pair. Two fingers, no extra memory.",
+  "Two Sum was easy. This sorted version has a twist."
+ ],
+ "learnedFrom": {
+  "slug": "dsa101-08-encode-and-decode-strings",
+  "fix": "first-line-stakes",
+  "how": "Question 8 opened on technical terms and had a 66.4% skip rate; this one opens on a plain stake: two loops and you are out of the interview"
+ },
+ "leadMagnet": {
+  "keyword": "PAIR",
+  "promise": "the Two Sum II notes PDF with code in 4 languages"
+ },
+ "voice": {
+  "engine": "sarvam",
+  "voiceId": "sunny_en_social",
+  "lang": "en-IN",
+  "fallbackVoiceId": "en-IN-PrabhatNeural",
+  "rate": "+5%"
+ },
+ "caption": "Use two loops here, and you're out of the interview. \ud83d\udc40\n\nWelcome to DSA-101: two interview classics every day.\nQuestion 13: Two Sum II - Input Array Is Sorted (LeetCode #167)\nTwo pointers from both ends use the sorted order to find the pair in one pass with no extra memory.\n\n\ud83d\udc47 Comment PAIR for the full notes PDF in Python, Java, C++ and JavaScript.\n\nSave it, share it with your placement friend and follow for more questions.",
+ "hashtags": [
+  "#dsa",
+  "#leetcode",
+  "#codinginterview",
+  "#programming",
+  "#computerscience"
+ ],
+ "keywords": [
+  "two sum ii",
+  "leetcode 167",
+  "two pointers",
+  "dsa 101",
+  "coding interview",
+  "sorted array",
+  "pair sum"
+ ],
+ "coverText": "FIND THE PAIR",
+ "sources": [
+  "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"
+ ],
+ "scenes": [
+  {
+   "type": "dsa2",
+   "kind": "hook",
+   "vo": "Use two loops here, and you're out of the interview.",
+   "data": {
+    "lines": [
+     "Two loops?",
+     "You're *out*."
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      11
+     ]
+    },
+    "ask": "find the pair"
+   },
+   "meter": 50
+  },
+  {
+   "type": "dsa2",
+   "kind": "series",
+   "vo": "Welcome to question thirteen of one hundred fifty popular LeetCode questions.",
+   "data": {
+    "total": 150
+   },
+   "meter": 50
+  },
+  {
+   "type": "dsa2",
+   "kind": "ops",
+   "vo": "The list is sorted, smallest first. Find two numbers that add up to ten. Four and six do.",
+   "data": {
+    "title": "The question",
+    "note": "Sorted list, target 10",
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      11
+     ],
+     "lit": [
+      2,
+      3
+     ]
+    },
+    "result": "4 + 6 = 10"
+   },
+   "meter": 55,
+   "level": "1/7 Question",
+   "pop": {
+    "icon": "share",
+    "text": "Send to a friend"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "ops",
+   "vo": "Now give their places, counting from one, not zero. Four is third, six is fourth. Answer: three, four.",
+   "data": {
+    "title": "Places from one",
+    "note": "Not zero: 3 and 4",
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      11
+     ],
+     "side": {
+      "title": "l, r",
+      "values": [
+       3,
+       4
+      ]
+     },
+     "lit": [
+      2,
+      3
+     ]
+    },
+    "result": "[3, 4]"
+   },
+   "meter": 55,
+   "level": "1/7 Question"
+  },
+  {
+   "type": "dsa2",
+   "kind": "catch",
+   "vo": "The catch: use no extra memory. Just a few variables. Stay till the end for your interview line.",
+   "data": {
+    "lines": [
+     "*O(1)* memory"
+    ],
+    "tag": "no extra memory"
+   },
+   "meter": 40,
+   "level": "1/7 Question"
+  },
+  {
+   "type": "dsa2",
+   "kind": "guess",
+   "vo": "How would you find the pair? Think. Three. Two. One.",
+   "data": {
+    "lines": [
+     "Your",
+     "*guess?*"
+    ],
+    "sticker": "Comment it before I show"
+   },
+   "meter": 40,
+   "level": "1/7 Question",
+   "pop": {
+    "icon": "comment",
+    "text": "Comment your guess"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "brute",
+   "vo": "Brute force: try every pair. Take each number, then check every number after it. If the sum is the target, return the places.",
+   "data": {
+    "title": "Brute force",
+    "note": "Every pair",
+    "code": [
+     "for i in range(len(a)):",
+     "  for j in range(i + 1, len(a)):",
+     "    if a[i] + a[j] == t:",
+     "      return [i + 1, j + 1]"
+    ],
+    "line": [
+     0,
+     3
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      11
+     ],
+     "lit": [
+      0,
+      1
+     ]
+    },
+    "scan": true
+   },
+   "meter": 50,
+   "level": "2/7 Brute force"
+  },
+  {
+   "type": "dsa2",
+   "kind": "brute",
+   "vo": "It works. But a long list has about n squared pairs. And it never uses the sorted order. Too slow.",
+   "data": {
+    "title": "n squared pairs",
+    "note": "Ignores the sorted order",
+    "code": [
+     "for i in range(len(a)):",
+     "  for j in range(i + 1, len(a)):",
+     "    if a[i] + a[j] == t:",
+     "      return [i + 1, j + 1]"
+    ],
+    "line": [
+     0,
+     3
+    ],
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      11
+     ]
+    },
+    "scan": true,
+    "bad": true
+   },
+   "meter": 25,
+   "level": "2/7 Brute force",
+   "fx": "glitch"
+  },
+  {
+   "type": "dsa2",
+   "kind": "trap",
+   "vo": "Shortcut: add the two ends. Sum too big? Move the left one. One plus eleven is twelve. Move left. Three plus eleven is fourteen. Worse. It never finds the pair.",
+   "data": {
+    "title": "Move the left",
+    "note": "The sum only grows",
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      11
+     ],
+     "side": {
+      "title": "l, r",
+      "values": [
+       0,
+       5
+      ]
+     },
+     "lit": [
+      0,
+      5
+     ]
+    },
+    "box": {
+     "label": "12 > 10: l ?",
+     "value": "Lost"
+    },
+    "bad": true
+   },
+   "meter": 15,
+   "level": "3/7 The trap",
+   "fx": "glitch"
+  },
+  {
+   "type": "dsa2",
+   "kind": "concept",
+   "vo": "So use two fingers. One on the smallest number, one on the biggest. Add them.",
+   "data": {
+    "title": "Two pointers",
+    "note": "l at start, r at end",
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      11
+     ],
+     "side": {
+      "title": "l, r",
+      "values": [
+       0,
+       5
+      ]
+     },
+     "lit": [
+      0,
+      5
+     ]
+    }
+   },
+   "meter": 60,
+   "level": "4/7 The tool"
+  },
+  {
+   "type": "dsa2",
+   "kind": "insight",
+   "vo": "Twelve is too big. Eleven is the biggest number. Even with the smallest partner, one, it is too big. So eleven can never be in the answer. Drop it.",
+   "data": {
+    "title": "Too big: drop r",
+    "note": "12 > 10, so 11 is out",
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      11
+     ],
+     "side": {
+      "title": "l, r",
+      "values": [
+       0,
+       5
+      ]
+     },
+     "lit": [
+      0,
+      5
+     ]
+    },
+    "grow": true
+   },
+   "meter": 80,
+   "level": "5/7 The idea"
+  },
+  {
+   "type": "dsa2",
+   "kind": "insight",
+   "vo": "Too small? Same idea. One plus eight is nine. One with the biggest partner is still too small. Drop it. Every step drops one number, so the work is linear.",
+   "data": {
+    "title": "Small: drop l",
+    "note": "Each step drops one number",
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      11
+     ],
+     "side": {
+      "title": "l, r",
+      "values": [
+       0,
+       4
+      ]
+     },
+     "lit": [
+      0,
+      4
+     ]
+    },
+    "grow": true
+   },
+   "meter": 88,
+   "level": "5/7 The idea",
+   "pop": {
+    "icon": "save",
+    "text": "Save this idea"
+   }
+  },
+  {
+   "type": "dsa2",
+   "kind": "code",
+   "vo": "The code. Add both ends. Equal to the target? Return the places, plus one. Too small, move left. Else move right.",
+   "data": {
+    "lines": [
+     "The *code*"
+    ],
+    "code": [
+     "l, r = 0, len(a) - 1",
+     "while l < r:",
+     "  s = a[l] + a[r]",
+     "  if s == t:",
+     "    return [l + 1, r + 1]",
+     "  if s < t: l += 1",
+     "  else: r -= 1",
+     "return []"
+    ],
+    "focus": [
+     0,
+     2,
+     3,
+     5,
+     6
+    ]
+   },
+   "meter": 85,
+   "level": "6/7 The code"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Dry run. Left is one, right is eleven. Twelve, too big. Right moves to index four.",
+   "data": {
+    "title": "12 is too big",
+    "note": "Move r: l = 0, r = 4",
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      11
+     ],
+     "side": {
+      "title": "l, r",
+      "values": [
+       0,
+       4
+      ]
+     },
+     "lit": [
+      0,
+      4
+     ]
+    },
+    "show": [
+     2,
+     6
+    ],
+    "line": [
+     6,
+     6
+    ]
+   },
+   "meter": 65,
+   "level": "7/7 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "One plus eight is nine. Too small. Left moves to index one.",
+   "data": {
+    "title": "9 is too small",
+    "note": "Move l: l = 1, r = 4",
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      11
+     ],
+     "side": {
+      "title": "l, r",
+      "values": [
+       1,
+       4
+      ]
+     },
+     "lit": [
+      1,
+      4
+     ]
+    },
+    "show": [
+     2,
+     6
+    ],
+    "line": [
+     5,
+     5
+    ]
+   },
+   "meter": 70,
+   "level": "7/7 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Three plus eight is eleven. Too big. Right moves to index three.",
+   "data": {
+    "title": "11 is too big",
+    "note": "Move r: l = 1, r = 3",
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      11
+     ],
+     "side": {
+      "title": "l, r",
+      "values": [
+       1,
+       3
+      ]
+     },
+     "lit": [
+      1,
+      3
+     ]
+    },
+    "show": [
+     2,
+     6
+    ],
+    "line": [
+     6,
+     6
+    ]
+   },
+   "meter": 70,
+   "level": "7/7 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Three plus six is nine. Too small. Left moves to index two.",
+   "data": {
+    "title": "9 is too small",
+    "note": "Move l: l = 2, r = 3",
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      11
+     ],
+     "side": {
+      "title": "l, r",
+      "values": [
+       2,
+       3
+      ]
+     },
+     "lit": [
+      2,
+      3
+     ]
+    },
+    "show": [
+     2,
+     6
+    ],
+    "line": [
+     5,
+     5
+    ]
+   },
+   "meter": 75,
+   "level": "7/7 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "dryrun",
+   "vo": "Four plus six is ten. Found it. Return three and four.",
+   "data": {
+    "title": "4 + 6 = 10",
+    "note": "Return [3, 4]",
+    "board": {
+     "layout": "row",
+     "values": [
+      1,
+      3,
+      4,
+      6,
+      8,
+      11
+     ],
+     "side": {
+      "title": "l, r",
+      "values": [
+       2,
+       3
+      ]
+     },
+     "lit": [
+      2,
+      3
+     ]
+    },
+    "show": [
+     2,
+     4
+    ],
+    "line": [
+     4,
+     4
+    ]
+   },
+   "meter": 95,
+   "level": "7/7 Dry run"
+  },
+  {
+   "type": "dsa2",
+   "kind": "compare",
+   "vo": "Brute force checks every pair. Two fingers pass over the list once. Same answer, and still no extra memory.",
+   "data": {
+    "lines": [
+     "The *race*"
+    ],
+    "slow": {
+     "title": "Every pair",
+     "value": "O(n^2) time"
+    },
+    "fast": {
+     "title": "Two fingers",
+     "value": "O(n) time"
+    },
+    "note": "Memory: O(1) for both"
+   },
+   "meter": 98,
+   "level": "Result"
+  },
+  {
+   "type": "dsa2",
+   "kind": "say",
+   "vo": "In the interview, say this: the list is sorted, so two pointers from both ends. Move the small side if the sum is low.",
+   "data": {
+    "lines": [
+     "Say *this*"
+    ],
+    "quote": "Sorted, so two pointers: sum too small, move left; too big, move right. O(n) time, O(1) space."
+   },
+   "meter": 100,
+   "level": "Say this"
+  },
+  {
+   "type": "dsa2",
+   "kind": "ask",
+   "vo": "Question thirteen done. Like if it clicked, comment PAIR for the notes, share it with your placement friend, and follow for more questions.",
+   "data": {
+    "lines": [
+     "*137* to go"
+    ]
+   },
+   "meter": 100,
+   "level": "Done"
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "title": "Two Sum II: two fingers on a sorted list",
+ "problem": "You get a list of numbers sorted from smallest to largest, and a target. Find the two different places whose numbers add up to the target. Return those places counting from 1, smaller place first. Exactly one such pair exists, and you must use only constant extra memory.",
+ "examples": [
+  {
+   "input": "numbers = [2, 7, 11, 15], target = 9",
+   "output": "[1, 2]",
+   "why": "2 + 7 = 9, and they sit at places 1 and 2."
+  },
+  {
+   "input": "numbers = [2, 3, 4], target = 6",
+   "output": "[1, 3]",
+   "why": "2 + 4 = 6. The 3 is skipped, and places count from 1."
+  },
+  {
+   "input": "numbers = [-1, 0], target = -1",
+   "output": "[1, 2]",
+   "why": "Negative numbers work the same: -1 + 0 = -1."
+  }
+ ],
+ "analogy": "Two friends stand at the two ends of a line of people sorted by height. The target is a total height. If their total is too small, the shorter friend steps toward the middle to find someone taller. If it is too big, the taller friend steps in to find someone shorter. They meet the right pair without ever trying everyone.",
+ "brute": {
+  "explain": "Try every pair: for each number, check every number after it, and return the places when the sum equals the target. It is correct but uses two nested loops and ignores that the list is sorted.",
+  "time": "O(n^2)",
+  "space": "O(1)",
+  "code": "class Solution:\n    def twoSum(self, a, t):\n        for i in range(len(a)):\n            for j in range(i + 1, len(a)):\n                if a[i] + a[j] == t:\n                    return [i + 1, j + 1]\n        return []"
+ },
+ "insight": [
+  "Put one finger l on the smallest number and one finger r on the biggest. Look at their sum s.",
+  "If s is too big, the number at r is too big even with the smallest partner still available, which is a[l]. So a[r] cannot be in any answer with the numbers that are left. Drop it by moving r left.",
+  "If s is too small, the number at l is too small even with the biggest partner still available, which is a[r]. So a[l] cannot be in the answer. Drop it by moving l right.",
+  "Every step drops exactly one number, so there are at most n steps. Only l and r are stored, so memory is constant. The sorted order is what makes the dropping safe."
+ ],
+ "steps": [
+  "Put l at place 0 and r at the last place.",
+  "Add a[l] and a[r].",
+  "If the sum equals the target, return [l + 1, r + 1].",
+  "If the sum is too small, move l right.",
+  "If the sum is too big, move r left.",
+  "Repeat while l is less than r."
+ ],
+ "dryRun": {
+  "input": "numbers = [1, 2, 4, 7, 11], target = 9",
+  "headers": [
+   "l",
+   "r",
+   "sum",
+   "what happens"
+  ],
+  "rows": [
+   [
+    "0",
+    "4",
+    "1 + 11 = 12",
+    "too big, r = 3"
+   ],
+   [
+    "0",
+    "3",
+    "1 + 7 = 8",
+    "too small, l = 1"
+   ],
+   [
+    "1",
+    "3",
+    "2 + 7 = 9",
+    "equal: return [2, 4]"
+   ]
+  ]
+ },
+ "code": {
+  "python": {
+   "code": "class Solution:\n    def twoSum(self, a, t):\n        l, r = 0, len(a) - 1                # fingers at both ends\n        while l < r:\n            s = a[l] + a[r]\n            if s == t:\n                return [l + 1, r + 1]       # places count from one\n            if s < t: l += 1                # too small: move left\n            else: r -= 1                    # too big: move right\n        return []",
+   "note": "Return l + 1 and r + 1 because the question counts places from 1.",
+   "test": "t = Solution()\nassert t.twoSum([2, 7, 11, 15], 9) == [1, 2]\nassert t.twoSum([2, 3, 4], 6) == [1, 3]\nassert t.twoSum([-1, 0], -1) == [1, 2]\nassert t.twoSum([1, 3, 4, 6, 8, 11], 10) == [3, 4]\nassert t.twoSum([1, 2, 4, 7, 11], 9) == [2, 4]\nassert t.twoSum([3, 3], 6) == [1, 2]\nassert t.twoSum([-5, -3, 0, 2, 8], -1) == [2, 4]\nassert t.twoSum(list(range(1, 3001)), 5999) == [2999, 3000]\nassert t.twoSum(list(range(1, 3001)), 3) == [1, 2]\n"
+  },
+  "java": {
+   "code": "import java.util.*;\n\nclass Solution {\n    public int[] twoSum(int[] a, int t) {\n        int l = 0, r = a.length - 1;\n        while (l < r) {\n            int s = a[l] + a[r];\n            if (s == t) return new int[]{l + 1, r + 1};  // places from one\n            if (s < t) l++;                              // too small: move left\n            else r--;                                    // too big: move right\n        }\n        return new int[]{};\n    }\n}",
+   "note": "The answer is a new int array of the two places.",
+   "test": "public class Main {\n    static void check(int[] a, int t, int[] want) {\n        if (!java.util.Arrays.equals(new Solution().twoSum(a, t), want)) System.exit(1);\n    }\n    public static void main(String[] args) {\n        check(new int[]{2, 7, 11, 15}, 9, new int[]{1, 2});\n        check(new int[]{2, 3, 4}, 6, new int[]{1, 3});\n        check(new int[]{-1, 0}, -1, new int[]{1, 2});\n        check(new int[]{1, 3, 4, 6, 8, 11}, 10, new int[]{3, 4});\n        check(new int[]{1, 2, 4, 7, 11}, 9, new int[]{2, 4});\n        check(new int[]{3, 3}, 6, new int[]{1, 2});\n        check(new int[]{-5, -3, 0, 2, 8}, -1, new int[]{2, 4});\n    }\n}"
+  },
+  "cpp": {
+   "code": "#include <vector>\nusing namespace std;\n\nclass Solution {\npublic:\n    vector<int> twoSum(const vector<int>& a, int t) {\n        int l = 0, r = (int)a.size() - 1;\n        while (l < r) {\n            int s = a[l] + a[r];\n            if (s == t) return {l + 1, r + 1};   // places from one\n            if (s < t) l++;                      // too small: move left\n            else r--;                            // too big: move right\n        }\n        return {};\n    }\n};",
+   "note": "Braces build the returned vector directly.",
+   "test": "#include <cstdlib>\nint main() {\n    Solution t;\n    if (t.twoSum({2, 7, 11, 15}, 9) != vector<int>{1, 2}) exit(1);\n    if (t.twoSum({2, 3, 4}, 6) != vector<int>{1, 3}) exit(1);\n    if (t.twoSum({-1, 0}, -1) != vector<int>{1, 2}) exit(1);\n    if (t.twoSum({1, 3, 4, 6, 8, 11}, 10) != vector<int>{3, 4}) exit(1);\n    if (t.twoSum({1, 2, 4, 7, 11}, 9) != vector<int>{2, 4}) exit(1);\n    if (t.twoSum({3, 3}, 6) != vector<int>{1, 2}) exit(1);\n    if (t.twoSum({-5, -3, 0, 2, 8}, -1) != vector<int>{2, 4}) exit(1);\n    return 0;\n}"
+  },
+  "javascript": {
+   "code": "class Solution {\n  twoSum(a, t) {\n    let l = 0, r = a.length - 1;\n    while (l < r) {\n      const s = a[l] + a[r];\n      if (s === t) return [l + 1, r + 1];   // places from one\n      if (s < t) l++;                       // too small: move left\n      else r--;                             // too big: move right\n    }\n    return [];\n  }\n}",
+   "note": "Arrays are compared as JSON text in the test.",
+   "test": "const t = new Solution();\nfunction check(a, target, want) {\n  if (JSON.stringify(t.twoSum(a, target)) !== JSON.stringify(want)) throw new Error('wrong: ' + a);\n}\ncheck([2, 7, 11, 15], 9, [1, 2]);\ncheck([2, 3, 4], 6, [1, 3]);\ncheck([-1, 0], -1, [1, 2]);\ncheck([1, 3, 4, 6, 8, 11], 10, [3, 4]);\ncheck([1, 2, 4, 7, 11], 9, [2, 4]);\ncheck([3, 3], 6, [1, 2]);\ncheck([-5, -3, 0, 2, 8], -1, [2, 4]);\n"
+  }
+ },
+ "complexity": {
+  "time": "O(n)",
+  "timeWhy": "Every step moves one finger inward and never back, so there are at most n steps.",
+  "space": "O(1)",
+  "spaceWhy": "Only l, r and the sum are stored."
+ },
+ "mistakes": [
+  "Returning zero-based places: the question counts from 1.",
+  "Moving the wrong finger: too small means move l right, too big means move r left.",
+  "Using a hash map: it is correct but spends O(n) memory and ignores the sorted order.",
+  "Looping while l <= r: that would allow using the same number twice.",
+  "Using two nested loops on a long list: O(n^2) is too slow."
+ ],
+ "interview": [
+  "Say the brute force first: every pair, O(n^2) time, O(1) space.",
+  "Point out that the list is sorted, and that a hash map would cost O(n) memory.",
+  "Explain why dropping is safe: a too-big number is too big even with the smallest partner.",
+  "State O(n) time and O(1) space, and remember the answer is one-based."
+ ],
+ "practice": [
+  {
+   "name": "Two Sum",
+   "leetcode": 1,
+   "why": "The unsorted version, solved with a hash map."
+  },
+  {
+   "name": "3Sum",
+   "leetcode": 15,
+   "why": "This same two-finger walk inside a loop."
+  },
+  {
+   "name": "Container With Most Water",
+   "leetcode": 11,
+   "why": "Two fingers from both ends again, moving the weaker side."
+  }
+ ]
+}
